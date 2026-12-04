@@ -14,7 +14,18 @@ Object.defineProperty(S,"blk",{get(){return CAL[S.w].blk||1}});
 let checks=store.get("chk",{});
 const inProgram=()=>{const t=D(todayKey);return t>=D(CAL[0].m)&&t<=new Date(D(CAL[CAL.length-1].m).getTime()+6*864e5)};
 
+// Game day: a player marks any date as a game. That day is mobility only (Before + After routines).
+DT.game=["Game day","var(--blue2)"];SHORT.game="Game";
+DAYNOTE.game="No workout today. Do the Mobility Before routine before the game and the Mobility After routine after it. Good luck!";
+let games=store.get("games",{});
+{const gw=document.createElement("div");gw.className="chips";gw.style.marginTop="8px";gw.innerHTML='<button type="button" id="gamebtn" aria-pressed="false"></button>';$("weekstrip").after(gw)}
+
 function plan(w=S.w){
+  const o=plan0(w),m=D(CAL[w].m);
+  for(let d=0;d<7;d++){const x=new Date(m);x.setDate(m.getDate()+d);if(games[ymd(x)])o[d]="game"}
+  return o;
+}
+function plan0(w){
   const c=CAL[w];
   if(c.brk){const o=[...BREAK];(c.off||[]).forEach(d=>o[d]="off");return o}
   const bl=[...(c.off||[]),...(c.rec||[])];
@@ -41,6 +52,7 @@ function sessions0(day){
   const blk=S.blk,i=(S.track==="mat"?2:0)+(blk-1),core=it(blk===1?CORE1:CORE2,i),band={id:"b",title:"Band warm-up",dose:BANDDOSE[day],items:BANDS};
   const fin={id:"c",title:"Core to finish",dose:"Pick any 4 and go through them 2 times",items:core.slice(0,4)};
   if(day==="test")return[{...band,dose:"Go through the list 1 time, 10 reps each"},{id:"t",title:"Tests",dose:"Rest 1–2 min between tests",items:[...TESTS.map(t=>[t.n,t.h+(t.lr?", each leg/side":""),t.q]),["Movement videos","Film yourself doing: split squat, single-leg RDL, side plank, side hop landing","lateral hop and stick"]]},{id:"m",title:"Mobility",dose:"10 min",items:[["Mobility: After routine","Tap Daily mobility above",""]]}];
+  if(day==="game")return[{id:"pre",title:"Before the game",dose:"12 min · see Daily mobility",items:[["Mobility: Before routine","Bands, loosen up, get fast · tap Daily mobility above",""]]},{id:"m",title:"After the game",dose:"10 min · see Daily mobility",items:[["Mobility: After routine","Bands reset, then 30-sec stretches · tap Daily mobility above",""]]}];
   if(day==="off")return[{id:"b",title:"Optional bands",dose:"Go through the list 1 time, only if you feel like it",items:BANDS}];
   if(day==="td")return[{id:"pre",title:"Before practice",dose:"12 min · see Daily mobility",items:[["Mobility: Before routine","Bands, loosen up, get fast · tap Daily mobility above",""]]},{id:"c",title:"Core",dose:"Go through the list 2 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"f",title:"Calf & foot",dose:"5 min",items:CALF},{id:"m",title:"After practice",dose:"10 min · see Daily mobility",items:[["Mobility: After routine","Bands reset, then 30-sec stretches · tap Daily mobility above",""],MOB[1]]}];
   if(day==="la")return[band,{id:"f",title:"Feet & ankles",dose:"8 min",items:it(FEET,i)},{id:"a",title:"Leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGA,i)},fin];
@@ -73,8 +85,13 @@ function render(){
   if(isTest())$("testline").textContent=TESTN[c.wk]+" · "+fmt(dayDate())+". Do these after the band warm-up, before anything tiring.";
   const t=dayType();
   $("deload").hidden=!c.deload;
-  $("pretrain").hidden=!(t==="lb"&&S.prac.includes((curDay()+1)%7));
-  $("daynote").textContent=(ymd(dayDate())===todayKey?"Today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+(c.preview?"Preview · ":"")+DT[t][0]+". "+DAYNOTE[t]+(c.preview&&!isOff(t)?" "+c.dn:"");
+  const gameNext=curDay()<6&&P[curDay()+1]==="game";
+  $("pretrain").hidden=!(t==="lb"&&(gameNext||S.prac.includes((curDay()+1)%7)));
+  $("pretrain").textContent="You have "+(gameNext?"a game":"practice")+" tomorrow, so only do half of the jumps today.";
+  const g=!!games[ymd(dayDate())];
+  $("gamebtn").setAttribute("aria-pressed",String(g));
+  $("gamebtn").textContent=g?"⚽ Game day ✓ · tap to undo":"⚽ Game on "+DOW[curDay()]+" "+fmt(dayDate())+"? Mark it as a game day";
+  $("daynote").textContent=(ymd(dayDate())===todayKey?"Today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+(c.preview&&t!=="game"?"Preview · ":"")+DT[t][0]+". "+DAYNOTE[t]+(c.preview&&!isOff(t)&&t!=="game"?" "+c.dn:"");
   $("hwrap").hidden=S.track!=="dev";
   $("list").innerHTML=sessions(t).map(s=>`<div class="sec"><h3>${s.title}<small>${s.dose}</small></h3>${s.items.map(([n,d,q],k)=>{const c=checks[key(s.id,k)];return `<div class="item${c?" done":""}"><label><input type="checkbox" data-k="${key(s.id,k)}"${c?" checked":""}><span><span class="n">${n}</span><span class="d">${d}</span></span></label>${q?`<a href="${yt(q)}" target="_blank" rel="noopener">Watch</a>`:""}</div>`}).join("")}</div>`).join("");
   $("feelday").textContent="For "+(ymd(dayDate())===todayKey?"today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+DT[t][0]+". Tap a different day in My week to change it.";
@@ -133,6 +150,7 @@ function hist(){
   $("histempty").hidden=ks.length>0;
 }
 
+$("gamebtn").onclick=()=>{const k=ymd(dayDate());if(games[k])delete games[k];else games[k]=1;store.set("games",games);render()};
 $("weekstrip").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.sel=+b.dataset.d;render()};
 $("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)checks[k]=1;else delete checks[k];store.set("chk",checks);e.target.closest(".item").classList.toggle("done",e.target.checked);update()});
 $("rpe").onclick=e=>{const b=e.target.closest("button");if(b){S.rpe=S.rpe===b.dataset.v?"":b.dataset.v;render()}};
