@@ -14,9 +14,9 @@ Object.defineProperty(S,"blk",{get(){return CAL[S.w].blk||1}});
 let checks=store.get("chk",{});
 const inProgram=()=>{const t=D(todayKey);return t>=D(CAL[0].m)&&t<=new Date(D(CAL[CAL.length-1].m).getTime()+6*864e5)};
 
-// Game day: a player marks any date as a game. That day is mobility only (Before + After routines).
+// Game day: a player marks any date as a game. In winter a game day works like a practice day (no jumping).
 DT.game=["Game day","var(--blue2)"];SHORT.game="Game";
-DAYNOTE.game="No workout today. Do the Mobility Before routine before the game and the Mobility After routine after it. Good luck!";
+DAYNOTE.game="Winter game day: treat it like a practice day. Before the game: do the Mobility Before routine. After the game (or later today): core, push-ups and rows, calves and feet, then the Mobility After routine. No jumping today. Good luck!";
 let games=store.get("games",{});
 {const gw=document.createElement("div");gw.className="chips";gw.style.marginTop="8px";gw.innerHTML='<button type="button" id="gamebtn" aria-pressed="false"></button>';$("weekstrip").after(gw)}
 
@@ -52,9 +52,9 @@ function sessions0(day){
   const blk=S.blk,i=(S.track==="mat"?2:0)+(blk-1),core=it(blk===1?CORE1:CORE2,i),band={id:"b",title:"Band warm-up",dose:BANDDOSE[day],items:BANDS};
   const fin={id:"c",title:"Core to finish",dose:"Pick any 4 and go through them 2 times",items:core.slice(0,4)};
   if(day==="test")return[{...band,dose:"Go through the list 1 time, 10 reps each"},{id:"t",title:"Tests",dose:"Rest 1–2 min between tests",items:[...TESTS.map(t=>[t.n,t.h+(t.lr?", each leg/side":""),t.q]),["Movement videos","Film yourself doing: split squat, single-leg RDL, side plank, side hop landing","lateral hop and stick"]]},{id:"m",title:"Mobility",dose:"10 min",items:[["Mobility: After routine","Tap Daily mobility above",""]]}];
-  if(day==="game")return[{id:"pre",title:"Before the game",dose:"12 min · see Daily mobility",items:[["Mobility: Before routine","Bands, loosen up, get fast · tap Daily mobility above",""]]},{id:"m",title:"After the game",dose:"10 min · see Daily mobility",items:[["Mobility: After routine","Bands reset, then 30-sec stretches · tap Daily mobility above",""]]}];
+  
   if(day==="off")return[{id:"b",title:"Optional bands",dose:"Go through the list 1 time, only if you feel like it",items:BANDS}];
-  if(day==="td")return[{id:"pre",title:"Before practice",dose:"12 min · see Daily mobility",items:[["Mobility: Before routine","Bands, loosen up, get fast · tap Daily mobility above",""]]},{id:"c",title:"Core",dose:"Go through the list 2 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"f",title:"Calf & foot",dose:"5 min",items:CALF},{id:"m",title:"After practice",dose:"10 min · see Daily mobility",items:[["Mobility: After routine","Bands reset, then 30-sec stretches · tap Daily mobility above",""],MOB[1]]}];
+  if(day==="td"||day==="game")return[{id:"pre",title:day==="game"?"Before the game":"Before practice",dose:"12 min · see Daily mobility",items:[["Mobility: Before routine","Bands, loosen up, get fast · tap Daily mobility above",""]]},{id:"c",title:"Core",dose:"Go through the list 2 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"f",title:"Calf & foot",dose:"5 min",items:CALF},{id:"m",title:day==="game"?"After the game":"After practice",dose:"10 min · see Daily mobility",items:[["Mobility: After routine","Bands reset, then 30-sec stretches · tap Daily mobility above",""],MOB[1]]}];
   if(day==="la")return[band,{id:"f",title:"Feet & ankles",dose:"8 min",items:it(FEET,i)},{id:"a",title:"Leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGA,i)},fin];
   if(day==="lb")return[band,{id:"j",title:"Jumps",dose:JNOTE[i]+" · freeze on every landing for 2 seconds",items:JUMPS[i]},{id:"l",title:"One-leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGB,i)},fin];
   if(day==="cr")return[band,{id:"f",title:"Feet & ankles",dose:"7 min",items:it(FEET,i)},{id:"c",title:"Core",dose:"Go through the list 2–3 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"r",title:"Injury-proofing",dose:"8 min",items:it(ROB,i)},...(blk===2?[{id:"p",title:"Fast core",dose:"Move as fast as you can, rest fully between sets",items:it(POWER,i)}]:[])];
