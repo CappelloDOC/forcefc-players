@@ -1,0 +1,24 @@
+/* Force FC player resources: shared brand styles.
+   Every page on forcefc-players.com uses these values. Do not add new brand colors. */
+@import url("https://fonts.googleapis.com/css2?family=Saira:wght@600;700;800&family=Barlow:wght@400;600&display=swap");
+
+:root{
+  --force-primary:#085eab;   /* Force blue */
+  --force-secondary:#3a3a3e; /* slate */
+  --force-accent:#2f86d6;    /* bright blue */
+  --force-silver:#bdbdc0;
+  --force-text:#f1f1f2;
+  --force-bg:#0b0b0c;
+  --force-raised:#18181a;
+  --force-line:#2c2c30;
+  --force-mute:#a7a7ab;
+  --force-link:#5ea3e8;
+  --force-display:"Saira","Arial Narrow",system-ui,sans-serif;
+  --force-body:"Barlow",system-ui,sans-serif;
+}
+
+/* Site footer, shared by every page */
+.site-foot{border-top:1px solid var(--force-line);background:#000;color:var(--force-mute);
+  font:14px/20px var(--force-body);text-align:center;padding:24px 16px 32px}
+.site-foot b{font-family:var(--force-display);text-transform:uppercase;letter-spacing:.08em;color:#fff}
+.site-foot a{color:var(--force-link)}
