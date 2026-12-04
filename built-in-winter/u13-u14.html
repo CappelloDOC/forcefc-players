@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Built in Winter · Force FC U13 &amp; U14</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="biw.css">
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="home" href="../" aria-label="Force FC player resources home"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a>
+    <div class="tt"><h1>Built in Winter</h1><p>Force FC · U13 &amp; U14</p></div>
+    <div class="count"><strong id="cnt">0/0</strong><span>done today</span></div>
+    <svg class="biw" viewBox="0 0 2000 1920" role="img" aria-label="Built in Winter badge"><path d="M1000 28 L1638 162 C1680 340 1700 480 1705 600 L1688 1130 C1640 1400 1350 1680 1000 1890 C650 1680 360 1400 312 1130 L295 600 C300 480 320 340 362 162 Z" fill="#085EAB"/><path d="M1000 28 L1638 162 C1680 340 1700 480 1705 600 L1688 1130 C1640 1400 1350 1680 1000 1890 C650 1680 360 1400 312 1130 L295 600 C300 480 320 340 362 162 Z" fill="none" stroke="#FFFFFF" stroke-width="28" transform="translate(1000 960) scale(0.86) translate(-1000 -960)"/><g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none" transform="translate(1000 330) scale(2.6)"><path d="M0 -30 V30 M-26 -15 L26 15 M-26 15 L26 -15"/><path d="M-8 -22 L0 -14 L8 -22 M-8 22 L0 14 L8 22"/></g><g transform="translate(1000 1010) scale(2.7) translate(-260 -260)"><g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"><circle cx="260" cy="128" r="36" stroke="none"/><path d="M204 184 L316 184 L296 306 L224 306 Z" stroke-width="16"/><path d="M212 196 L148 184 L152 108" fill="none" stroke-width="34"/><path d="M308 196 L372 184 L368 108" fill="none" stroke-width="34"/><ellipse cx="178" cy="176" rx="28" ry="22" stroke="none"/><ellipse cx="342" cy="176" rx="28" ry="22" stroke="none"/><circle cx="152" cy="100" r="22" stroke="none"/><circle cx="368" cy="100" r="22" stroke="none"/><path d="M240 316 L226 420" fill="none" stroke-width="40"/><path d="M280 316 L294 420" fill="none" stroke-width="40"/></g><circle cx="350" cy="414" r="28" fill="#FFFFFF"/><path d="M350 401 l12 8 l-5 14 h-14 l-5 -14 Z" fill="#085EAB"/></g></svg>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="in" role="tablist">
+  <button type="button" role="tab" id="tab-prog" data-t="prog" aria-selected="true">My program</button>
+  <button type="button" role="tab" id="tab-speed" data-t="speed" aria-selected="false" aria-controls="speedcard">Speed &amp; acceleration</button>
+</div></nav>
+<main class="wrap" id="main">
+  <section class="creed" aria-labelledby="h-creed">
+    <p class="eyebrow">One Club. One Family.</p>
+    <h2 id="h-creed">Built in Winter.</h2>
+    <p><b>The goal:</b> become a more disciplined, better athlete by building your mobility, core strength and leg strength.</p>
+    <p>Every Force U13 and U14 player is doing this work this winter. Show up for yourself and for each other.</p>
+    <p class="stds"><b>Attention</b><i aria-hidden="true">·</i><b>Intensity</b><i aria-hidden="true">·</i><b>Intent</b></p>
+    <p><b>Go slow to go fast.</b> Move with control before you add speed or load. Small gains every day add up. Stay consistent all winter. That discipline is what Built in Winter is about.</p>
+    <p class="prev" id="prevbanner" hidden><b>Get-set week.</b> Set up your player info and try a few exercises. <b>Week 1 starts Monday, Dec 14.</b></p>
+  </section>
+
+  <details class="card me" id="mecard" open>
+    <summary><h2 id="h-me">Player info</h2><span class="ms">Tap to edit</span></summary>
+    <p class="note" style="margin-top:0">Fill this in once. It's saved on this phone only.</p>
+    <div class="row">
+      <div><label class="f" for="name">Your first name</label><input id="name" type="text" autocomplete="given-name"></div>
+      <div><label class="f" for="team">Team</label><select id="team"><option>U13 RL</option><option>U14 RL</option></select></div>
+    </div>
+    <div class="chips" id="track" hidden></div>
+    <label class="f">My team practice days</label>
+    <div class="chips sm" id="prac"></div>
+  </details>
+
+  <section class="card" aria-labelledby="h-week">
+    <h2 id="h-week">My week</h2>
+    <p class="note" id="wkline" style="margin-top:0"></p>
+    <div class="week" id="weekstrip"></div>
+    <p class="note">Tap a day to see that session. Your week is built around your practice days. You'll never do leg workouts two days in a row, and you get one full day off every week.</p>
+    <div class="flag" id="preview" hidden>Preview week: try 1 round of anything that looks new, at an easy pace. Focus on form and watch the videos.</div>
+    <div class="flag" id="deload" hidden>Lighter week: do half the sets on home workout days. Still do your bands every day.</div>
+    <div class="flag" id="pretrain" hidden>You have practice tomorrow, so only do half of the jumps today.</div>
+    <div class="flag" id="brk" hidden>Christmas break: no team practice, but keep working. Full sets on workout days, bands every day, and the suggested cardio at the end of each session. Christmas Eve, Christmas Day and New Year's Day are off.</div>
+    <h3 style="font-size:20px;line-height:26px;font-weight:600;margin-top:24px">Calendar</h3>
+    <p class="note" style="margin-top:0">Tap a week to look ahead.</p>
+    <ul class="cal" id="cal"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-test" id="testcard" hidden>
+    <h2 id="h-test">Test day</h2>
+    <p class="note" id="testline" style="margin-top:0"></p>
+    <div id="testin"></div>
+    <div id="hwrap" class="trow"><div class="tl">Height (cm)<small>Shoes off, against a wall</small></div><label style="grid-column:span 2"><span class="lab">Result</span><input id="height" type="number" inputmode="decimal" min="0" step="0.1"></label></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-list">
+    <h2 id="h-list">Today's session</h2>
+    <p class="note" id="daynote" style="margin-top:0"></p>
+    <details class="mob" id="mobcard">
+      <summary><span class="mi">Daily mobility</span><span class="ms">Before 12 min · After 10 min · every day</span></summary>
+      <p class="note" style="margin-top:0"><b>Before</b> switches your body on. <b>After</b> helps you recover. Same bands as your workouts; no bands with you? Do the moves without them.</p>
+      <div class="chips" id="mobmode" style="margin-top:10px"></div>
+      <div id="moblist"></div>
+    </details>
+    <p class="flag" style="margin-top:12px"><b>How to read your workout:</b> “2×10” means 2 sets of 10. “Each” means each leg or each side. “3-sec lower” means take 3 seconds to go down. Tap <b>Watch</b> to see how to do any exercise.</p>
+    <div id="list"></div>
+    <p class="note">Watch opens demo videos for that exercise on YouTube.</p>
+  </section>
+
+  <section class="card" id="speedcard" role="tabpanel" aria-labelledby="tab-speed">
+    <p class="eyebrow" style="margin:0">Optional · for players with gym space</p>
+    <h2 id="h-speed">Speed &amp; acceleration</h2>
+    <p class="note" style="margin-top:0">Want more? If you can get into a gym or any open space about 20 yards long, add this <b>1–2 times a week</b>. It takes about 25 minutes.</p>
+    <ul class="note" style="padding-left:20px;margin:8px 0 0">
+      <li>Do it first, when you're fresh. Best on a <b>Core day</b>, before the core work.</li>
+      <li>Not on a Legs B day (you already jump), not the day before a game, and skip it on lighter weeks.</li>
+      <li>Every rep is fast. Walk back and rest fully. When you start slowing down, you're done for the day.</li>
+      <li>Use cones, water bottles or shoes as markers. Wear gym shoes.</li>
+    </ul>
+    <div class="sec"><h3>1 · Warm up<small>About 10 min</small></h3><div class="item"><span style="flex:1"><span class="n">Mobility: Before routine</span><span class="d">Daily mobility, in the My program tab</span></span></div><div class="item"><span style="flex:1"><span class="n">A-skips</span><span class="d">2 × 15 yards. Knee up, toe up, punch the ground under you</span></span><a href="https://www.youtube.com/results?search_query=a+skip+sprint+drill" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">Carioca</span><span class="d">2 × 15 yards each way</span></span><a href="https://www.youtube.com/results?search_query=carioca+drill" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">Build-up runs</span><span class="d">3 × 20 yards. Start easy, finish at about 80%</span></span><a href="https://www.youtube.com/results?search_query=build+up+runs+sprint+warm+up" target="_blank" rel="noopener">Watch</a></div></div>
+    <div class="sec"><h3>2 · Acceleration<small>Pick 2 · full rest, walk back</small></h3><div class="item"><span style="flex:1"><span class="n">Wall drill</span><span class="d">3 × 5 each leg. Lean into the wall, drive the knee, snap down</span></span><a href="https://www.youtube.com/results?search_query=wall+drill+acceleration" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">Falling starts</span><span class="d">4 × 10 yards. Lean until you have to run, then go</span></span><a href="https://www.youtube.com/results?search_query=falling+start+sprint+drill" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">Push-up starts</span><span class="d">4 × 10 yards. Start lying down, pop up and sprint</span></span><a href="https://www.youtube.com/results?search_query=push+up+start+sprint+drill" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">Half-kneeling starts</span><span class="d">4 × 10 yards. Switch the front leg each rep</span></span><a href="https://www.youtube.com/results?search_query=half+kneeling+start+sprint" target="_blank" rel="noopener">Watch</a></div></div>
+    <div class="sec"><h3>3 · Change of direction<small>Pick 1–2 · rest 60 sec between reps</small></h3><div class="item"><span style="flex:1"><span class="n">Sprint and stick</span><span class="d">4 reps. Sprint 10 yards, stop in 3 steps, hold 2 sec</span></span><a href="https://www.youtube.com/results?search_query=deceleration+drill+sprint+stop" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">5-10-5 shuttle</span><span class="d">4 reps. Low hips on every turn, push off the outside foot</span></span><a href="https://www.youtube.com/results?search_query=5+10+5+pro+agility+shuttle" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">Curved run</span><span class="d">4 reps around a cone. Lean in, stay on your toes</span></span><a href="https://www.youtube.com/results?search_query=curved+sprint+cone+soccer" target="_blank" rel="noopener">Watch</a></div><div class="item"><span style="flex:1"><span class="n">Mirror drill (with a partner)</span><span class="d">4 × 5 sec each. Copy their moves, react fast</span></span><a href="https://www.youtube.com/results?search_query=mirror+drill+reaction+partner" target="_blank" rel="noopener">Watch</a></div></div>
+    <div class="sec"><h3>4 · Top speed (once a week)<small>Rest 90 sec or more</small></h3><div class="item"><span style="flex:1"><span class="n">Flying 10s</span><span class="d">3–4 reps. Build up for 15 yards, then 10 yards as fast as you can</span></span><a href="https://www.youtube.com/results?search_query=flying+10+sprint+drill" target="_blank" rel="noopener">Watch</a></div></div>
+    <p class="note">Write what you did in your journal under "What I did today".</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-feel">
+    <h2 id="h-feel">My journal</h2>
+    <p class="note" id="feelday" style="margin-top:0"></p>
+    <label class="f" for="did">What I did today</label>
+    <textarea id="did" placeholder="e.g. Full session + extra 10 min juggling. Tried the single-leg version for the first time."></textarea>
+    <label class="f">How hard was it?</label>
+    <div class="chips" id="rpe"></div>
+    <label class="f">How does your body feel?</label>
+    <div class="chips" id="body"></div>
+    <div id="painwrap" hidden><label class="f" for="pain">Where does it hurt?</label><input id="pain" type="text" placeholder="e.g. below left kneecap"></div>
+    <label class="f" for="note">Notes for next time (optional)</label>
+    <input id="note" type="text" placeholder="e.g. ready for the heavy band next week">
+    <button class="primary" id="savej" type="button" style="margin-top:16px;width:100%">Save to my journal</button>
+    <div id="jstatus" role="status" class="note"></div>
+    <p class="note">Your journal saves on this phone only, as you type. Ticked exercises are added automatically. Bring it to practice to show your coach.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-prog">
+    <h2 id="h-prog">My progress</h2>
+    <div class="stats" id="stats"></div>
+    <div class="pbar"><i id="pbar"></i></div>
+    <p class="note" id="pnote"></p>
+    <h3 id="tresh" style="font-size:20px;line-height:26px;font-weight:600;margin-top:24px">Test results</h3>
+    <div class="scroll"><table class="tres" id="tres"></table></div>
+    <p class="note" id="tnote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-hist">
+    <h2 id="h-hist">My journal entries</h2>
+    <ul class="hist jl" id="hist"></ul>
+    <p class="note" id="histempty">Your journal entries show up here. Tap one to open that day.</p>
+  </section>
+</main>
+<footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
+<script src="biw-data.js"></script>
+<script src="biw-app.js"></script>
+</body>
+</html>
