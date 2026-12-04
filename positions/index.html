@@ -11,6 +11,15 @@
 <meta property="og:description" content="How every position plays the Force FC game model. We attack in a 1-3-2-2-3 and defend in a 4-3-1-2.">
 <meta property="og:url" content="https://forcefc-players.com/positions/">
 <meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://forcefc-players.com/positions/icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Force Positions">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="../css/site.css">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -74,6 +83,13 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .words b{display:block;font:700 15px var(--force-display);text-transform:uppercase}
 .words span{color:var(--force-mute);font-size:14px}
 .stds{display:grid;gap:10px;margin-top:12px}
+.getapp{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 14px;background:var(--force-raised);border:1px solid var(--force-line);border-left:4px solid var(--force-primary);border-radius:4px}
+.getapp[hidden]{display:none}
+.getapp img{width:44px;height:44px;border-radius:10px;flex:none}
+.getapp p{margin:0;font-size:15px;line-height:21px}
+.getapp b{font-family:var(--force-display);text-transform:uppercase;letter-spacing:.02em}
+.getapp button{margin-left:auto;flex:none;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--force-primary);color:#fff;font:700 15px var(--force-display);text-transform:uppercase;cursor:pointer}
+.getapp .x{background:none;color:var(--force-mute);padding:0 6px;margin-left:0;font-size:22px}
 </style>
 </head>
 <body>
@@ -85,6 +101,7 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 </header>
 <main>
   <p class="intro">How every position plays our game model. We attack in a <b>1-3-2-2-3</b> and defend in a <b>4-3-1-2</b>. Pick your position to see your job in every moment, how it fits each principle, and what we look for when we evaluate you.</p>
+  <div class="getapp" id="getapp" hidden><img src="icons/icon-192.png" alt=""><p id="getapp-t"><b>Get the app</b><br>Keep your position on your phone, even with no signal at the field.</p><button type="button" id="getapp-b" hidden>Install</button><button type="button" class="x" id="getapp-x" aria-label="Hide">×</button></div>
   <nav class="pick" id="pick" aria-label="Positions"></nav>
   <div id="view"></div>
 </main>
@@ -124,6 +141,19 @@ document.getElementById("pick").innerHTML=D.positions.map(function(p){return '<a
 document.getElementById("view").addEventListener("click",function(e){var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
 window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
 show(location.hash.slice(1),false);
+/* app: offline support and install prompt */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+var ga=document.getElementById("getapp"),gb=document.getElementById("getapp-b"),gt=document.getElementById("getapp-t"),deferred=null;
+var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+var hidden=false;try{hidden=localStorage.getItem("ffc-pos-getapp")==="hide"}catch(e){}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(!standalone&&!hidden){
+  if(ios){gt.innerHTML="<b>Get the app</b><br>Tap the Share button, then <b>Add to Home Screen</b>.";ga.hidden=false}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;gb.hidden=false;ga.hidden=false});
+}
+gb.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;ga.hidden=true})});
+document.getElementById("getapp-x").addEventListener("click",function(){ga.hidden=true;try{localStorage.setItem("ffc-pos-getapp","hide")}catch(e){}});
+window.addEventListener("appinstalled",function(){ga.hidden=true});
 })();
 </script>
 </body>
