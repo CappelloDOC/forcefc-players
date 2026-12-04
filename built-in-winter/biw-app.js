@@ -1,0 +1,160 @@
+// Built in Winter page logic. Program content lives in biw-data.js.
+// Everything a player enters is saved only in their own browser (localStorage). Nothing is sent anywhere.
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("ffcw_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ffcw_"+k,JSON.stringify(v))}catch(e){}}};
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const isOff=t=>t==="off"||t==="rest";
+const teamTrack=t=>/U1[3-6]/.test(t)?"dev":"mat";
+const D=s=>new Date(s+"T00:00:00"),ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now=new Date(),todayIdx=(now.getDay()+6)%7,todayKey=ymd(now);
+const curWk=()=>{const t=D(todayKey);let k=CAL.findIndex(c=>t>=D(c.m)&&(t-D(c.m))<7*864e5);return k<0?(t<D(CAL[0].m)?0:CAL.length-1):k};
+let S={track:"dev",prac:store.get("prac",[1,3]),w:curWk(),sel:null,rpe:"",body:"",lk:null};
+Object.defineProperty(S,"blk",{get(){return CAL[S.w].blk||1}});
+let checks=store.get("chk",{});
+const inProgram=()=>{const t=D(todayKey);return t>=D(CAL[0].m)&&t<=new Date(D(CAL[CAL.length-1].m).getTime()+6*864e5)};
+
+function plan(w=S.w){
+  const c=CAL[w];
+  if(c.brk){const o=[...BREAK];(c.off||[]).forEach(d=>o[d]="off");return o}
+  const bl=[...(c.off||[]),...(c.rec||[])];
+  const out=basePlan(S.prac.filter(d=>!bl.includes(d)),bl);
+  (c.off||[]).forEach(d=>out[d]="off");(c.rec||[]).forEach(d=>out[d]="rec");(c.test||[]).forEach(d=>out[d]="test");
+  return out;
+}
+function basePlan(pr,bl){
+  const p=new Set(pr),out=Array(7).fill("td");
+  let rec=6;if(p.has(6)||bl.includes(6)){rec=-1;for(let d=5;d>=0;d--)if(!p.has(d)&&!bl.includes(d)){rec=d;break}}
+  if(rec>=0)out[rec]="rest";
+  const free=[0,1,2,3,4,5,6].filter(d=>!p.has(d)&&d!==rec&&!bl.includes(d));
+  const gap=S.track==="mat"?2:3;let cap=S.track==="mat"?3:2;if(free.length>=2)cap=Math.min(cap,free.length-1);
+  const legs=[];free.forEach(d=>{if(legs.length<cap&&(!legs.length||d-legs[legs.length-1]>=gap))legs.push(d)});
+  free.forEach(d=>out[d]="cr");legs.forEach((d,k)=>out[d]=k===1?"lb":"la");
+  return out;
+}
+const fmt=d=>d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const dose=(x,i)=>Array.isArray(x)?x[i]:x.includes("|")?x.split("|")[i]:x;
+const it=(arr,i)=>arr.map(([n,d,q])=>[n,dose(d,i),q]);
+
+function sessions(day){const o=sessions0(day),c=CAL[S.w];if(c&&c.brk&&CARDIO[day])o.push(CARDIO[day]);return o}
+function sessions0(day){
+  const blk=S.blk,i=(S.track==="mat"?2:0)+(blk-1),core=it(blk===1?CORE1:CORE2,i),band={id:"b",title:"Band warm-up",dose:BANDDOSE[day],items:BANDS};
+  const fin={id:"c",title:"Core to finish",dose:"Pick any 4 and go through them 2 times",items:core.slice(0,4)};
+  if(day==="test")return[{...band,dose:"Go through the list 1 time, 10 reps each"},{id:"t",title:"Tests",dose:"Rest 1–2 min between tests",items:[...TESTS.map(t=>[t.n,t.h+(t.lr?", each leg/side":""),t.q]),["Movement videos","Film yourself doing: split squat, single-leg RDL, side plank, side hop landing","lateral hop and stick"]]},{id:"m",title:"Mobility",dose:"10 min",items:[["Mobility: After routine","Tap Daily mobility above",""]]}];
+  if(day==="off")return[{id:"b",title:"Optional bands",dose:"Go through the list 1 time, only if you feel like it",items:BANDS}];
+  if(day==="td")return[{id:"pre",title:"Before practice",dose:"12 min · see Daily mobility",items:[["Mobility: Before routine","Bands, loosen up, get fast · tap Daily mobility above",""]]},{id:"c",title:"Core",dose:"Go through the list 2 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"f",title:"Calf & foot",dose:"5 min",items:CALF},{id:"m",title:"After practice",dose:"10 min · see Daily mobility",items:[["Mobility: After routine","Bands reset, then 30-sec stretches · tap Daily mobility above",""],MOB[1]]}];
+  if(day==="la")return[band,{id:"f",title:"Feet & ankles",dose:"8 min",items:it(FEET,i)},{id:"a",title:"Leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGA,i)},fin];
+  if(day==="lb")return[band,{id:"j",title:"Jumps",dose:JNOTE[i]+" · freeze on every landing for 2 seconds",items:JUMPS[i]},{id:"l",title:"One-leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGB,i)},fin];
+  if(day==="cr")return[band,{id:"f",title:"Feet & ankles",dose:"7 min",items:it(FEET,i)},{id:"c",title:"Core",dose:"Go through the list 2–3 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"r",title:"Injury-proofing",dose:"8 min",items:it(ROB,i)},...(blk===2?[{id:"p",title:"Fast core",dose:"Move as fast as you can, rest fully between sets",items:it(POWER,i)}]:[])];
+  if(day==="rest")return[{id:"o",title:"Day off",dose:"Nothing required",items:[["Optional: easy walk or stretching","10–20 min, only if you feel like it","easy full body stretching routine"]]}];
+  return[band,{id:"m",title:"Stretching & balance",dose:"35 min",items:[["Full stretching routine","20 min, 12 stretches","dynamic mobility routine soccer players"],MOB[1]]}];
+}
+const curDay=()=>S.sel==null?(S.w===curWk()&&inProgram()?todayIdx:0):S.sel;
+const dayDate=d=>{const x=D(CAL[S.w].m);x.setDate(x.getDate()+(d==null?curDay():d));return x};
+const isTest=()=>(CAL[S.w].test||[]).includes(curDay());
+const dayType=()=>plan()[curDay()];
+const key=(s,k)=>`${ymd(dayDate())}|${dayType()}|${S.track}|${s}|${k}`;
+
+function chips(el,opts,get,set){el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${get(v)}">${l}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b){set(b.dataset.v);render()}}}
+
+function render(){
+  chips($("track"),TRACKS,v=>S.track===v,v=>{S.track=v;store.set("track",v)});
+  chips($("prac"),DOW.map((d,k)=>[k,d]),v=>S.prac.includes(+v),v=>{v=+v;S.prac=S.prac.includes(v)?S.prac.filter(x=>x!==v):[...S.prac,v].sort();store.set("prac",S.prac)});
+  const P=plan(),DL=store.get("days",{}),c=CAL[S.w];
+  if(ymd(dayDate())!==S.lk)loadDay();
+  $("weekstrip").innerHTML=P.map((t,d)=>{const dt=dayDate(d),k=ymd(dt);return `<button type="button" data-d="${d}" class="${k===todayKey?"today":""} ${DL[k]&&DL[k].tot&&DL[k].done>=DL[k].tot?"done":""}" aria-pressed="${d===curDay()}" style="--c:${DT[t][1]}" aria-label="${DOW[d]} ${fmt(dt)} ${DT[t][0]}"><b>${DOW[d]}</b><small>${dt.getDate()}</small><i></i><span>${SHORT[t]}</span></button>`}).join("");
+  const t0=D(todayKey);
+  $("prevbanner").hidden=!CAL[curWk()].preview||!inProgram();{const q=CAL[curWk()];if(q.preview){const a=D(q.m),b=D(q.m);b.setDate(b.getDate()+6);$("prevbanner").innerHTML=`<b>${q.lbl} · ${fmt(a)}–${fmt(b)}.</b> ${q.pb} <b>Week 1 starts Monday, Dec 14.</b>`}}
+  $("wkline").textContent=t0<D(CAL[0].m)?"Get-set week starts Monday, Nov 30. Week 1 starts Monday, Dec 14.":!inProgram()?"Program complete. Nice work.":`${c.preview?c.lbl:c.wk?"Week "+c.wk+" of "+NWK:"Break week"} · ${fmt(D(c.m))}–${fmt(dayDate(6))} · ${c.f}`;
+  $("cal").innerHTML=CAL.map((x,k)=>{const s=D(x.m),e=new Date(s);e.setDate(s.getDate()+6);const ws=x.preview?(x.lbl?x.lbl.split(" ")[0]:"Preview"):x.wk?"Wk "+x.wk:"Break";return `<li class="${k===S.w?"now":""}" data-k="${k}" role="button" tabindex="0"><b>${ws}</b><span>${x.f}</span><em>${fmt(s)}–${fmt(e)}</em></li>`}).join("");
+  $("brk").hidden=!c.brk;
+  $("preview").hidden=!c.preview;if(c.pn)$("preview").textContent=c.pn;
+  $("testcard").hidden=!isTest();
+  if(isTest())$("testline").textContent=TESTN[c.wk]+" · "+fmt(dayDate())+". Do these after the band warm-up, before anything tiring.";
+  const t=dayType();
+  $("deload").hidden=!c.deload;
+  $("pretrain").hidden=!(t==="lb"&&S.prac.includes((curDay()+1)%7));
+  $("daynote").textContent=(ymd(dayDate())===todayKey?"Today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+(c.preview?"Preview · ":"")+DT[t][0]+". "+DAYNOTE[t]+(c.preview&&!isOff(t)?" "+c.dn:"");
+  $("hwrap").hidden=S.track!=="dev";
+  $("list").innerHTML=sessions(t).map(s=>`<div class="sec"><h3>${s.title}<small>${s.dose}</small></h3>${s.items.map(([n,d,q],k)=>{const c=checks[key(s.id,k)];return `<div class="item${c?" done":""}"><label><input type="checkbox" data-k="${key(s.id,k)}"${c?" checked":""}><span><span class="n">${n}</span><span class="d">${d}</span></span></label>${q?`<a href="${yt(q)}" target="_blank" rel="noopener">Watch</a>`:""}</div>`}).join("")}</div>`).join("");
+  $("feelday").textContent="For "+(ymd(dayDate())===todayKey?"today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+DT[t][0]+". Tap a different day in My week to change it.";
+  $("rpe").innerHTML=EFF.map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.rpe===v}">${v}</button>`).join("");
+  $("body").innerHTML=["Felt good","A bit sore","Very sore","Pain"].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.body===v}">${v}</button>`).join("");
+  $("painwrap").hidden=S.body!=="Pain";
+  update();
+}
+const TIDS=TESTS.flatMap(t=>t.lr?[t.id+"L",t.id+"R"]:[t.id]);
+const FIELDS=["did","pain","height","note",...TIDS];
+$("testin").innerHTML=TESTS.map(t=>`<div class="trow"><div class="tl">${t.n} (${t.u})<small>${t.h}</small></div>${t.lr?`<label><span class="lab">Left</span><input id="${t.id}L" type="number" inputmode="decimal" min="0"></label><label><span class="lab">Right</span><input id="${t.id}R" type="number" inputmode="decimal" min="0"></label>`:`<label style="grid-column:span 2"><span class="lab">Result</span><input id="${t.id}" type="number" inputmode="decimal" min="0"></label>`}</div>`).join("");
+const tv2=(f,t)=>t.lr?(f[t.id+"L"]||f[t.id+"R"]?`${f[t.id+"L"]||"–"}/${f[t.id+"R"]||"–"}`:""):(f[t.id]||"");
+function loadDay(){const k=ymd(dayDate()),x=store.get("days",{})[k]||{};S.lk=k;S.rpe=typeof x.rpe==="string"?x.rpe:"";S.body=x.body||"";FIELDS.forEach(f=>$(f).value=(x.f||{})[f]||"")}
+function counts(day,dt){let tot=0,done=0;const k0=ymd(dt);sessions(day).forEach(s=>s.items.forEach((_,k)=>{tot++;if(checks[`${k0}|${day}|${S.track}|${s.id}|${k}`])done++}));return{tot,done}}
+function saveDay(r){const DL=store.get("days",{}),k=ymd(dayDate()),f={};FIELDS.forEach(id=>{if($(id).value.trim())f[id]=$(id).value.trim()});DL[k]={t:dayType(),done:r.done,tot:r.tot,rpe:S.rpe,body:S.body,f};store.set("days",DL)}
+function update(){
+  const r=counts(dayType(),dayDate());
+  $("cnt").textContent=r.done+"/"+r.tot;$("prog").style.width=(r.tot?r.done/r.tot*100:0)+"%";
+  saveDay(r);progress();hist();
+  return r;
+}
+function progress(){
+  const DL=store.get("days",{}),offs=new Set(),P0=CAL.find(c=>!c.preview),first=P0.m;
+  CAL.forEach((c,w)=>{if(c.preview)return;plan(w).forEach((t,d)=>{if(isOff(t)){const x=D(c.m);x.setDate(x.getDate()+d);offs.add(ymd(x))}})});
+  const total=CAL.filter(c=>!c.preview).length*7-offs.size,ok=k=>DL[k]&&DL[k].done>0&&k>=first&&!offs.has(k);
+  const logged=Object.keys(DL).filter(ok).length,full=Object.keys(DL).filter(k=>ok(k)&&DL[k].done>=DL[k].tot).length;
+  let s=0;const x=D(todayKey);if(!ok(ymd(x)))x.setDate(x.getDate()-1);
+  for(let g=0;g<90;g++){const k=ymd(x);if(k<first)break;if(offs.has(k)){x.setDate(x.getDate()-1);continue}if(ok(k)){s++;x.setDate(x.getDate()-1)}else break}
+  $("stats").innerHTML=[[s,"day streak"],[logged,"days logged"],[full,"full sessions"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+  $("pbar").style.width=Math.min(100,logged/total*100)+"%";
+  $("pnote").textContent=`${logged} of ${total} workout days logged. Counting starts Week 1 (Mon Dec 14). Days off and holidays don't break your streak.`;
+  const TD=[];CAL.forEach(c=>(c.test||[]).forEach(d=>{const y=D(c.m);y.setDate(y.getDate()+d);TD.push(ymd(y))}));
+  const num=(f,t)=>t.lr?(+f[t.id+"L"]||0)+(+f[t.id+"R"]||0):(+f[t.id]||0);
+  const weak=[];
+  $("tres").innerHTML=!TD.length?"":`<tr><th>Test</th><th>First</th><th>Middle</th><th>Final</th><th>Change</th></tr>`+TESTS.map(t=>{
+    const fs=TD.map(k=>(DL[k]||{}).f||{}),vals=fs.map(f=>tv2(f,t));
+    let ch="";const b=num(fs[0],t),li=[2,1].find(i=>num(fs[i],t));
+    if(b&&li){const pc=Math.round((num(fs[li],t)-b)/b*100);ch=`<span class="${pc>=0?"up":"dn"}">${pc>=0?"+":""}${pc}%</span>`}
+    const lf=[...fs].reverse().find(f=>num(f,t));
+    if(t.lr&&lf){const L=+lf[t.id+"L"]||0,Rr=+lf[t.id+"R"]||0;if(L&&Rr&&Math.min(L,Rr)/Math.max(L,Rr)<0.9)weak.push(`${t.n} (${L<Rr?"left":"right"})`)}
+    return `<tr><td>${t.n}${t.lr?" L/R":""}</td>${vals.map(v=>`<td>${v||"–"}</td>`).join("")}<td>${ch||"–"}</td></tr>`}).join("");
+  $("tnote").textContent=weak.length?"Do a few extra reps on your weaker side: "+weak.join(", ")+". It's normal for one side to be a bit weaker. It's something to work on, not a problem.":"No testing during Built in Winter. Fitness testing is the first week of February.";
+}
+function mobRender(){
+  const m=S.mob||"pre",L=m==="pre"?MOBPRE:MOBPOST;
+  $("mobmode").innerHTML=[["pre","Before · 12 min"],["post","After · 10 min"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("");
+  $("moblist").innerHTML=L.map(s=>`<div class="sec"><h3>${s.t}<small>${s.d}</small></h3>${s.items.map(([n,d])=>`<div class="item"><span style="flex:1"><span class="n">${n}</span><span class="d">${d}</span></span></div>`).join("")}</div>`).join("");
+}
+function hist(){
+  const DL=store.get("days",{}),esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  const ks=Object.keys(DL).filter(k=>{const x=DL[k];return x&&(x.done>0||x.rpe||x.body||Object.keys(x.f||{}).length)}).sort().reverse();
+  $("hist").innerHTML=ks.map(k=>{const x=DL[k],f=x.f||{},dt=D(k),bits=[];
+    if(x.tot)bits.push(`${x.done}/${x.tot} exercises`);if(x.rpe)bits.push(x.rpe);if(x.body)bits.push(x.body+(x.body==="Pain"&&f.pain?" – "+f.pain:""));
+    const txt=[f.did,f.note&&"Next time: "+f.note].filter(Boolean).join("\n");
+    return `<li tabindex="0" data-k="${k}"><div class="jh"><span>${dt.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</span><span>${esc((DT[x.t]||[x.t||""])[0])}</span></div>${bits.length?`<div class="jd">${esc(bits.join(" · "))}</div>`:""}${txt?`<div class="jt">${esc(txt)}</div>`:""}</li>`}).join("");
+  $("histempty").hidden=ks.length>0;
+}
+
+$("weekstrip").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.sel=+b.dataset.d;render()};
+$("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)checks[k]=1;else delete checks[k];store.set("chk",checks);e.target.closest(".item").classList.toggle("done",e.target.checked);update()});
+$("rpe").onclick=e=>{const b=e.target.closest("button");if(b){S.rpe=S.rpe===b.dataset.v?"":b.dataset.v;render()}};
+$("body").onclick=e=>{const b=e.target.closest("button");if(b){S.body=b.dataset.v;render()}};
+{const v=store.get("name",null);if(v!=null)$("name").value=v;$("name").addEventListener("input",()=>{store.set("name",$("name").value);update()})}
+const tv=store.get("team",null);$("team").value=(tv==="U13 RL"||tv==="U14 RL")?tv:"U13 RL";
+$("team").addEventListener("change",()=>{store.set("team",$("team").value);S.track=teamTrack($("team").value);store.set("track",S.track);render()});
+$("cal").onclick=e=>{const li=e.target.closest("li");if(!li)return;S.w=+li.dataset.k;S.sel=null;render()};
+$("cal").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}};
+FIELDS.forEach(id=>$(id).addEventListener("input",update));
+$("savej").addEventListener("click",()=>{update();$("jstatus").textContent="Saved to your journal ✓ "+fmt(dayDate())});
+$("hist").onclick=e=>{const li=e.target.closest("li");if(!li)return;const k=li.dataset.k,w=CAL.findIndex(c=>{const a=D(c.m),b=D(c.m);b.setDate(b.getDate()+7);return D(k)>=a&&D(k)<b});if(w<0)return;S.w=w;S.sel=Math.round((D(k)-D(CAL[w].m))/864e5);render();window.scrollTo({top:$("h-week").getBoundingClientRect().top+scrollY-12,behavior:"smooth"})};
+$("hist").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.click()}};
+$("mobmode").onclick=e=>{const b=e.target.closest("button");if(b){S.mob=b.dataset.v;mobRender()}};
+render();hist();mobRender();
+
+// Fold the player info box once a name is saved
+setTimeout(()=>{if($("name").value.trim())$("mecard").open=false},200);
+
+// Tabs: My program / Speed & acceleration
+const m=$("main"),bs=[...document.querySelectorAll(".tabs button")];
+const show=(t,scroll)=>{m.classList.toggle("speed",t==="speed");bs.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));store.set("tab",t);if(scroll)window.scrollTo({top:0})};
+bs.forEach(b=>b.addEventListener("click",()=>show(b.dataset.t,true)));
+show(location.hash==="#speed"||store.get("tab","prog")==="speed"?"speed":"prog",false);
+}
