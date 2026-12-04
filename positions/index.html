@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Positional Profiles · Force FC</title>
+<meta name="description" content="How every position plays the Force FC game model: your job in the four moments, in every principle, and how you're measured.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Force FC Player Resources">
+<meta property="og:title" content="Positional Profiles · Force FC">
+<meta property="og:description" content="How every position plays the Force FC game model. We attack in a 1-3-2-2-3 and defend in a 4-3-1-2.">
+<meta property="og:url" content="https://forcefc-players.com/positions/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--force-bg);color:var(--force-text);font:16px/24px var(--force-body);overflow-x:clip}
+header{background:#000;border-bottom:1px solid var(--force-line);padding:20px 16px}
+header .in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:16px}
+header img{width:64px;height:auto;flex:none}
+h1,h2,h3{font-family:var(--force-display);margin:0}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.1;font-weight:800;text-transform:uppercase;color:#fff}
+.eyebrow{margin:4px 0 0;font:600 13px/16px var(--force-display);text-transform:uppercase;letter-spacing:.12em;color:var(--force-link)}
+main{max-width:820px;margin:0 auto;padding:8px 16px 48px}
+.intro{margin:20px 0 0;color:var(--force-mute)}
+.pick{position:sticky;top:0;z-index:5;background:var(--force-bg);border-bottom:1px solid var(--force-line);margin:16px -16px 0;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick a{flex:none;display:grid;padding:8px 14px;min-height:48px;border:1px solid var(--force-line);border-radius:4px;background:var(--force-raised);color:#fff;text-decoration:none}
+.pick a b{font:700 15px/18px var(--force-display);text-transform:uppercase;letter-spacing:.02em}
+.pick a span{font-size:13px;line-height:16px;color:var(--force-mute)}
+.pick a[aria-current=true]{background:var(--force-primary);border-color:var(--force-primary)}
+.pick a[aria-current=true] span{color:#fff}
+.pick a:focus-visible,.seg button:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}
+h2{font-size:22px;line-height:28px;font-weight:700;margin-top:32px;text-transform:uppercase;letter-spacing:.02em}
+.hero{margin-top:20px;padding:20px;background:var(--force-raised);border-top:3px solid var(--force-primary);border-radius:4px}
+.hero .num{font:800 15px var(--force-display);color:var(--force-link);letter-spacing:.08em}
+.hero h2{margin:2px 0 0;font-size:clamp(28px,8vw,40px);line-height:1.05;font-weight:800}
+.hero p{margin:10px 0 0;font-size:18px;line-height:27px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.roles div{background:#000;border-radius:4px;padding:10px 12px}
+.roles b{display:block;font:700 13px var(--force-display);text-transform:uppercase;letter-spacing:.06em;color:var(--force-link)}
+.pitchwrap{margin-top:16px;background:var(--force-raised);border-radius:4px;padding:14px}
+.seg{display:flex;border:1px solid var(--force-primary);border-radius:4px;overflow:hidden;max-width:380px;margin:0 auto}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;color:#fff;font:600 15px var(--force-body);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--force-primary)}
+.shape{text-align:center;font:800 28px var(--force-display);margin:10px 0 0}
+.shape+p{text-align:center;color:var(--force-mute);margin:0 0 10px;font-size:14px}
+svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
+.pitch .gr{fill:#1f5a28}.pitch .ln{fill:none;stroke:rgba(255,255,255,.6);stroke-width:.35}
+.pitch g circle{fill:#3a3a3e;stroke:rgba(255,255,255,.7);stroke-width:.4}
+.pitch g.on circle{fill:var(--force-primary);stroke:#fff;stroke-width:.9}
+.pitch g text{font:700 2.8px var(--force-body);fill:#fff;text-anchor:middle;dominant-baseline:central}
+@media(prefers-reduced-motion:no-preference){.pitch g{transition:transform .6s ease}}
+.note{color:var(--force-mute);font-size:14px;line-height:20px}
+.moms{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.moms{grid-template-columns:1fr 1fr}}
+.mom{background:var(--force-raised);border-radius:4px;border-left:4px solid var(--c);padding:14px 16px}
+.mom h3{font-size:18px;text-transform:uppercase;letter-spacing:.02em}
+.mom .codes{font:700 13px var(--force-display);color:var(--force-mute);letter-spacing:.06em}
+.mom ul{margin:8px 0 0;padding-left:20px}.mom li{margin:4px 0}
+.prin{margin-top:12px;border-top:1px solid var(--force-line)}
+.prin div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--force-line)}
+.prin .code{font:800 17px/22px var(--force-display);color:var(--force-link)}
+.prin .nm{font-weight:600}.prin .nm small{display:block;font-weight:400;color:var(--force-mute);font-size:13px;line-height:18px}
+.prin p{grid-column:2;margin:0}
+.cards{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--force-raised);border-radius:4px;padding:14px 16px}
+.card .k{font:700 13px var(--force-display);text-transform:uppercase;letter-spacing:.08em;color:var(--force-link)}
+.card h3{font-size:18px;text-transform:uppercase;margin-top:2px}
+.card p{margin:6px 0 0}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.words div{background:var(--force-raised);border-radius:4px;padding:8px 12px}
+.words b{display:block;font:700 15px var(--force-display);text-transform:uppercase}
+.words span{color:var(--force-mute);font-size:14px}
+.stds{display:grid;gap:10px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a>
+    <div><h1>Positional Profiles</h1><p class="eyebrow">Force FC · Zone 3 · 11v11</p></div>
+  </div>
+</header>
+<main>
+  <p class="intro">How every position plays our game model. We attack in a <b>1-3-2-2-3</b> and defend in a <b>4-3-1-2</b>. Pick your position to see your job in every moment, how it fits each principle, and what we look for when we evaluate you.</p>
+  <nav class="pick" id="pick" aria-label="Positions"></nav>
+  <div id="view"></div>
+</main>
+<footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.FFC_POSITIONS;
+var out=false,cur=null;
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var MOM=[["ip","In possession","#085eab",["ippi","c2d","fta"]],["lose","We lose it","#2f86d6",["r2r"]],["oop","Out of possession","#bdbdc0",["c2p","ogwg"]],["win","We win it","#2f86d6",["sp"]]];
+var code=function(id){for(var i=0;i<D.principles.length;i++)if(D.principles[i].id===id)return D.principles[i].code;return id};
+function pitch(p){
+  var sh=D.shape;
+  var dots=sh.dots.map(function(d){var x=out?d[5]:d[2],y=out?d[6]:d[3],on=p.dots.indexOf(d[0])>-1;
+    return '<g class="'+(on?"on":"")+'" style="transform:translate('+x+'px,'+y+'px)" transform="translate('+x+' '+y+')"><circle r="3.4"/><text'+((out?d[4]:d[1]).length>2?' style="font-size:2.3px"':'')+'>'+esc(out?d[4]:d[1])+'</text></g>'}).join("");
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
+  '<div class="shape">'+esc(out?sh.oop:sh.ip)+'</div><p>'+esc(out?sh.oopNote:sh.ipNote)+'</p>'+
+  '<svg class="pitch" viewBox="0 0 68 105" role="img" aria-label="Team shape with your position in blue. We attack toward the top."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
+  '<p class="note" style="margin:10px 0 0">Your position is in blue. We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
+}
+function show(id,scroll){
+  var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
+  if(!p)p=D.positions[0];cur=p.id;
+  document.querySelectorAll("#pick a").forEach(function(a){a.setAttribute("aria-current",a.dataset.id===p.id)});
+  var h='<section class="hero"><div class="num">#'+esc(p.num)+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p>'+
+   '<div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div></section>'+pitch(p)+
+   '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
+   '<h2>Your role in every principle</h2><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div>'+
+   '<h2>How we measure you</h2><p class="note" style="margin:6px 0 0">The player KPIs that matter most in this position. In your evaluation (IDP) you’re rated 1 to 5 on each principle, on Attention, Intensity and Intent.</p><div class="cards">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3><p>'+esc(k.def_)+'</p></div>'}).join("")+'</div>'+
+   '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
+   '<h2>Words to know</h2><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div>';
+  document.getElementById("view").innerHTML=h;
+  if(scroll){try{document.getElementById("pick").scrollIntoView({block:"start"})}catch(e){}}
+}
+document.getElementById("pick").innerHTML=D.positions.map(function(p){return '<a href="#'+p.id+'" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><span>#'+esc(p.num)+'</span></a>'}).join("");
+document.getElementById("view").addEventListener("click",function(e){var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
+show(location.hash.slice(1),false);
+})();
+</script>
+</body>
+</html>
