@@ -1,13 +1,13 @@
 // Built in Winter page logic. Program content lives in biw-data.js.
 // Everything a player enters is saved in their own browser (localStorage).
-// When they tap "Save to my journal", a short summary (first name, team, date, workout, exercises done,
+// When they tap "Save to my journal", a short summary (first and last name, team, date, workout, exercises done,
 // effort and their two notes) is also sent to the club's Built in Winter Google Sheet. Pain notes never leave the phone.
 {
 const $=id=>document.getElementById(id);
 // Built in Winter Google Sheet (Apps Script web app). Set to "" to keep journals on the phone only.
 const LOG_URL="https://script.google.com/macros/s/AKfycbx7aymLtAAjNrBnZyJIBQBrsrLjBBk23bp-Jw4YD2IF0BhpTI8TYGV6OuKp82hfbxuGbw/exec";
-if(LOG_URL){const n1=document.querySelector("#mecard .note");if(n1)n1.textContent="Fill this in once. It's saved on this phone, and your first name and age group go with the workouts you send your coach.";
-  const n2=[...document.querySelectorAll('[aria-labelledby="h-feel"] .note')].pop();if(n2)n2.innerHTML="Your journal saves on this phone as you type. When you tap <b>Save to my journal</b>, your coach gets your first name, team, the date, the workout, how many exercises you did, how hard it was and your notes. Pain notes stay on this phone only. If something hurts, tell your coach.";}
+if(LOG_URL){const n1=document.querySelector("#mecard .note");if(n1)n1.textContent="Fill this in once. It's saved on this phone, and your name and age group go with the workouts you send your coach.";
+  const n2=[...document.querySelectorAll('[aria-labelledby="h-feel"] .note')].pop();if(n2)n2.innerHTML="Your journal saves on this phone as you type. When you tap <b>Save to my journal</b>, your coach gets your name, team, the date, the workout, how many exercises you did, how hard it was and your notes. Pain notes stay on this phone only. If something hurts, tell your coach.";}
 const PFX=window.BIW_KEY||"ffcw_";
 const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
@@ -172,7 +172,7 @@ FIELDS.forEach(id=>$(id).addEventListener("input",update));
 $("savej").addEventListener("click",()=>{const r=update();
   const name=$("name").value.trim(),msg="Saved to your journal ✓ "+fmt(dayDate());
   if(!LOG_URL){$("jstatus").textContent=msg;return}
-  if(!name){$("jstatus").textContent=msg+". Add your first name in Player info so your coach gets it too.";return}
+  if(name.split(/\s+/).length<2){$("jstatus").textContent=msg+". Add your first and last name in Player info so your coach gets it too.";$("mecard").open=true;return}
   const body={program:/U1[34]/.test($("team").value)?"U13/U14":"HSB",team:$("team").value,name,date:ymd(dayDate()),workout:DT[dayType()][0],done:r.done,total:r.tot,effort:S.rpe,did:$("did").value,note:$("note").value};
   $("jstatus").textContent=msg+". Sending to your coach…";
   try{fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(()=>{$("jstatus").textContent=msg+" and sent to your coach ✓"}).catch(()=>{$("jstatus").textContent=msg+". Couldn't reach your coach right now. Tap Save again later."})}catch(e){$("jstatus").textContent=msg}
