@@ -174,6 +174,7 @@ $("savej").addEventListener("click",()=>{const r=update();
   if(!LOG_URL){$("jstatus").textContent=msg;return}
   if(!name){$("jstatus").textContent=msg+". Add your first name in Player info so your coach gets it too.";return}
   const body={program:/U1[34]/.test($("team").value)?"U13/U14":"HSB",team:$("team").value,name,date:ymd(dayDate()),workout:DT[dayType()][0],done:r.done,total:r.tot,effort:S.rpe,did:$("did").value,note:$("note").value};
+  $("jstatus").textContent=msg+". Sending to your coach…";
   try{fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(()=>{$("jstatus").textContent=msg+" and sent to your coach ✓"}).catch(()=>{$("jstatus").textContent=msg+". Couldn't reach your coach right now. Tap Save again later."})}catch(e){$("jstatus").textContent=msg}
 });
 $("hist").onclick=e=>{const li=e.target.closest("li");if(!li)return;const k=li.dataset.k,w=CAL.findIndex(c=>{const a=D(c.m),b=D(c.m);b.setDate(b.getDate()+7);return D(k)>=a&&D(k)<b});if(w<0)return;S.w=w;S.sel=Math.round((D(k)-D(CAL[w].m))/864e5);render();window.scrollTo({top:$("h-week").getBoundingClientRect().top+scrollY-12,behavior:"smooth"})};
