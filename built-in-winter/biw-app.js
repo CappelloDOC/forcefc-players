@@ -2,16 +2,18 @@
 // Everything a player enters is saved only in their own browser (localStorage). Nothing is sent anywhere.
 {
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem("ffcw_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ffcw_"+k,JSON.stringify(v))}catch(e){}}};
+const PFX=window.BIW_KEY||"ffcw_";
+const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 const isOff=t=>t==="off"||t==="rest";
 const teamTrack=t=>/U1[3-6]/.test(t)?"dev":"mat";
 const D=s=>new Date(s+"T00:00:00"),ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const now=new Date(),todayIdx=(now.getDay()+6)%7,todayKey=ymd(now);
 const curWk=()=>{const t=D(todayKey);let k=CAL.findIndex(c=>t>=D(c.m)&&(t-D(c.m))<7*864e5);return k<0?(t<D(CAL[0].m)?0:CAL.length-1):k};
-let S={track:"dev",prac:store.get("prac",[1,3]),w:curWk(),sel:null,rpe:"",body:"",lk:null};
+let S={track:"dev",prac:store.get("prac",window.BIW_PRAC||[1,3]),w:curWk(),sel:null,rpe:"",body:"",lk:null};
 Object.defineProperty(S,"blk",{get(){return CAL[S.w].blk||1}});
 let checks=store.get("chk",{});
+const W1=CAL.find(c=>!c.preview)||CAL[0],W1TXT="Week 1 starts Monday, "+D(W1.m).toLocaleDateString(undefined,{month:"short",day:"numeric"})+".";
 const inProgram=()=>{const t=D(todayKey);return t>=D(CAL[0].m)&&t<=new Date(D(CAL[CAL.length-1].m).getTime()+6*864e5)};
 
 // Game day: a player marks any date as a game. In winter a game day works like a practice day (no jumping).
@@ -76,8 +78,8 @@ function render(){
   if(ymd(dayDate())!==S.lk)loadDay();
   $("weekstrip").innerHTML=P.map((t,d)=>{const dt=dayDate(d),k=ymd(dt);return `<button type="button" data-d="${d}" class="${k===todayKey?"today":""} ${DL[k]&&DL[k].tot&&DL[k].done>=DL[k].tot?"done":""}" aria-pressed="${d===curDay()}" style="--c:${DT[t][1]}" aria-label="${DOW[d]} ${fmt(dt)} ${DT[t][0]}"><b>${DOW[d]}</b><small>${dt.getDate()}</small><i></i><span>${SHORT[t]}</span></button>`}).join("");
   const t0=D(todayKey);
-  $("prevbanner").hidden=!CAL[curWk()].preview||!inProgram();{const q=CAL[curWk()];if(q.preview){const a=D(q.m),b=D(q.m);b.setDate(b.getDate()+6);$("prevbanner").innerHTML=`<b>${q.lbl} · ${fmt(a)}–${fmt(b)}.</b> ${q.pb} <b>Week 1 starts Monday, Dec 14.</b>`}}
-  $("wkline").textContent=t0<D(CAL[0].m)?"Get-set week starts Monday, Nov 30. Week 1 starts Monday, Dec 14.":!inProgram()?"Program complete. Nice work.":`${c.preview?c.lbl:c.wk?"Week "+c.wk+" of "+NWK:"Break week"} · ${fmt(D(c.m))}–${fmt(dayDate(6))} · ${c.f}`;
+  $("prevbanner").hidden=!CAL[curWk()].preview||!inProgram();{const q=CAL[curWk()];if(q.preview){const a=D(q.m),b=D(q.m);b.setDate(b.getDate()+6);$("prevbanner").innerHTML=`<b>${q.lbl} · ${fmt(a)}–${fmt(b)}.</b> ${q.pb} <b>${W1TXT}</b>`}}
+  $("wkline").textContent=t0<D(CAL[0].m)?(CAL[0].preview?(CAL[0].lbl||"Preview week")+" starts Monday, "+fmt(D(CAL[0].m))+". ":"")+W1TXT:!inProgram()?(window.BIW_DONE||"Program complete. Nice work."):`${c.preview?c.lbl:c.wk?"Week "+c.wk+" of "+NWK:"Break week"} · ${fmt(D(c.m))}–${fmt(dayDate(6))} · ${c.f}`;
   $("cal").innerHTML=CAL.map((x,k)=>{const s=D(x.m),e=new Date(s);e.setDate(s.getDate()+6);const ws=x.preview?(x.lbl?x.lbl.split(" ")[0]:"Preview"):x.wk?"Wk "+x.wk:"Break";return `<li class="${k===S.w?"now":""}" data-k="${k}" role="button" tabindex="0"><b>${ws}</b><span>${x.f}</span><em>${fmt(s)}–${fmt(e)}</em></li>`}).join("");
   $("brk").hidden=!c.brk;
   $("preview").hidden=!c.preview;if(c.pn)$("preview").textContent=c.pn;
@@ -122,7 +124,7 @@ function progress(){
   for(let g=0;g<90;g++){const k=ymd(x);if(k<first)break;if(offs.has(k)){x.setDate(x.getDate()-1);continue}if(ok(k)){s++;x.setDate(x.getDate()-1)}else break}
   $("stats").innerHTML=[[s,"day streak"],[logged,"days logged"],[full,"full sessions"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
   $("pbar").style.width=Math.min(100,logged/total*100)+"%";
-  $("pnote").textContent=`${logged} of ${total} workout days logged. Counting starts Week 1 (Mon Dec 14). Days off and holidays don't break your streak.`;
+  $("pnote").textContent=`${logged} of ${total} workout days logged. Counting starts Week 1 (Mon ${fmt(D(W1.m))}). Days off and holidays don't break your streak.`;
   const TD=[];CAL.forEach(c=>(c.test||[]).forEach(d=>{const y=D(c.m);y.setDate(y.getDate()+d);TD.push(ymd(y))}));
   const num=(f,t)=>t.lr?(+f[t.id+"L"]||0)+(+f[t.id+"R"]||0):(+f[t.id]||0);
   const weak=[];
@@ -133,7 +135,7 @@ function progress(){
     const lf=[...fs].reverse().find(f=>num(f,t));
     if(t.lr&&lf){const L=+lf[t.id+"L"]||0,Rr=+lf[t.id+"R"]||0;if(L&&Rr&&Math.min(L,Rr)/Math.max(L,Rr)<0.9)weak.push(`${t.n} (${L<Rr?"left":"right"})`)}
     return `<tr><td>${t.n}${t.lr?" L/R":""}</td>${vals.map(v=>`<td>${v||"–"}</td>`).join("")}<td>${ch||"–"}</td></tr>`}).join("");
-  $("tnote").textContent=weak.length?"Do a few extra reps on your weaker side: "+weak.join(", ")+". It's normal for one side to be a bit weaker. It's something to work on, not a problem.":"No testing during Built in Winter. Fitness testing is the first week of February.";
+  $("tnote").textContent=weak.length?"Do a few extra reps on your weaker side: "+weak.join(", ")+". It's normal for one side to be a bit weaker. It's something to work on, not a problem.":(window.BIW_TNOTE||"No testing during Built in Winter. Fitness testing is the first week of February.");
 }
 function mobRender(){
   const m=S.mob||"pre",L=m==="pre"?MOBPRE:MOBPOST;
@@ -156,7 +158,7 @@ $("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
 $("rpe").onclick=e=>{const b=e.target.closest("button");if(b){S.rpe=S.rpe===b.dataset.v?"":b.dataset.v;render()}};
 $("body").onclick=e=>{const b=e.target.closest("button");if(b){S.body=b.dataset.v;render()}};
 {const v=store.get("name",null);if(v!=null)$("name").value=v;$("name").addEventListener("input",()=>{store.set("name",$("name").value);update()})}
-const tv=store.get("team",null);$("team").value=(tv==="U13 RL"||tv==="U14 RL")?tv:"U13 RL";
+const tv=store.get("team",null);{const ops=[...$("team").options].map(o=>o.value);$("team").value=ops.includes(tv)?tv:ops[0];S.track=teamTrack($("team").value)}
 $("team").addEventListener("change",()=>{store.set("team",$("team").value);S.track=teamTrack($("team").value);store.set("track",S.track);render()});
 $("cal").onclick=e=>{const li=e.target.closest("li");if(!li)return;S.w=+li.dataset.k;S.sel=null;render()};
 $("cal").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}};
