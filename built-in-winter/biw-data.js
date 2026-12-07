@@ -3,8 +3,9 @@ const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const TRACKS=[["dev","Developing 13–16"],["mat","Mature 17–19"]];
 const DT={td:["Practice day","var(--slate)"],la:["Legs A","var(--blue)"],lb:["Legs B","var(--blue)"],cr:["Core & injury-proofing","var(--slate)"],rec:["Easy day","var(--silver)"],rest:["Day off","transparent"],off:["Holiday – off","transparent"],test:["Test day","var(--ink)"]};
 const DAYNOTE={td:"Before practice: do the Mobility Before routine (or your coach runs it with the team). After practice (or later today): core, push-ups and rows, calves and feet, then the Mobility After routine. No jumping today.",rest:"Rest up. A walk or easy stretching is fine. Days off don't break your streak.",la:"Home workout: leg strength. About 45 minutes.",lb:"Home workout: jumps first, then one-leg strength. About 45 minutes.",cr:"Home workout: core, push-ups and rows, and exercises that help prevent injuries. About 45 minutes.",rec:"Light bands, stretching and balance. No strength work, no jumping.",off:"Take the day off. Optional: 1 round of bands.",test:"Do the band warm-up, then the tests while you're fresh, then stretch. Type your results in the Test day box."};
-const NWK=6;
-const CAL=[
+// A page can set window.BIW_CAL / BIW_NWK before loading this file to run its own calendar.
+const NWK=window.BIW_NWK||6;
+const CAL=window.BIW_CAL||[
  {m:"2026-11-30",wk:0,blk:1,preview:1,lbl:"Get-set week",f:"Get set · set up and try a few exercises",
   pb:"Set up your player info, look through your week, watch the videos and try a few exercises at an easy pace. Next week is an Explore week.",
   pn:"Get-set week: try 1 round of anything that looks new, at an easy pace. Focus on form and watch the videos.",dn:"Get-set week: 1 round, easy pace."},
