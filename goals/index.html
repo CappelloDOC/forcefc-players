@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026/27 Goals · Force FC</title>
+<meta name="description" content="Every Force FC goal from the 2026/27 season, by team, with the clip to watch.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Force FC Player Resources">
+<meta property="og:title" content="2026/27 Goals · Force FC">
+<meta property="og:description" content="Every Force FC goal from the 2026/27 season, by team, with the clip to watch.">
+<meta property="og:url" content="https://forcefc-players.com/goals/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--force-bg);color:var(--force-text);font:16px/24px var(--force-body)}
+header{background:#000;border-bottom:1px solid var(--force-line);padding:20px 16px}
+header .in{max-width:700px;margin:0 auto;display:flex;align-items:center;gap:16px}
+header img{width:64px;height:auto;flex:none}
+h1,h2,h3{font-family:var(--force-display);margin:0}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.1;font-weight:800;text-transform:uppercase;color:#fff}
+.eyebrow{margin:4px 0 0;font:600 13px/16px var(--force-display);text-transform:uppercase;letter-spacing:.12em;color:var(--force-link)}
+main{max-width:700px;margin:0 auto;padding:8px 16px 48px}
+.intro{margin:20px 0 0;color:var(--force-mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:16px}
+.stats div{background:var(--force-raised);border-top:3px solid var(--force-primary);border-radius:4px;padding:10px 12px}
+.stats b{display:block;font:800 28px/32px var(--force-display);color:#fff}
+.stats span{font:600 12px/16px var(--force-display);text-transform:uppercase;letter-spacing:.1em;color:var(--force-mute)}
+.pick{position:sticky;top:0;z-index:5;background:var(--force-bg);border-bottom:1px solid var(--force-line);margin:16px -16px 0;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--force-line);border-radius:4px;background:var(--force-raised);color:#fff;font:700 15px/18px var(--force-display);text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--force-primary);border-color:var(--force-primary)}
+.pick button:focus-visible,.goal:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}
+h2{font-size:20px;line-height:26px;font-weight:700;margin-top:28px;text-transform:uppercase;letter-spacing:.02em}
+h2 small{font:600 13px var(--force-body);color:var(--force-mute);text-transform:none;letter-spacing:0;margin-left:6px}
+.list{display:grid;gap:8px;margin-top:10px}
+.goal{display:flex;align-items:center;gap:12px;background:var(--force-raised);border:1px solid var(--force-line);border-left:4px solid var(--force-primary);border-radius:4px;padding:12px 14px;color:#fff;text-decoration:none;min-height:64px}
+.goal:hover{border-color:var(--force-accent)}
+.goal .min{flex:none;width:44px;font:800 20px/1 var(--force-display);color:var(--force-link)}
+.goal .tx{flex:1}
+.goal .tx b{display:block;font:700 17px/22px var(--force-display);text-transform:uppercase;letter-spacing:.02em}
+.goal .tx span{font-size:14px;line-height:19px;color:var(--force-mute)}
+.goal .sc{flex:none;font:700 16px var(--force-display);background:#000;border-radius:4px;padding:4px 8px}
+.goal .play{flex:none;width:28px;height:28px;border-radius:50%;background:var(--force-primary);display:grid;place-items:center}
+.note{margin-top:28px;color:var(--force-mute);font-size:14px;line-height:20px}
+.back{display:inline-block;margin-top:16px;color:var(--force-link)}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a>
+    <div><h1>2026/27 Goals</h1><p class="eyebrow">Force FC · One Club. One Family.</p></div>
+  </div>
+</header>
+<main>
+  <p class="intro">Every goal we score this season, by team. Tap a goal to watch the clip. Watch what happens before the finish: the support, the movement and the runs that made it.</p>
+  <div class="stats" id="stats"></div>
+  <nav class="pick" id="pick" aria-label="Choose a team"></nav>
+  <div id="out"></div>
+  <p class="note">Clips open in Veo. New goals are added after each weekend.</p>
+  <a class="back" href="../">← All player resources</a>
+</main>
+<footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
+<script>
+var CLIP="https://app.veo.co/clubs/bruce-wiegand/clips/";
+var TEAMS=["U13","U14","U16 RL","U17 RL","U19"];
+/* Newest weekend first. Add a weekend: copy a block, keep team labels from TEAMS. */
+var WEEKENDS=[
+ {dates:"Dec 5–6, 2026",goals:[
+  {team:"U13",opp:"Springfield",day:"Dec 6",min:12,score:"1–0",clip:"4a07de8a-303b-4f50-8eca-1ec387ecbdf0"},
+  {team:"U13",opp:"Springfield",day:"Dec 6",min:60,score:"2–1",clip:"6aada86f-d889-48d6-be63-8ac4866f71a2"},
+  {team:"U13",opp:"Colorado Rush",day:"Dec 5",min:15,score:"1–0",clip:"e76d80ac-0eb8-4d58-852c-a5f98c2a0aa9"},
+  {team:"U14",opp:"",day:"Dec 5",min:51,score:"1–0",clip:"cedbd406-7cbc-49af-9f0a-eba1bc7d4f78"},
+  {team:"U17 RL",opp:"Lobos Rush",day:"Dec 5",min:19,score:"1–1",clip:"c03aed3c-4ef2-417b-b3c5-336a72e20a32"},
+  {team:"U17 RL",opp:"Lobos Rush",day:"Dec 5",min:38,score:"2–1",clip:"16828fe9-0aee-43b5-b063-d757a7710a9e"},
+  {team:"U17 RL",opp:"Lobos Rush",day:"Dec 5",min:80,score:"3–1",clip:"a3a3a7ac-d5c0-4119-98f4-cc091525eeaa"},
+  {team:"U19",opp:"Eclipse",day:"Dec 5",min:27,score:"1–0",clip:"973a1cab-7986-41fd-9026-ba43650c00da"},
+  {team:"U19",opp:"Eclipse",day:"Dec 5",min:42,score:"2–0",clip:"58567b8f-a25e-4fc2-b7e5-909f1e2210af"},
+  {team:"U19",opp:"Eclipse",day:"Dec 5",min:45,score:"3–0",clip:"2cb2cbb9-84dc-4157-af19-696ef4367f43"},
+  {team:"U19",opp:"United",day:"Dec 5",min:2,score:"1–0",clip:"424b39c6-8794-4f51-8456-753760a6c277"},
+  {team:"U19",opp:"United",day:"Dec 5",min:47,score:"2–0",clip:"8038d950-97dd-4808-a3e1-0690cb20ba59"},
+  {team:"U19",opp:"United",day:"Dec 5",min:67,score:"3–0",clip:"321c4b94-0910-4423-99bc-b4a1dd5c71b2"},
+  {team:"U19",opp:"United",day:"Dec 5",min:69,score:"4–0",clip:"7328aed4-ebe2-448d-a29c-95fcb47552dc"},
+  {team:"U19",opp:"United",day:"Dec 5",min:80,score:"5–0",clip:"1a96bbce-07af-476f-8cb7-239bcbb91837"}
+ ]}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var all=[];WEEKENDS.forEach(function(w){w.goals.forEach(function(g){all.push(g)})});
+var sel="All";
+function render(){
+  var list=sel==="All"?all:all.filter(function(g){return g.team===sel});
+  var teams={};all.forEach(function(g){teams[g.team]=1});
+  document.getElementById("stats").innerHTML='<div><b>'+list.length+'</b><span>Goals</span></div><div><b>'+(sel==="All"?Object.keys(teams).length:1)+'</b><span>Teams</span></div><div><b>'+WEEKENDS.length+'</b><span>Weekends</span></div>';
+  document.getElementById("pick").innerHTML=["All"].concat(TEAMS.filter(function(t){return teams[t]})).map(function(t){return '<button type="button" aria-pressed="'+(t===sel)+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
+  var html="";
+  WEEKENDS.forEach(function(w){
+    TEAMS.forEach(function(t){
+      var gs=w.goals.filter(function(g){return g.team===t&&(sel==="All"||sel===t)}).sort(function(a,b){return a.day===b.day?a.min-b.min:(a.day<b.day?1:-1)});
+      if(!gs.length)return;
+      html+='<h2>'+esc(t)+'<small>'+esc(w.dates)+' · '+gs.length+' goal'+(gs.length>1?'s':'')+'</small></h2><div class="list">';
+      gs.forEach(function(g){
+        html+='<a class="goal" href="'+CLIP+esc(g.clip)+'/" target="_blank" rel="noopener"><span class="min">'+g.min+'’</span><span class="tx"><b>'+(g.opp?'vs '+esc(g.opp):'League game')+'</b><span>'+esc(g.day)+'</span></span><span class="sc">'+esc(g.score)+'</span><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span></a>';
+      });
+      html+='</div>';
+    });
+  });
+  document.getElementById("out").innerHTML=html;
+}
+document.getElementById("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sel=b.getAttribute("data-t");render()});
+render();
+</script>
+</body>
+</html>
