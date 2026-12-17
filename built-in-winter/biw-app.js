@@ -26,6 +26,11 @@ const inProgram=()=>{const t=D(todayKey);return t>=D(CAL[0].m)&&t<=new Date(D(CA
 DT.game=["Game day","var(--blue2)"];SHORT.game="Game";
 DAYNOTE.game="Winter game day: treat it like a practice day. Before the game: do the Mobility Before routine. After the game (or later today): core, push-ups and rows, calves and feet, then the Mobility After routine. No jumping today. Good luck!";
 let games=store.get("games",{});
+// A page can add its own day types (window.BIW_EXTRA) and fixed weeks (CAL entry "fix": 7 day types, Mon–Sun).
+// Each extra type: {lbl, c (colour), sh (short label), note, sess:[{id,title,dose,items:[[name,dose,video search]]}]}.
+// Item doses can step through the weeks with "a|b|c|d", picked by the CAL entry's "ph" (0, 1, 2, 3).
+const XT=window.BIW_EXTRA||{};
+Object.keys(XT).forEach(k=>{DT[k]=[XT[k].lbl,XT[k].c];SHORT[k]=XT[k].sh;DAYNOTE[k]=XT[k].note});
 {const gw=document.createElement("div");gw.className="chips";gw.style.marginTop="8px";gw.innerHTML='<button type="button" id="gamebtn" aria-pressed="false"></button>';$("weekstrip").after(gw)}
 
 function plan(w=S.w){
@@ -35,6 +40,7 @@ function plan(w=S.w){
 }
 function plan0(w){
   const c=CAL[w];
+  if(c.fix){const o=[...c.fix];(c.off||[]).forEach(d=>o[d]="off");return o}
   if(c.brk){const o=[...BREAK];(c.off||[]).forEach(d=>o[d]="off");return o}
   const bl=[...(c.off||[]),...(c.rec||[])];
   const out=basePlan(S.prac.filter(d=>!bl.includes(d)),bl);
@@ -57,6 +63,7 @@ const it=(arr,i)=>arr.map(([n,d,q])=>[n,dose(d,i),q]);
 
 function sessions(day){const o=sessions0(day),c=CAL[S.w];if(c&&c.brk&&CARDIO[day])o.push(CARDIO[day]);return o}
 function sessions0(day){
+  if(XT[day]){const ph=CAL[S.w].ph||0;return XT[day].sess.map(x=>({...x,items:it(x.items,ph)}))}
   const blk=S.blk,i=(S.track==="mat"?2:0)+(blk-1),core=it(blk===1?CORE1:CORE2,i),band={id:"b",title:"Band warm-up",dose:BANDDOSE[day],items:BANDS};
   const fin={id:"c",title:"Core to finish",dose:"Pick any 4 and go through them 2 times",items:core.slice(0,4)};
   if(day==="test")return[{...band,dose:"Go through the list 1 time, 10 reps each"},{id:"t",title:"Tests",dose:"Rest 1–2 min between tests",items:[...TESTS.map(t=>[t.n,t.h+(t.lr?", each leg/side":""),t.q]),["Movement videos","Film yourself doing: split squat, single-leg RDL, side plank, side hop landing","lateral hop and stick"]]},{id:"m",title:"Mobility",dose:"10 min",items:[["Mobility: After routine","Tap Daily mobility above",""]]}];
@@ -79,6 +86,7 @@ function chips(el,opts,get,set){el.innerHTML=opts.map(([v,l])=>`<button type="bu
 
 function render(){
   chips($("track"),TRACKS,v=>S.track===v,v=>{S.track=v;store.set("track",v)});
+  {const fx=!!CAL[S.w].fix;$("prac").hidden=fx;const pn=$("pracfix");if(pn)pn.hidden=!fx;const po=$("pracnote");if(po)po.hidden=fx}
   chips($("prac"),DOW.map((d,k)=>[k,d]),v=>S.prac.includes(+v),v=>{v=+v;S.prac=S.prac.includes(v)?S.prac.filter(x=>x!==v):[...S.prac,v].sort();store.set("prac",S.prac)});
   const P=plan(),DL=store.get("days",{}),c=CAL[S.w];
   if(ymd(dayDate())!==S.lk)loadDay();

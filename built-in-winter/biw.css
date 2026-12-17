@@ -36,6 +36,8 @@ header p{margin:6px 0 0;font:600 13px/16px var(--disp);text-transform:uppercase;
 .bar i{display:block;height:100%;width:0;background:var(--blue2);transition:width .3s}
 .creed{margin-top:24px;padding:0 0 8px}
 .creed p{margin:8px 0 0}
+.creed ul.wk2{margin:8px 0 0;padding-left:20px}
+.creed ul.wk2 li{margin:4px 0}
 .eyebrow{font:600 13px/16px var(--disp);text-transform:uppercase;letter-spacing:.12em;color:var(--link);margin:0!important}
 .creed h2{margin:4px 0 0}
 .stds{display:flex;justify-content:center;align-items:center;gap:clamp(6px,2.5vw,16px);background:var(--blue);color:var(--white);border-radius:2px;padding:12px 8px;margin:16px 0 8px!important;white-space:nowrap}
