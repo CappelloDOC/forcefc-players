@@ -5,6 +5,7 @@
   var LOG_URL = "https://script.google.com/macros/s/AKfycbx7aymLtAAjNrBnZyJIBQBrsrLjBBk23bp-Jw4YD2IF0BhpTI8TYGV6OuKp82hfbxuGbw/exec";
   var TEAMS = ["U13/14G Premier", "U13B ECNL RL", "U13B Elite", "U13B Premier", "U13G Elite", "U13G N1", "U14B ECNL RL", "U14B Elite", "U14B Premier", "U14G Elite", "U14G N1", "U15/16/17G Premier", "U15/16B Premier", "U15/U16B Elite", "U15B ECNL RL", "U15B N1", "U15G N1", "U16B ECNL RL", "U16B N1", "U16G N1", "U17B ECNL RL", "U17G N1", "U18/19G N1", "U19/U17 B N1", "U19B ECNL RL"];
   var STD = ["Attention", "Intensity", "Intent"];
+  var MOM = ["With the ball", "We lose it", "Without the ball", "We win it"];
   var RATE = ["Emerging", "Developing", "Applying", "Consistent", "Impactful"];
   var PFX = "ffc-grow-";
   var get = function (k, d) { try { var v = localStorage.getItem(PFX + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
@@ -22,8 +23,8 @@
       '<div class="gtop"><div class="num">MY GROWTH</div><h2 id="growh">Review and reflect</h2>' +
       '<p>Watch one half of a game and follow only yourself. Tap each time the moment comes up. Then rate yourself, pick your next step and send it to your coach. Do it after our first games and every two weeks this winter.</p>' +
       '<ol class="gsteps"><li>Watch</li><li>Tally</li><li>Rate yourself</li><li>Next step</li><li>Send</li></ol></div>' +
-      '<h3 class="gh">1 · Tally your film</h3><div class="tal">' + a.film.map(function (f, i) {
-        return '<div class="tk" data-i="' + i + '"><div class="tq"><b>' + esc(f[1]) + '</b><small>' + esc(f[0]) + '</small><span>' + esc(f[2]) + '</span></div>' +
+      '<h3 class="gh">1 · Tally your film</h3><p class="note">One KPI for each moment. Your target: <b>75%</b> at U13–U16, <b>90%+</b> at U17+. Hit 90% on all four across three reviews and your coach will look at a bigger challenge for you.</p><div class="tal">' + a.film.map(function (f, i) {
+        return '<div class="tk" data-i="' + i + '"><div class="tq"><small>' + esc(MOM[i] || "") + ' · ' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b><span>' + esc(f[2]) + '</span></div>' +
           '<div class="tb"><button type="button" class="yes" data-i="' + i + '" data-k="0">✓ Did it <em></em></button><button type="button" class="no" data-i="' + i + '" data-k="1">✗ Missed <em></em></button>' +
           '<span class="pct" aria-live="polite"></span><button type="button" class="und" data-i="' + i + '" aria-label="Undo last tap for ' + esc(f[1]) + '">Undo</button></div></div>';
       }).join("") + '</div>' +

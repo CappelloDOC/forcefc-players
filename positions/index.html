@@ -130,6 +130,21 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 #ghw{margin-top:10px}.ghist{margin:4px 0 0;padding-left:18px;color:var(--force-mute);font-size:14px}
 .grow>.note:last-of-type{margin-bottom:12px}
 .grow{padding-bottom:16px}
+.stg{display:grid;gap:12px;margin-top:12px}
+.sg{background:var(--force-raised);border-radius:4px;padding:14px 16px}
+.sgh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.sgh b{font:800 19px var(--force-display);text-transform:uppercase}
+.sgh span{color:var(--force-mute);font-size:14px}
+.sgh .tgt{margin-left:auto;font:800 15px var(--force-display);color:#fff;background:var(--force-primary);border-radius:4px;padding:2px 10px}
+.sq{margin:2px 0 0;font-style:italic;color:var(--force-mute);font-size:14px}
+.sm{display:grid;gap:8px;margin-top:10px}
+@media(min-width:700px){.sm{grid-template-columns:1fr 1fr}}
+.sm div{border-left:3px solid var(--c);padding:2px 0 2px 10px}
+.sm span{font:700 12.5px var(--force-display);text-transform:uppercase;letter-spacing:.06em;color:var(--force-link)}
+.sm p{margin:2px 0 0;font-size:15px;line-height:21px}
+.kpi4{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.kpi4{grid-template-columns:1fr 1fr}}
+.kpi4 p{margin:6px 0 0;font-size:15px;line-height:21px}.kpi4 .no{color:var(--force-mute)}
 </style>
 </head>
 <body>
@@ -145,9 +160,9 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
   <div id="view"></div>
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
-<script src="data.js"></script>
-<script src="abilities.js"></script>
-<script src="growth.js?v=2026-12-19a"></script>
+<script src="data.js?v=2026-12-19b"></script>
+<script src="abilities.js?v=2026-12-19b"></script>
+<script src="growth.js?v=2026-12-19b"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -157,8 +172,8 @@ var MOM=[["ip","In possession","#085eab",["ippi","c2d","fta"]],["lose","We lose 
 var code=function(id){for(var i=0;i<D.principles.length;i++)if(D.principles[i].id===id)return D.principles[i].code;return id};
 function table(head,rows){return '<div class="tw"><table class="tbl"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>'}
 function list(a){return '<ul>'+a.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>'}
-function stageRows(items){return A.stages.map(function(s,i){var v=items[i];return '<tr><th>'+esc(s[0])+'<small>'+esc(s[1])+'</small></th><td>'+(typeof v==="string"?esc(v):list(v||[]))+'</td></tr>'})}
-var RATE='<h2>Rating scale</h2>'+table(["Rating","What it means"],[["1 Emerging","Rarely, even with help"],["2 Developing","Sometimes"],["3 Applying","In familiar situations"],["4 Consistent","50–75% of the time, even under pressure"],["5 Impactful","Every big moment, on your own"]].map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}));
+function stageCards(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"];return '<div class="stg">'+A.stages.map(function(st){var v=ch[st[5]]||[];return '<div class="sg"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}).join("")+'</div>'}
+var RATE='<h2>Rating scale</h2><p class="note" style="margin:6px 0 0">Your film tally turns into your rating. Targets: Foundational 50%, Developmental 65%, Competitive 75%, Performance 90%+.</p>'+table(["Rating","On film","What it means"],[["1 Emerging","Under 25%","Rarely, even with help"],["2 Developing","25–39%","Sometimes"],["3 Applying","40–49%","In familiar situations"],["4 Consistent","50–75%","Most of the time, even under pressure"],["5 Impactful","Over 75%","Every big moment, on your own"]].map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}))+'<div class="card" style="margin-top:10px"><div class="k">Ready for more</div><p>'+esc(A.ready||"")+'</p></div>';
 function every(){
   var E=A.every;if(!E)return '';
   var kv=function(a){return a.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'})};
@@ -166,7 +181,7 @@ function every(){
   '<h2>On the ball</h2>'+table(["Ability","What it looks like"],kv(E.ball))+
   '<h2>Off the ball</h2>'+table(["Ability","What it looks like"],kv(E.off))+
   '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../builtinwinter/">Built in Winter</a> program builds these.</p>'+table(["Ability","What it looks like"],kv(E.phys))+
-  '<h2>Checkpoints by stage</h2><p class="note" style="margin:6px 0 0">Find your team’s stage. You should be able to do everything at your stage and the stages before it.</p>'+table(["Stage","You can"],stageRows(E.checks))+
+  '<h2>Checkpoints by stage</h2><p class="note" style="margin:6px 0 0">Find your team’s stage. You should be able to do everything at your stage and the stages before it.</p>'+'<p class="note" style="margin:6px 0 0"><b>Discovery · U7 and younger:</b> '+esc(A.discovery)+'</p>'+stageCards(E.checks)+
   '<h2>My growth: review your film</h2><p class="note" style="margin:6px 0 0">Pick your position above and scroll to <b>My growth</b>: tally your film, rate yourself and send it to your coach.</p><ol class="steps"><li>Pick one fall game. Watch one half and follow only yourself.</li><li>Open your position and find your 3 Film KPIs.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
 }
 function csv(p,a){
@@ -180,7 +195,7 @@ function extra(p){
   return {
     need:'<h2>What you need</h2>'+table(["Type","Ability"],a.tech.map(function(t){return '<tr><th>Technical</th><td>'+esc(t)+'</td></tr>'}).concat(a.phys.map(function(t){return '<tr><th>Physical</th><td>'+esc(t)+'</td></tr>'})))+
       '<div class="cards" style="grid-template-columns:1fr"><div class="card"><div class="k">Read the game</div><p>'+esc(a.read)+'</p></div></div>',
-    film:'<h2>Checkpoints by stage</h2>'+table(["Stage","You can"],stageRows(a.checks))+
+    film:'<h2>Checkpoints by stage</h2>'+stageCards(a.checks)+
       '<div id="growth"></div><a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>'
   };
 }
@@ -204,7 +219,7 @@ function show(id,scroll){
    '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
    x.need+
    '<h2>Your role in every principle</h2><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div>'+
-   '<h2>How we measure you</h2><p class="note" style="margin:6px 0 0">The player KPIs that matter most in this position. In your evaluation (IDP) you’re rated 1 to 5 on each principle, on Attention, Intensity and Intent.</p><div class="cards">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3><p>'+esc(k.def_)+'</p></div>'}).join("")+'</div>'+
+   '<h2>How we measure you</h2><p class="note" style="margin:6px 0 0">One KPI for each moment of the game. Count them on film in <b>My growth</b> below. Your % is your rating: 4 is 50–75%, 5 is over 75%.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
    x.film+
    '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
    '<h2>Words to know</h2><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div>';
