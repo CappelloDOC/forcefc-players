@@ -208,7 +208,7 @@ function pitch(p){
   return '<div class="pitchwrap"><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
   '<div class="shape">'+esc(out?sh.oop:sh.ip)+'</div><p>'+esc(out?sh.oopNote:sh.ipNote)+'</p>'+
   '<svg class="pitch" viewBox="0 0 68 105" role="img" aria-label="Team shape with your position in blue. We attack toward the top."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
-  '<p class="note" style="margin:10px 0 0">Your position is in blue. Tap any player to open that position. We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
+  '<p class="note" style="margin:10px 0 0">'+(p.dots.length?'Your position is in blue. Tap any player to open that position. ':'Tap your position to open it. ')+'We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
 }
 function show(id,scroll){
   var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
