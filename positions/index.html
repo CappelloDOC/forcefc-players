@@ -48,6 +48,7 @@ h2{font-size:22px;line-height:28px;font-weight:700;margin-top:32px;text-transfor
 svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .pitch .gr{fill:#1f5a28}.pitch .ln{fill:none;stroke:rgba(255,255,255,.6);stroke-width:.35}
 .pitch g circle{fill:#3a3a3e;stroke:rgba(255,255,255,.7);stroke-width:.4}
+.pitch g[data-go]{cursor:pointer}.pitch g[data-go]:hover circle,.pitch g[data-go]:focus circle{stroke:#fff;stroke-width:.9}.pitch g:focus{outline:none}
 .pitch g.on circle{fill:var(--force-primary);stroke:#fff;stroke-width:.9}
 .pitch g text{font:700 2.8px var(--force-body);fill:#fff;text-anchor:middle;dominant-baseline:central}
 @media(prefers-reduced-motion:no-preference){.pitch g{transition:transform .6s ease}}
@@ -177,7 +178,7 @@ var RATE='<h2>Rating scale</h2><p class="note" style="margin:6px 0 0">Your film 
 function every(){
   var E=A.every;if(!E)return '';
   var kv=function(a){return a.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'})};
-  return '<section class="hero"><div class="num">ALL POSITIONS</div><h2>Every Force player</h2><p>Every player needs these abilities first. Your position adds detail on top. Rate yourself 1 to 5 on each one, then pick your position above.</p></section>'+
+  return '<section class="hero"><div class="num">ALL POSITIONS</div><h2>Every Force player</h2><p>Every player needs these abilities first. Your position adds detail on top. Rate yourself 1 to 5 on each one, then tap your position on the pitch or pick it above.</p></section>'+pitch({dots:[]})+
   '<h2>On the ball</h2>'+table(["Ability","What it looks like"],kv(E.ball))+
   '<h2>Off the ball</h2>'+table(["Ability","What it looks like"],kv(E.off))+
   '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../builtinwinter/">Built in Winter</a> program builds these.</p>'+table(["Ability","What it looks like"],kv(E.phys))+
@@ -199,14 +200,15 @@ function extra(p){
       '<div id="growth"></div><a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>'
   };
 }
+function posOfDot(id){for(var i=0;i<D.positions.length;i++)if(D.positions[i].dots.indexOf(id)>-1)return D.positions[i];return null}
 function pitch(p){
   var sh=D.shape;
   var dots=sh.dots.map(function(d){var x=out?d[5]:d[2],y=out?d[6]:d[3],on=p.dots.indexOf(d[0])>-1;
-    return '<g class="'+(on?"on":"")+'" style="transform:translate('+x+'px,'+y+'px)" transform="translate('+x+' '+y+')"><circle r="3.4"/><text'+((out?d[4]:d[1]).length>2?' style="font-size:2.3px"':'')+'>'+esc(out?d[4]:d[1])+'</text></g>'}).join("");
+    var pp=posOfDot(d[0]);return '<g class="'+(on?"on":"")+'" data-go="'+(pp?esc(pp.id):"")+'" role="link" tabindex="0" aria-label="'+(pp?esc(pp.name):"")+'" style="transform:translate('+x+'px,'+y+'px)" transform="translate('+x+' '+y+')"><title>'+(pp?esc(pp.name):"")+'</title><circle r="3.4"/><text'+((out?d[4]:d[1]).length>2?' style="font-size:2.3px"':'')+'>'+esc(out?d[4]:d[1])+'</text></g>'}).join("");
   return '<div class="pitchwrap"><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
   '<div class="shape">'+esc(out?sh.oop:sh.ip)+'</div><p>'+esc(out?sh.oopNote:sh.ipNote)+'</p>'+
   '<svg class="pitch" viewBox="0 0 68 105" role="img" aria-label="Team shape with your position in blue. We attack toward the top."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
-  '<p class="note" style="margin:10px 0 0">Your position is in blue. We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
+  '<p class="note" style="margin:10px 0 0">Your position is in blue. Tap any player to open that position. We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
 }
 function show(id,scroll){
   var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
@@ -228,7 +230,8 @@ function show(id,scroll){
   if(scroll){try{document.getElementById("pick").scrollIntoView({block:"start"})}catch(e){}}
 }
 document.getElementById("pick").innerHTML=(A.every?'<a href="#all" data-id="all"><b>Every player</b><span>Start here</span></a>':'')+D.positions.map(function(p){return '<a href="#'+p.id+'" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><span>#'+esc(p.num)+'</span></a>'}).join("");
-document.getElementById("view").addEventListener("click",function(e){var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
 show(location.hash.slice(1),false);
 })();
