@@ -149,3 +149,4 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lg{font-size:14px;line-height:20px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--link);margin:20px 0 0}
 .blk.lib .item{padding:8px 12px}
 .blk.lib .bc{display:none}
+.chips button.now{border-color:var(--focus)}

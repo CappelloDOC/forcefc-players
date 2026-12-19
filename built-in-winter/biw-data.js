@@ -66,6 +66,60 @@ const EFF=["Easy","Solid","Hard","Very hard","All out"];
 // Library pieces both pages share.
 const MOBLIB={g:"Mobility before and after",list:[...MOBPRE.map((x,k)=>({id:"mp"+k,title:"Before · "+x.t.replace(/^\d · /,""),dose:x.d,items:x.items})),...MOBPOST.map((x,k)=>({id:"mq"+k,title:"After · "+x.t.replace(/^\d · /,""),dose:x.d,items:x.items}))]};
 const XLIB=[{id:"ff",title:"Feet & ankles",min:8,dose:"Good before any session",items:FEET},{id:"ip",title:"Injury-proofing",min:8,dose:"Groin, hamstrings, balance",items:ROB},{id:"bd",title:"Bands",min:6,dose:"Go through the list 1–2 times, 10–15 reps each",items:BANDS},{id:"cx",title:"Core",min:10,dose:"Go through the list 2 times",items:CORE2.map(([n,d,q])=>[n,Array.isArray(d)?d[0]:d,q])},{id:"pw",title:"Fast core",min:6,dose:"Move fast, rest fully",items:POWER}];
+// Speed & Agility: 10 weeks from Jan 4 (runs past Built in Winter, to Mar 14). Focus: stability and agility for body control.
+// One 75-min session a week with the team (coaches run it) and one shorter session on your own.
+// Doses step through the phases with "a|b|c|d": weeks 1–3 Control, 4–6 Change direction, 7–9 React, 10 Show it (lighter).
+const SPD_TEAM=[
+ {id:"sa",title:"Activation",min:15,dose:"Wake up the hips, ankles and trunk",items:[
+   ["Jog, skip, shuffle, backpedal, carioca","3 min, across and back","dynamic warm up soccer shuffle carioca"],
+   ["Mini band: side walk, monster walk, glute bridge march","4 min, 10 each","lateral band walk"],
+   ["Single-leg balance, reach 3 ways","2×4 each leg|2×4 each leg, eyes on a partner|2×4 each leg, catch a ball|1×4 each leg","single leg balance star excursion reach","Knee over toes, hips level."],
+   ["World's greatest stretch + hip openers","3 min","worlds greatest stretch soccer"],
+   ["A-march, A-skip, 3 build-up runs","3 min","a skip drill"]]},
+ {id:"sl",title:"Stability & landing",min:12,dose:"Freeze every landing for 2 seconds",items:[
+   ["Snap-down to stick","3×5|2×5|2×5|2×5","snap down drill landing","Hips back, chest up, quiet feet."],
+   ["Lateral hop & stick","2×5 each side|3×5 each side|2×5 each side, coach calls the direction|2×5 each side","lateral hop and stick","Land on the outside foot, knee stays over toes."],
+   ["Single-leg hop & stick","2×4 each, forward|3×4 each, forward and 45°|3×4 each, 3 directions|2×4 each","single leg hop and stick","Stick it like a statue."],
+   ["Copenhagen plank, short lever","2×15 sec each side|2×20 sec each side|2×20 sec each side, long lever if ready|2×15 sec each side","copenhagen plank knee on the bench","Hips up the whole time."]]},
+ {id:"sc",title:"Acceleration",min:10,dose:"Full speed, walk back, full rest · \"Push the ground back\"",items:[
+   ["Wall drill","2×5 each leg, slow and strong|2×5 each leg, fast switch|2×5 each leg, fast switch|1×5 each leg","wall drill acceleration","Straight line from ankle to head."],
+   ["Falling starts, 10 yd","4 reps|3 reps|2 reps|3 reps","falling start sprint drill"],
+   ["Half-kneeling or push-up starts, 10 yd","3 reps|4 reps|3 partner races|3 reps","push up start sprint drill"]]},
+ {id:"sd",title:"Change of direction",min:15,dose:"Rest 45–60 sec between reps · \"Get low before you turn\"",items:[
+   ["Sprint, stop and stick","4 reps: 10 yd, stop in 3 steps|3 reps: stop in 2 steps|3 reps: stop, then go another way|3 reps","deceleration drill sprint stop","Lower your hips as you slow down."],
+   ["Shuffle to sprint","3 each way, shuffle 3 yd then sprint 10|4 each way|4 each way, on the coach's call|3 each way","lateral shuffle to sprint drill"],
+   ["5-10-5 shuttle","2 reps, walk-through then half speed|4 reps|4 reps, timed|3 reps, timed","5 10 5 pro agility shuttle","Plant the outside foot, push off low."],
+   ["Curved run around a cone","2 each way|3 each way|3 each way, with a ball|2 each way","curved sprint cone soccer","Lean in, stay on your toes."]]},
+ {id:"sr",title:"Reactive agility",min:13,dose:"Eyes up, react, keep your balance",items:[
+   ["Mirror drill, with a partner","4×5 sec|5×6 sec|6×6 sec|4×5 sec","mirror drill reaction partner"],
+   ["Colour-cone call","4 reps, coach calls the cone|6 reps|6 reps, with a ball|4 reps","reaction cone drill colour call soccer"],
+   ["1v1 chase and evade, in a channel","4 rounds|5 rounds|6 rounds, attacker has a ball|4 rounds","1v1 tag channel agility game soccer"]]},
+ {id:"sk",title:"Cooldown",min:10,dose:"Easy, then stretch and check in",items:[
+   ["Easy jog and walk","2 min",""],
+   ["Stretch: hip flexor, hamstring, groin, calf, quad","30 sec each, each side","soccer cool down stretches"],
+   ["Check-in with your coach","Anything sore? Say so now.",""]]}];
+const SPD_SOLO=[
+ {id:"za",title:"Warm up",min:8,dose:"A space about 10 yards long, 4 markers (cones, shoes, bottles)",items:[
+   ["Mini band: side walk, monster walk, glute bridge","1 time through, 10 each","lateral band walk"],
+   ["Leg swings and ankle rocks","10 each leg","leg swings front to back warm up"],
+   ["A-skips, then 3 build-up runs","10 yd each","a skip drill"]]},
+ {id:"zb",title:"Balance & landing",min:8,dose:"Freeze every landing for 2 seconds",items:[
+   ["Single-leg balance, reach 3 ways","2×4 each leg|2×4 each leg, eyes closed on the last set|2×4 each leg, toss a ball to yourself|1×4 each leg","single leg balance star excursion reach","Knee over toes, hips level."],
+   ["Snap-down to stick","2×5","snap down drill landing"],
+   ["Lateral hop & stick","2×5 each side|3×5 each side|2×6 each side, quicker|2×5 each side","lateral hop and stick"],
+   ["Single-leg hop & stick","2×3 each|2×4 each, forward and 45°|3×4 each, 3 directions|2×3 each","single leg hop and stick"]]},
+ {id:"zc",title:"Footwork & change of direction",min:10,dose:"Quality over speed in weeks 1–3",items:[
+   ["Quick feet on a line: in-out, side to side","3×10 sec|3×15 sec|4×15 sec|3×10 sec","quick feet line drills soccer"],
+   ["Sprint, stop and stick","4 reps|4 reps, stop in 2 steps|4 reps, stop then go another way|3 reps","deceleration drill sprint stop"],
+   ["5-10-5 shuttle","2 reps, half speed|3 reps|4 reps, time it|3 reps, time it","5 10 5 pro agility shuttle","Plant the outside foot, push off low."],
+   ["Curved run around a marker","2 each way|3 each way|3 each way, with a ball|2 each way","curved sprint cone soccer"]]},
+ {id:"zd",title:"Acceleration",min:5,dose:"Full speed, walk back",items:[
+   ["Wall drill","2×5 each leg","wall drill acceleration"],
+   ["Falling starts, 10 yd","3 reps|4 reps|4 reps|3 reps","falling start sprint drill"]]},
+ {id:"ze",title:"Cool down",min:4,dose:"Hold each stretch 30 sec",items:[
+   ["Stretch: hip flexor, hamstring, groin, calf","30 sec each, each side","soccer cool down stretches"]]}];
+window.BIW_SPEED={start:"2027-01-04",weeks:10,phases:["Control","Control","Control","Change direction","Change direction","Change direction","React","React","React","Show it · lighter week"],team:SPD_TEAM,solo:SPD_SOLO};
+window.BIW_SPDPH=d=>{const w=Math.floor((d-new Date(window.BIW_SPEED.start+"T00:00:00"))/6048e5);return w<3?0:w<6?1:w<9?2:3};
 // Winter 2 day types (U13 & U14 page only; another page can set its own window.BIW_EXTRA).
 // Doses step through the three Winter 2 weeks with "wk4|wk5|wk6" (wk6 is the lighter week).
 if(!window.BIW_CAL&&!window.BIW_EXTRA){
@@ -160,20 +214,25 @@ window.BIW_EXTRA={
    {id:"b",title:"Bands",min:6,dose:"Go through the list 1 time, 10 reps each, light band",items:BANDS},
    {id:"bal",title:"Balance",min:5,dose:"6 exercises, add a ball",items:[MOB[1]]},
    BALL]},
- w2tcond:{lbl:"Team conditioning",c:"var(--ink)",sh:"Condition",
-  note:"Team conditioning with your coach. Mobility before, then stretch after. Tick it when you're done.",
-  sess:[PRE,{id:"t",title:"Team conditioning",dose:"Tick it when you're done",items:[["Team conditioning","Every rep at the effort your coach asks for",""]]},POST("conditioning")]}
+ spdT:{lbl:"Speed & agility · team",c:"var(--ink)",sh:"Speed",sp:1,
+  note:"Speed & agility with your coaches, 75 minutes. Every rep is about body control: land soft, stop on balance, turn low. Tick each block when it's done.",
+  sess:SPD_TEAM},
+ spdS:{lbl:"Speed & agility · on your own",c:"var(--ink)",sh:"Speed",sp:1,
+  note:"Speed & agility on your own, about 35 minutes. Same focus as the team session: control first, then speed. You need about 10 yards and 4 markers. Not the day before a game.",
+  sess:SPD_SOLO}
 };
-// Build a player's Winter 2 week. tr = team training days, fut / tc = futsal / team conditioning day (-1 = none). 0 = Mon … 6 = Sun.
+// Build a player's Winter 2 week. tr = team training days, fut / tc = futsal / team speed & agility day (-1 = none).
+// Players with a team speed session do the solo version on another day; players without one do the solo version once. 0 = Mon … 6 = Sun.
 window.BIW_WEEK=(tr,fut,tc)=>{
   const o=Array(7).fill(null),free=d=>o[d]==null;
   const trs=[...new Set(tr)].sort();trs.forEach((d,k)=>o[d]=k%2?"w2trB":"w2trA");
   if(fut>=0&&free(fut))o[fut]="w2fut";
-  if(tc>=0&&free(tc))o[tc]="w2tcond";
+  if(tc>=0&&free(tc))o[tc]="spdT";
   const pick=(order,ok)=>order.find(d=>free(d)&&ok(d));
   const str=pick([0,2,4,5,1,3,6],()=>true);
   if(str!=null)o[str]="w2str";
-  if(!o.includes("w2tcond")){const c=pick([2,4,1,3,5,0,6],d=>str==null||Math.abs(d-str)>=2)??pick([2,4,1,3,5,0,6],()=>true);if(c!=null)o[c]="w2cond"}
+  {const t=o.indexOf("spdT"),far=d=>(str==null||Math.abs(d-str)>=2)&&(t<0||Math.abs(d-t)>=2);
+   const c=pick([2,4,5,1,3,0,6],far)??pick([2,4,5,1,3,0,6],d=>str==null||Math.abs(d-str)>=2)??pick([2,4,5,1,3,0,6],()=>true);if(c!=null)o[c]="spdS"}
   const rest=free(6)?6:pick([5,4,3,2,1,0],()=>true);if(rest!=null)o[rest]="rest";
   return o.map(t=>t||"w2easy");
 };
@@ -182,6 +241,7 @@ window.BIW_LIB=[
  MOBLIB,
  {g:"Strength night",list:window.BIW_EXTRA.w2str.sess.map(x=>({...x}))},
  {g:"Before team training",list:[{...window.BIW_EXTRA.w2trA.sess[0],title:"Legs before training · A"},{...window.BIW_EXTRA.w2trB.sess[0],title:"Legs before training · B (landings)"}]},
+ {g:"Speed & agility on your own",list:SPD_SOLO},
  {g:"Conditioning",list:[{...window.BIW_EXTRA.w2cond.sess[1],title:"Conditioning at home"},window.BIW_EXTRA.w2cond.sess[2]]},
  {g:"Extras",list:[BALL,...XLIB]}];
 }

@@ -64,7 +64,7 @@ const it=(arr,i)=>arr.map(([n,d,q,cue])=>[n,dose(d,i),q,cue]);
 
 function sessions(day){const o=sessions0(day),c=CAL[S.w];if(c&&c.brk&&CARDIO[day])o.push(CARDIO[day]);return o}
 function sessions0(day){
-  if(XT[day]){const ph=CAL[S.w].ph||0;return XT[day].sess.map(x=>({...x,dose:dose(x.dose,ph),items:it(x.items,ph)}))}
+  if(XT[day]){const ph=XT[day].sp&&window.BIW_SPDPH?window.BIW_SPDPH(dayDate()):(CAL[S.w].ph||0);return XT[day].sess.map(x=>({...x,dose:dose(x.dose,ph),items:it(x.items,ph)}))}
   const blk=S.blk,i=(S.track==="mat"?2:0)+(blk-1),core=it(blk===1?CORE1:CORE2,i),band={id:"b",title:"Band warm-up",dose:BANDDOSE[day],items:BANDS};
   const fin={id:"c",title:"Core to finish",dose:"Pick any 4 and go through them 2 times",items:core.slice(0,4)};
   if(day==="test")return[{...band,dose:"Go through the list 1 time, 10 reps each"},{id:"t",title:"Tests",dose:"Rest 1–2 min between tests",items:[...TESTS.map(t=>[t.n,t.h+(t.lr?", each leg/side":""),t.q]),["Movement videos","Film yourself doing: split squat, single-leg RDL, side plank, side hop landing","lateral hop and stick"]]},{id:"m",title:"Mobility",dose:"10 min",items:[["Mobility: After routine","Tap Daily mobility above",""]]}];
@@ -171,10 +171,22 @@ function mobRender(){
   $("moblist").innerHTML=L.map(s=>`<div class="sec"><h3>${s.t}<small>${s.d}</small></h3>${s.items.map(([n,d])=>`<div class="item"><span style="flex:1"><span class="n">${n}</span><span class="d">${d}</span></span></div>`).join("")}</div>`).join("");
 }
 // Library tab: every supplemental workout as fold-down blocks (window.BIW_LIB, set by the page or biw-data.js).
-function libRender(){
-  const L=window.BIW_LIB,el=$("liblist");if(!L||!el)return;
-  el.innerHTML=L.map(g=>`<h3 class="lg">${g.g}</h3>`+g.list.map((s,j)=>`<details class="sec blk lib"><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc"></span><small>${dose(s.dose,0)}</small></summary>${s.items.map(([n,d,q,cue])=>`<div class="item"><span class="tx" style="flex:1"><span class="n">${n}</span> <span class="d">${dose(d,0)}</span>${cue?`<em class="cue">${cue}</em>`:""}</span>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`).join("")}</details>`).join("")).join("");
+function foldGroups(el,groups,ph=0){
+  el.innerHTML=groups.map(g=>(g.g?`<h3 class="lg">${g.g}</h3>`:"")+(g.note?`<p class="note" style="margin-top:0">${g.note}</p>`:"")+g.list.map(s=>`<details class="sec blk lib"><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc"></span><small>${dose(s.dose,ph)}</small></summary>${s.items.map(([n,d,q,cue])=>`<div class="item"><span class="tx" style="flex:1"><span class="n">${n}</span> <span class="d">${dose(d,ph)}</span>${cue?`<em class="cue">${cue}</em>`:""}</span>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`).join("")}</details>`).join("")).join("");
   el.onclick=e=>{const sm=e.target.closest("summary");if(!sm)return;e.preventDefault();const d=sm.parentElement,o=!d.open;el.querySelectorAll("details").forEach(x=>x.open=false);d.open=o;if(o)d.scrollIntoView({block:"nearest",behavior:"smooth"})};
+}
+function libRender(){const L=window.BIW_LIB,el=$("liblist");if(L&&el)foldGroups(el,L)}
+// Speed tab: the 10-week Speed & Agility program (window.BIW_SPEED). Pick a week to see that week's team and solo sessions.
+function spdRender(){
+  const P=window.BIW_SPEED,el=$("spdlist"),wk=$("spdweeks");if(!P||!el||!wk)return;
+  const st=D(P.start),cur=Math.max(0,Math.min(P.weeks-1,Math.floor((D(todayKey)-st)/6048e5)));
+  if(S.sw==null)S.sw=cur;
+  wk.innerHTML=Array.from({length:P.weeks},(_,k)=>`<button type="button" data-v="${k}" aria-pressed="${S.sw===k}"${k===cur?' class="now"':""}>${k+1}</button>`).join("");
+  wk.onclick=e=>{const b=e.target.closest("button");if(b){S.sw=+b.dataset.v;spdRender()}};
+  const a=new Date(st);a.setDate(st.getDate()+7*S.sw);const z=new Date(a);z.setDate(a.getDate()+6);
+  $("spdline").textContent=`Week ${S.sw+1} of ${P.weeks} · ${fmt(a)}–${fmt(z)} · ${P.phases[S.sw]}`;
+  const ph=window.BIW_SPDPH(a);
+  foldGroups(el,[{g:"With your team · 75 min",note:"Your coaches run this one. Tick it on your Speed day in My program.",list:P.team},{g:"On your own · 35 min",note:"Your second session of the week. About 10 yards and 4 markers.",list:P.solo}],ph);
 }
 function hist(){
   const DL=store.get("days",{}),esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
@@ -214,7 +226,7 @@ $("savej").addEventListener("click",()=>{const r=update();
 $("hist").onclick=e=>{const li=e.target.closest("li");if(!li)return;const k=li.dataset.k,w=CAL.findIndex(c=>{const a=D(c.m),b=D(c.m);b.setDate(b.getDate()+7);return D(k)>=a&&D(k)<b});if(w<0)return;S.w=w;S.sel=Math.round((D(k)-D(CAL[w].m))/864e5);render();window.scrollTo({top:$("h-week").getBoundingClientRect().top+scrollY-12,behavior:"smooth"})};
 $("hist").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.click()}};
 $("mobmode").onclick=e=>{const b=e.target.closest("button");if(b){S.mob=b.dataset.v;mobRender()}};
-render();hist();mobRender();libRender();
+render();hist();mobRender();libRender();spdRender();
 
 // Fold the player info box once a name is saved
 setTimeout(()=>{if($("name").value.trim())$("mecard").open=false},200);
