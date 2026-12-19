@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="/biw-badge_1.png">
 <link rel="apple-touch-icon" href="/biw-badge_1.png">
 <link rel="stylesheet" href="../css/site.css">
-<link rel="stylesheet" href="biw.css?v=2027-01-04b">
+<link rel="stylesheet" href="biw.css?v=2027-01-04c">
 </head>
 <body>
 <header>
@@ -29,7 +29,8 @@
 </header>
 <nav class="tabs" aria-label="Sections"><div class="in" role="tablist">
   <button type="button" role="tab" id="tab-prog" data-t="prog" aria-selected="true">My program</button>
-  <button type="button" role="tab" id="tab-speed" data-t="speed" aria-selected="false" aria-controls="speedcard">Speed &amp; acceleration</button>
+  <button type="button" role="tab" id="tab-lib" data-t="lib" aria-selected="false" aria-controls="libcard">Library</button>
+  <button type="button" role="tab" id="tab-speed" data-t="speed" aria-selected="false" aria-controls="speedcard">Speed</button>
 </div></nav>
 <main class="wrap" id="main">
   <section class="creed" aria-labelledby="h-creed">
@@ -50,17 +51,22 @@
       <div><label class="f" for="team">Age group</label><select id="team"><option value="U13 RL">U13</option><option value="U14 RL">U14</option></select></div>
     </div>
     <div class="chips" id="track" hidden></div>
-    <label class="f" id="praclab">My team practice days</label>
+    <label class="f" id="praclab">My team training days</label>
     <div class="chips sm" id="prac"></div>
-    <p class="note" id="pracfix" hidden>From Jan 4 your week is set: team training Tuesday and Thursday, futsal Friday. Nothing to tick.</p>
+    <div id="w2opts">
+      <label class="f">Futsal day (from Jan 4)</label>
+      <div class="chips sm" id="fut"></div>
+      <label class="f">Team conditioning with your coach (from Jan 4)</label>
+      <div class="chips sm" id="tc"></div>
+      <p class="note">Your week builds itself from these. Not in futsal or no team conditioning? Leave them on None, and you'll get a conditioning night at home instead.</p>
+    </div>
   </details>
 
   <section class="card" aria-labelledby="h-week">
     <h2 id="h-week">My week</h2>
     <p class="note" id="wkline" style="margin-top:0"></p>
     <div class="week" id="weekstrip"></div>
-    <p class="note" id="pracnote">Tap a day to see that session. Your week is built around your practice days. You'll never do leg workouts two days in a row, and you get one full day off every week.</p>
-    <p class="note" id="pracfixw" hidden>Tap a day to see that session. From Jan 4: Monday strength night, Tuesday and Thursday team training with a short leg block before, Wednesday conditioning night, Friday futsal, Saturday easy, Sunday off. Mobility before and stretching after every training, futsal and game. Got a weekend game? Tap the day, then mark it as a game day.</p>
+    <p class="note" id="pracnote">Tap a day to see that session. Your week is built from your training days in Player info. From Jan 4 you get a strength night, a conditioning night, a short leg block before each team training, mobility before and stretching after every training, futsal and game, and one full day off. Got a game? Tap the day, then mark it as a game day.</p>
     <div class="flag" id="preview" hidden>Preview week: try 1 round of anything that looks new, at an easy pace. Focus on form and watch the videos.</div>
     <div class="flag" id="deload" hidden>Lighter week: sets are already lowered in your sessions. Move well, stay fresh, and keep doing your mobility before and stretching after.</div>
     <div class="flag" id="pretrain" hidden>You have practice tomorrow, so only do half of the jumps today.</div>
@@ -91,12 +97,19 @@
     <p class="note">▶ opens demo videos for that exercise on YouTube.</p>
   </section>
 
+  <section class="card" id="libcard" role="tabpanel" aria-labelledby="tab-lib">
+    <p class="eyebrow" style="margin:0">Open any time</p>
+    <h2 id="h-lib">Library</h2>
+    <p class="note" style="margin-top:0">Every workout in Built in Winter, in one place. Use it to look up an exercise, repeat a block you liked, or add extra work on an easy day. Tap a block to open it and ▶ to watch a demo.</p>
+    <div id="liblist"></div>
+  </section>
+
   <section class="card" id="speedcard" role="tabpanel" aria-labelledby="tab-speed">
     <p class="eyebrow" style="margin:0">Optional · for players with gym space</p>
     <h2 id="h-speed">Speed &amp; acceleration</h2>
     <p class="note" style="margin-top:0">Want more? If you can get into a gym or any open space about 20 yards long, add this <b>1–2 times a week</b>. It takes about 25 minutes.</p>
     <ul class="note" style="padding-left:20px;margin:8px 0 0">
-      <li>Do it first, when you're fresh. From Jan 4, Saturday (your easy day) works best, unless you have a game.</li>
+      <li>Do it first, when you're fresh. From Jan 4, an easy day works best, unless you have a game the next day.</li>
       <li>Not the day before a game, and skip it on lighter weeks.</li>
       <li>Every rep is fast. Walk back and rest fully. When you start slowing down, you're done for the day.</li>
       <li>Use cones, water bottles or shoes as markers. Wear gym shoes.</li>
@@ -142,7 +155,7 @@
   </section>
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
-<script src="biw-data.js?v=2027-01-04b"></script>
-<script src="biw-app.js?v=2027-01-04b"></script>
+<script src="biw-data.js?v=2027-01-04c"></script>
+<script src="biw-app.js?v=2027-01-04c"></script>
 </body>
 </html>

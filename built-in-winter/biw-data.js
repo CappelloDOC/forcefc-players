@@ -3,9 +3,8 @@ const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const TRACKS=[["dev","Developing 13–16"],["mat","Mature 17–19"]];
 const DT={td:["Practice day","var(--slate)"],la:["Legs A","var(--blue)"],lb:["Legs B","var(--blue)"],cr:["Core & injury-proofing","var(--slate)"],rec:["Easy day","var(--silver)"],rest:["Day off","transparent"],off:["Holiday – off","transparent"],test:["Test day","var(--ink)"]};
 const DAYNOTE={td:"Before practice: do the Mobility Before routine (or your coach runs it with the team). After practice (or later today): core, push-ups and rows, calves and feet, then the Mobility After routine. No jumping today.",rest:"Rest up. A walk or easy stretching is fine. Days off don't break your streak.",la:"Home workout: leg strength. About 45 minutes.",lb:"Home workout: jumps first, then one-leg strength. About 45 minutes.",cr:"Home workout: core, push-ups and rows, and exercises that help prevent injuries. About 45 minutes.",rec:"Light bands, stretching and balance. No strength work, no jumping.",off:"Take the day off. Optional: 1 round of bands.",test:"Do the band warm-up, then the tests while you're fresh, then stretch. Type your results in the Test day box."};
-// Winter 2 (from Jan 4): team training Tue + Thu, futsal Fri. Mon = strength night, Wed = conditioning night.
-// Mobility before and stretching after every training, futsal and game. Short leg block before Tue/Thu training.
-const WK2=["w2mon","w2tue","w2wed","w2thu","w2fut","w2sat","rest"];
+// Winter 2 (from Jan 4): each player sets their week in Player info (team training days, futsal, team conditioning).
+// buildW2 (below) turns those picks into the week. Mobility before and stretching after every training, futsal and game.
 // A page can set window.BIW_CAL / BIW_NWK before loading this file to run its own calendar.
 const NWK=window.BIW_NWK||6;
 const CAL=window.BIW_CAL||[
@@ -18,9 +17,9 @@ const CAL=window.BIW_CAL||[
  {m:"2026-12-14",wk:1,blk:1,f:"First real week · full sessions"},
  {m:"2026-12-21",wk:2,blk:1,f:"Christmas break · keep working, add cardio",off:[3,4],brk:1},
  {m:"2026-12-28",wk:3,blk:1,f:"Holiday break · keep working, add cardio",off:[4],brk:1},
- {m:"2027-01-04",wk:4,blk:2,ph:0,fix:WK2,f:"Winter 2 · new weekly rhythm, learn the sessions"},
- {m:"2027-01-11",wk:5,blk:2,ph:1,fix:WK2,f:"Winter 2 · hardest week"},
- {m:"2027-01-18",wk:6,blk:2,ph:2,fix:WK2,f:"Lighter week · fitness testing is the first week of Feb",deload:1}];
+ {m:"2027-01-04",wk:4,blk:2,ph:0,custom:1,f:"Winter 2 · new weekly rhythm, learn the sessions"},
+ {m:"2027-01-11",wk:5,blk:2,ph:1,custom:1,f:"Winter 2 · hardest week"},
+ {m:"2027-01-18",wk:6,blk:2,ph:2,custom:1,f:"Lighter week · fitness testing is the first week of Feb",deload:1}];
 const BREAK=["la","cr","rec","lb","cr","rec","rest"];
 const SHORT={td:"Practice",la:"Legs A",lb:"Legs B",cr:"Core",rec:"Easy",rest:"Day off",off:"Holiday",test:"Test day"};
 const TESTN={1:"First tests",3:"Middle tests",6:"Final tests"};
@@ -64,6 +63,9 @@ const TESTS=[
  {id:"rope",n:"Jump rope, 30 sec",u:"jumps",h:"Count every jump",q:"jump rope 30 second test"}];
 const EFF=["Easy","Solid","Hard","Very hard","All out"];
 
+// Library pieces both pages share.
+const MOBLIB={g:"Mobility before and after",list:[...MOBPRE.map((x,k)=>({id:"mp"+k,title:"Before · "+x.t.replace(/^\d · /,""),dose:x.d,items:x.items})),...MOBPOST.map((x,k)=>({id:"mq"+k,title:"After · "+x.t.replace(/^\d · /,""),dose:x.d,items:x.items}))]};
+const XLIB=[{id:"ff",title:"Feet & ankles",min:8,dose:"Good before any session",items:FEET},{id:"ip",title:"Injury-proofing",min:8,dose:"Groin, hamstrings, balance",items:ROB},{id:"bd",title:"Bands",min:6,dose:"Go through the list 1–2 times, 10–15 reps each",items:BANDS},{id:"cx",title:"Core",min:10,dose:"Go through the list 2 times",items:CORE2.map(([n,d,q])=>[n,Array.isArray(d)?d[0]:d,q])},{id:"pw",title:"Fast core",min:6,dose:"Move fast, rest fully",items:POWER}];
 // Winter 2 day types (U13 & U14 page only; another page can set its own window.BIW_EXTRA).
 // Doses step through the three Winter 2 weeks with "wk4|wk5|wk6" (wk6 is the lighter week).
 if(!window.BIW_CAL&&!window.BIW_EXTRA){
@@ -77,7 +79,7 @@ const BALL={id:"ball",title:"Ball work",min:10,dose:"A ball and a little space",
  ["Inside–inside, then cut and go","3×30 sec|3×40 sec|2×30 sec","inside inside touches ball mastery"],
  ["Juggling","Beat your record, 3 tries","soccer juggling progression beginner"]]};
 window.BIW_EXTRA={
- w2mon:{lbl:"Strength night",c:"var(--blue)",sh:"Strength",
+ w2str:{lbl:"Strength night",c:"var(--blue)",sh:"Strength",
   note:"Strength night: 60 minutes, five blocks, on a timer. Reps are targets, not quotas: stop a set before your form breaks down. Played a lot of minutes at the weekend? Do 1 round less. Aim for 5–6 out of 10 effort.",
   sess:[
    {id:"act",title:"Activation",min:10,dose:"1 minute each, in order · keep jumps light, march instead if sore",items:[
@@ -117,8 +119,8 @@ window.BIW_EXTRA={
      ["Runner's lunge to hamstring shift","2 min","runners lunge hamstring stretch flow"],
      ["Kneeling hip flexor stretch","2 min, 1 each side","kneeling hip flexor stretch"],
      ["Ankle mobility, knee to wall","1 min","knee to wall ankle mobility drill"]]}]},
- w2tue:{lbl:"Training + legs before",c:"var(--slate)",sh:"Train",
-  note:"Team training tonight. At home before you leave (or at the field), do the short leg block, then the Mobility Before routine. After training, stretch. Keep the leg block smooth and controlled: you want fresh legs for practice.",
+ w2trA:{lbl:"Training + legs before",c:"var(--slate)",sh:"Train",
+  note:"Team training today. At home before you leave (or at the field), do the short leg block, then the Mobility Before routine. After training, stretch. Keep the leg block smooth and controlled: you want fresh legs for practice.",
   sess:[
    {id:"l",title:"Legs before training",min:12,dose:"controlled, not to failure",items:[
      ["Banded split squat","2×8 each|2×8 each, 3-sec lower|1×8 each","banded split squat"],
@@ -128,8 +130,8 @@ window.BIW_EXTRA={
    PRE,
    {id:"t",title:"Team training",min:90,dose:"Tick it when you're done",items:[["Team training","Attention · Intensity · Intent",""]]},
    POST("training")]},
- w2wed:{lbl:"Conditioning night",c:"var(--ink)",sh:"Condition",
-  note:"Conditioning night. If your team runs conditioning tonight, do that session and tick what you did. If not, do this one: running intervals in a gym, a driveway or any space about 20 yards long, then core and stretching. About 45 minutes.",
+ w2cond:{lbl:"Conditioning night",c:"var(--ink)",sh:"Condition",
+  note:"Conditioning night at home: running intervals in a gym, a driveway or any space about 20 yards long, then core and stretching. About 45 minutes. Hard means about 8 out of 10.",
   sess:[
    PRE,
    {id:"k",title:"Conditioning",min:20,dose:"Hard means about 8 out of 10. Walk during the easy part.",items:[
@@ -138,8 +140,8 @@ window.BIW_EXTRA={
      ["Cool-down jog","3 min easy",""]]},
    {id:"c",title:"Core to finish",min:6,dose:"Go through the list 2 times",items:[["Front plank","30–45 sec","front plank proper form"],["Side plank","20–30 sec each side","side plank proper form"],["Split-stance Pallof press","10 each side","split stance pallof press"]]},
    POST("conditioning")]},
- w2thu:{lbl:"Training + legs before",c:"var(--slate)",sh:"Train",
-  note:"Team training tonight. Before you leave, do the short landing and hamstring block, then the Mobility Before routine. After training, stretch. Freeze every landing for 2 seconds.",
+ w2trB:{lbl:"Training + legs before",c:"var(--slate)",sh:"Train",
+  note:"Team training today. Before you leave, do the short landing and hamstring block, then the Mobility Before routine. After training, stretch. Freeze every landing for 2 seconds.",
   sess:[
    {id:"l",title:"Legs before training",min:12,dose:"quality landings, quiet feet",items:[
      ["Snap-down to stick","2×5","snap down drill landing"],
@@ -150,12 +152,37 @@ window.BIW_EXTRA={
    {id:"t",title:"Team training",min:90,dose:"Tick it when you're done",items:[["Team training","Attention · Intensity · Intent",""]]},
    POST("training")]},
  w2fut:{lbl:"Futsal",c:"var(--blue2)",sh:"Futsal",
-  note:"Futsal tonight. Mobility Before routine before you play, then stretch after. Hard floors are tough on calves and feet: don't skip the calf stretches.",
+  note:"Futsal today. Mobility Before routine before you play, then stretch after. Hard floors are tough on calves and feet: don't skip the calf stretches.",
   sess:[PRE,{id:"t",title:"Futsal",dose:"Tick it when you're done",items:[["Futsal","Quick feet, sole of the foot, play fast",""]]},POST("futsal")]},
- w2sat:{lbl:"Easy day",c:"var(--silver)",sh:"Easy",
+ w2easy:{lbl:"Easy day",c:"var(--silver)",sh:"Easy",
   note:"Easy day: light bands, balance and ball work. No strength work, no jumping. Got a game? Tap the game day button below.",
   sess:[
    {id:"b",title:"Bands",min:6,dose:"Go through the list 1 time, 10 reps each, light band",items:BANDS},
    {id:"bal",title:"Balance",min:5,dose:"6 exercises, add a ball",items:[MOB[1]]},
-   BALL]}
-};}
+   BALL]},
+ w2tcond:{lbl:"Team conditioning",c:"var(--ink)",sh:"Condition",
+  note:"Team conditioning with your coach. Mobility before, then stretch after. Tick it when you're done.",
+  sess:[PRE,{id:"t",title:"Team conditioning",dose:"Tick it when you're done",items:[["Team conditioning","Every rep at the effort your coach asks for",""]]},POST("conditioning")]}
+};
+// Build a player's Winter 2 week. tr = team training days, fut / tc = futsal / team conditioning day (-1 = none). 0 = Mon … 6 = Sun.
+window.BIW_WEEK=(tr,fut,tc)=>{
+  const o=Array(7).fill(null),free=d=>o[d]==null;
+  const trs=[...new Set(tr)].sort();trs.forEach((d,k)=>o[d]=k%2?"w2trB":"w2trA");
+  if(fut>=0&&free(fut))o[fut]="w2fut";
+  if(tc>=0&&free(tc))o[tc]="w2tcond";
+  const pick=(order,ok)=>order.find(d=>free(d)&&ok(d));
+  const str=pick([0,2,4,5,1,3,6],()=>true);
+  if(str!=null)o[str]="w2str";
+  if(!o.includes("w2tcond")){const c=pick([2,4,1,3,5,0,6],d=>str==null||Math.abs(d-str)>=2)??pick([2,4,1,3,5,0,6],()=>true);if(c!=null)o[c]="w2cond"}
+  const rest=free(6)?6:pick([5,4,3,2,1,0],()=>true);if(rest!=null)o[rest]="rest";
+  return o.map(t=>t||"w2easy");
+};
+// Library tab: every supplemental workout, open any time.
+window.BIW_LIB=[
+ MOBLIB,
+ {g:"Strength night",list:window.BIW_EXTRA.w2str.sess.map(x=>({...x}))},
+ {g:"Before team training",list:[{...window.BIW_EXTRA.w2trA.sess[0],title:"Legs before training · A"},{...window.BIW_EXTRA.w2trB.sess[0],title:"Legs before training · B (landings)"}]},
+ {g:"Conditioning",list:[{...window.BIW_EXTRA.w2cond.sess[1],title:"Conditioning at home"},window.BIW_EXTRA.w2cond.sess[2]]},
+ {g:"Extras",list:[BALL,...XLIB]}];
+}
+
