@@ -86,6 +86,50 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .dl:hover,.dl:focus-visible{background:var(--force-primary)}
 .tbl th.film{width:auto}.tbl th .q{display:block;margin-top:6px;font:400 15px/21px var(--force-body);text-transform:none;letter-spacing:0;color:var(--force-text)}
 .steps{margin:12px 0 0;padding-left:22px}.steps li{margin:6px 0}
+.gjump{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;border-radius:4px;background:var(--force-primary);color:#fff;text-decoration:none;font:700 15px var(--force-display);text-transform:uppercase;letter-spacing:.04em}
+#growth{scroll-margin-top:80px}
+.grow{margin-top:32px;border:2px solid var(--force-primary);border-radius:4px;overflow:hidden}
+.gtop{background:var(--force-primary);padding:18px 18px 16px}
+.gtop .num{font:800 14px var(--force-display);letter-spacing:.12em;color:#cfe2f5}
+.gtop h2{margin:2px 0 0;font-size:clamp(26px,7vw,34px);line-height:1.05;font-weight:800}
+.gtop p{margin:8px 0 0}
+.gsteps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;counter-reset:g}
+.gsteps li{counter-increment:g;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 12px 3px 4px;font:600 14px/22px var(--force-body)}
+.gsteps li::before{content:counter(g);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:#fff;color:var(--force-primary);font:800 13px var(--force-display)}
+.grow>.gh,.grow>.note,.grow>.tal,.grow>.rates,.grow>.g2,.grow>label,.grow>.gsend,.grow>#gstat,.grow>#ghw{margin-left:16px;margin-right:16px}
+.gh{font:700 18px/24px var(--force-display);text-transform:uppercase;letter-spacing:.02em;margin-top:22px;color:var(--force-link)}
+.gh.small{font-size:14px;margin:0}
+.grow>.note{margin-top:4px}
+.tal,.rates{display:grid;gap:10px;margin-top:10px}
+.tk,.rt{background:var(--force-raised);border-radius:4px;padding:12px 14px}
+.tq b{display:block;font:700 17px/22px var(--force-display);text-transform:uppercase}
+.tq small{font:700 12px var(--force-display);letter-spacing:.08em;color:var(--force-mute)}
+.tq span{display:block;margin-top:4px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tb button{min-height:48px;padding:0 16px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:700 16px var(--force-body);cursor:pointer}
+.tb .yes{border-color:var(--force-primary)}.tb .yes:active{background:var(--force-primary)}
+.tb em{font-style:normal;display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--force-line)}
+.tb .yes em{background:var(--force-primary)}
+.tb .pct{font:800 22px var(--force-display);color:var(--force-link);min-width:56px}
+.tb .und{margin-left:auto;min-height:40px;font-weight:600;font-size:14px;color:var(--force-mute)}
+.rt{display:grid;gap:8px}
+@media(min-width:640px){.rt{grid-template-columns:1fr auto;align-items:center}}
+.rt b{display:block;font:700 16px var(--force-display);text-transform:uppercase}
+.rt span{color:var(--force-mute);font-size:14px;line-height:20px}
+.rb{display:flex;gap:6px}
+.rb button{width:48px;height:48px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:800 18px var(--force-display);cursor:pointer}
+.rb button[aria-pressed=true]{background:var(--force-primary);border-color:var(--force-primary)}
+.g2{display:grid;gap:12px;margin-top:12px}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}
+.grow label{display:grid;gap:4px;margin-top:12px;font:600 14px/18px var(--force-body)}
+.g2 label{margin:0}
+.grow input,.grow select,.grow textarea{font:16px/22px var(--force-body);padding:10px 12px;min-height:46px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;width:100%}
+.grow input:focus,.grow select:focus,.grow textarea:focus,.grow button:focus-visible{outline:2px solid var(--force-link);outline-offset:1px}
+.gsend{display:block;width:calc(100% - 32px);min-height:52px;margin-top:16px;border:0;border-radius:4px;background:var(--force-primary);color:#fff;font:800 18px var(--force-display);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+#gstat{min-height:22px;margin-top:8px;margin-bottom:0;color:var(--force-link);font-weight:600}
+#ghw{margin-top:10px}.ghist{margin:4px 0 0;padding-left:18px;color:var(--force-mute);font-size:14px}
+.grow>.note:last-of-type{margin-bottom:12px}
+.grow{padding-bottom:16px}
 </style>
 </head>
 <body>
@@ -103,6 +147,7 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js"></script>
 <script src="abilities.js"></script>
+<script src="growth.js?v=2026-12-19a"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -122,7 +167,7 @@ function every(){
   '<h2>Off the ball</h2>'+table(["Ability","What it looks like"],kv(E.off))+
   '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../builtinwinter/">Built in Winter</a> program builds these.</p>'+table(["Ability","What it looks like"],kv(E.phys))+
   '<h2>Checkpoints by stage</h2><p class="note" style="margin:6px 0 0">Find your team’s stage. You should be able to do everything at your stage and the stages before it.</p>'+table(["Stage","You can"],stageRows(E.checks))+
-  '<h2>Review your fall film</h2><ol class="steps"><li>Pick one fall game. Watch one half and follow only yourself.</li><li>Open your position and find your 3 Film KPIs.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
+  '<h2>My growth: review your film</h2><p class="note" style="margin:6px 0 0">Pick your position above and scroll to <b>My growth</b>: tally your film, rate yourself and send it to your coach.</p><ol class="steps"><li>Pick one fall game. Watch one half and follow only yourself.</li><li>Open your position and find your 3 Film KPIs.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
 }
 function csv(p,a){
   var rows=[["Position",p.name],["Game",""],["Half",""],[],["Principle","KPI","Count this","Tally ✓","Tally ✗","Score %"]];
@@ -136,9 +181,7 @@ function extra(p){
     need:'<h2>What you need</h2>'+table(["Type","Ability"],a.tech.map(function(t){return '<tr><th>Technical</th><td>'+esc(t)+'</td></tr>'}).concat(a.phys.map(function(t){return '<tr><th>Physical</th><td>'+esc(t)+'</td></tr>'})))+
       '<div class="cards" style="grid-template-columns:1fr"><div class="card"><div class="k">Read the game</div><p>'+esc(a.read)+'</p></div></div>',
     film:'<h2>Checkpoints by stage</h2>'+table(["Stage","You can"],stageRows(a.checks))+
-      '<h2>Review your fall film</h2><p class="note" style="margin:6px 0 0">Watch one half of one fall game. Tally ✓ or ✗ each time the moment happens. Score = ✓ ÷ total. Our goal by the end of the year is a 4: 50–75%.</p>'+
-      table(["KPI · count this","✓","✗","%"],a.film.map(function(f){return '<tr><th class="film">'+esc(f[1])+'<small>'+esc(f[0])+'</small><span class="q">'+esc(f[2])+'</span></th><td class="box"></td><td class="box"></td><td class="box"></td></tr>'}))+
-      '<a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Download tally sheet</a>'
+      '<div id="growth"></div><a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>'
   };
 }
 function pitch(p){
@@ -157,7 +200,7 @@ function show(id,scroll){
   document.querySelectorAll("#pick a").forEach(function(a){a.setAttribute("aria-current",a.dataset.id===p.id)});
   var x=extra(p);
   var h='<section class="hero"><div class="num">#'+esc(p.num)+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p>'+
-   '<div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div></section>'+pitch(p)+
+   '<div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div><a class="gjump" href="#growth" onclick="document.getElementById(\'growth\').scrollIntoView({block:\'start\'});return false">My growth: review your film ↓</a></section>'+pitch(p)+
    '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
    x.need+
    '<h2>Your role in every principle</h2><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div>'+
@@ -166,6 +209,7 @@ function show(id,scroll){
    '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
    '<h2>Words to know</h2><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div>';
   document.getElementById("view").innerHTML=h;
+  if(window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,A.pos[p.id]);
   if(scroll){try{document.getElementById("pick").scrollIntoView({block:"start"})}catch(e){}}
 }
 document.getElementById("pick").innerHTML=(A.every?'<a href="#all" data-id="all"><b>Every player</b><span>Start here</span></a>':'')+D.positions.map(function(p){return '<a href="#'+p.id+'" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><span>#'+esc(p.num)+'</span></a>'}).join("");
