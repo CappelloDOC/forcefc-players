@@ -121,3 +121,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mob .sec h3{font-size:16px;line-height:22px}
 .me summary h2{margin:0}.me[open] summary .ms{display:none}
 .card:has(#tres:empty) #tresh{display:none}
+/* Today's session: fold-down blocks, compact rows (fits a phone screen) */
+.tmin{margin:12px 0 0}
+.blk{margin-top:8px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:2px;background:var(--surface)}
+.blk.full{border-left-color:var(--silver)}
+.blk>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;align-items:baseline;padding:10px 12px;min-height:44px}
+.blk>summary::-webkit-details-marker{display:none}
+.blk .bt{font:700 16px/22px var(--disp);text-transform:uppercase;letter-spacing:.04em}
+.blk .bm{font:600 13px/18px var(--disp);color:var(--link);white-space:nowrap}
+.blk .bc{font:700 14px/18px var(--disp);color:var(--mute);min-width:34px;text-align:right}
+.blk.full .bc{color:var(--white)}.blk.full .bc::after{content:" \2713"}
+.blk>summary small{grid-column:1/-1;font-size:13px;line-height:18px;color:var(--mute)}
+.blk[open]>summary{border-bottom:1px solid var(--line)}
+.blk[open]>summary .bt::before{content:"\2013  ";color:var(--link)}
+.blk:not([open])>summary .bt::before{content:"+  ";color:var(--link)}
+.blk .item{padding:7px 12px;gap:10px;align-items:center}
+.blk .item:first-of-type{border-top:0}
+.blk .item label{align-items:center;gap:10px}
+.blk .item input{width:24px;height:24px}
+.blk .item .tx{line-height:19px}
+.blk .item .n{display:inline;font-size:15px}
+.blk .item .d{font-size:14px;line-height:19px}
+.blk .item .cue{display:block;font-size:13px;line-height:17px;color:var(--mute)}
+.blk .item a{min-height:32px;min-width:36px;padding:0;justify-content:center;font-size:12px}

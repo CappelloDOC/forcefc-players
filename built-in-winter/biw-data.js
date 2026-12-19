@@ -3,6 +3,9 @@ const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const TRACKS=[["dev","Developing 13–16"],["mat","Mature 17–19"]];
 const DT={td:["Practice day","var(--slate)"],la:["Legs A","var(--blue)"],lb:["Legs B","var(--blue)"],cr:["Core & injury-proofing","var(--slate)"],rec:["Easy day","var(--silver)"],rest:["Day off","transparent"],off:["Holiday – off","transparent"],test:["Test day","var(--ink)"]};
 const DAYNOTE={td:"Before practice: do the Mobility Before routine (or your coach runs it with the team). After practice (or later today): core, push-ups and rows, calves and feet, then the Mobility After routine. No jumping today.",rest:"Rest up. A walk or easy stretching is fine. Days off don't break your streak.",la:"Home workout: leg strength. About 45 minutes.",lb:"Home workout: jumps first, then one-leg strength. About 45 minutes.",cr:"Home workout: core, push-ups and rows, and exercises that help prevent injuries. About 45 minutes.",rec:"Light bands, stretching and balance. No strength work, no jumping.",off:"Take the day off. Optional: 1 round of bands.",test:"Do the band warm-up, then the tests while you're fresh, then stretch. Type your results in the Test day box."};
+// Winter 2 (from Jan 4): team training Tue + Thu, futsal Fri. Mon = strength night, Wed = conditioning night.
+// Mobility before and stretching after every training, futsal and game. Short leg block before Tue/Thu training.
+const WK2=["w2mon","w2tue","w2wed","w2thu","w2fut","w2sat","rest"];
 // A page can set window.BIW_CAL / BIW_NWK before loading this file to run its own calendar.
 const NWK=window.BIW_NWK||6;
 const CAL=window.BIW_CAL||[
@@ -15,9 +18,9 @@ const CAL=window.BIW_CAL||[
  {m:"2026-12-14",wk:1,blk:1,f:"First real week · full sessions"},
  {m:"2026-12-21",wk:2,blk:1,f:"Christmas break · keep working, add cardio",off:[3,4],brk:1},
  {m:"2026-12-28",wk:3,blk:1,f:"Holiday break · keep working, add cardio",off:[4],brk:1},
- {m:"2027-01-04",wk:4,blk:2,f:"New, harder exercises start"},
- {m:"2027-01-11",wk:5,blk:2,f:"Hardest week"},
- {m:"2027-01-18",wk:6,blk:2,f:"Lighter week · fitness testing is the first week of Feb",deload:1}];
+ {m:"2027-01-04",wk:4,blk:2,ph:0,fix:WK2,f:"Winter 2 · new weekly rhythm, learn the sessions"},
+ {m:"2027-01-11",wk:5,blk:2,ph:1,fix:WK2,f:"Winter 2 · hardest week"},
+ {m:"2027-01-18",wk:6,blk:2,ph:2,fix:WK2,f:"Lighter week · fitness testing is the first week of Feb",deload:1}];
 const BREAK=["la","cr","rec","lb","cr","rec","rest"];
 const SHORT={td:"Practice",la:"Legs A",lb:"Legs B",cr:"Core",rec:"Easy",rest:"Day off",off:"Holiday",test:"Test day"};
 const TESTN={1:"First tests",3:"Middle tests",6:"Final tests"};
@@ -60,3 +63,99 @@ const TESTS=[
  {id:"hop",n:"Single-leg hop for distance",u:"in",lr:1,h:"Best of 2 tries each leg, freeze the landing 2 sec",q:"single leg hop for distance test"},
  {id:"rope",n:"Jump rope, 30 sec",u:"jumps",h:"Count every jump",q:"jump rope 30 second test"}];
 const EFF=["Easy","Solid","Hard","Very hard","All out"];
+
+// Winter 2 day types (U13 & U14 page only; another page can set its own window.BIW_EXTRA).
+// Doses step through the three Winter 2 weeks with "wk4|wk5|wk6" (wk6 is the lighter week).
+if(!window.BIW_CAL&&!window.BIW_EXTRA){
+// Mobility blocks list the routine's parts, so players tick them right in the session.
+const mobItems=L=>L.map(x=>[x.t.replace(/^\d · /,""),x.d.split(" · ")[0]+": "+x.items.map(i=>i[0].replace(/^Banded |^Standing /,"").toLowerCase()).join(" · ")]);
+const PRE={id:"pre",title:"Mobility before",min:12,dose:"Same as Daily mobility · Before",items:mobItems(MOBPRE)};
+const POST=(w)=>({id:"post",title:"Stretch after "+w,min:10,dose:"Same as Daily mobility · After · hold each stretch 30 sec",items:mobItems(MOBPOST)});
+const BALL={id:"ball",title:"Ball work",min:10,dose:"A ball and a little space",items:[
+ ["Toe taps","3×30 sec|3×40 sec|2×30 sec","soccer toe taps ball mastery"],
+ ["Sole rolls, side to side","3×30 sec each foot|3×40 sec each foot|2×30 sec each foot","sole roll ball mastery soccer"],
+ ["Inside–inside, then cut and go","3×30 sec|3×40 sec|2×30 sec","inside inside touches ball mastery"],
+ ["Juggling","Beat your record, 3 tries","soccer juggling progression beginner"]]};
+window.BIW_EXTRA={
+ w2mon:{lbl:"Strength night",c:"var(--blue)",sh:"Strength",
+  note:"Strength night: 60 minutes, five blocks, on a timer. Reps are targets, not quotas: stop a set before your form breaks down. Played a lot of minutes at the weekend? Do 1 round less. Aim for 5–6 out of 10 effort.",
+  sess:[
+   {id:"act",title:"Activation",min:10,dose:"1 minute each, in order · keep jumps light, march instead if sore",items:[
+     ["1 · Jump rope: basic bounce","1 min","jump rope basic bounce beginner"],
+     ["2 · Jump rope: alternating feet","1 min","jump rope alternate foot step"],
+     ["3 · World's greatest stretch","1 min, switch sides halfway","worlds greatest stretch soccer"],
+     ["4 · 90/90 hip transitions","1 min","90 90 hip transitions"],
+     ["5 · Jump rope: boxer step","1 min","jump rope boxer step"],
+     ["6 · Lateral lunge with rotation","1 min","lateral lunge with rotation"],
+     ["7 · Glute bridge","1 min","glute bridge proper form"],
+     ["8 · Jump rope: alternating feet","1 min","jump rope alternate foot step"],
+     ["9 · Inchworm to plank","1 min","inchworm to plank"],
+     ["10 · Single-leg balance with knee drive","1 min, switch legs halfway","single leg balance knee drive"]]},
+   {id:"a",title:"Lower-body strength",min:20,dose:"6 stations · 40 sec work, 20 sec to switch · 2 rounds|3 rounds if you're ready|2 rounds, smoother and deeper",items:[
+     ["Split squat","6–8 each side","split squat proper form","Control the knee on the way down."],
+     ["Single-leg RDL, bodyweight","6 each side","single leg romanian deadlift","Hinge at the hip, hips stay square."],
+     ["Lateral lunge","5 each side","lateral lunge proper form","Sit into the hip, control the way back."],
+     ["Calf raises, two feet","15|15, then try one leg|15","double leg calf raise slow","Slow on the way down."],
+     ["Glute bridge","Two feet|Try one leg|One leg if you can","glute bridge single leg progression","Don't arch your back."],
+     ["Sumo squat","10, controlled","sumo squat bodyweight","Knees follow your toes."]]},
+   {id:"u",title:"Upper body",min:5,dose:"45 sec work, 15 sec to switch · 1 round",items:[
+     ["Push-up","6–10","push up proper form"],
+     ["Band row","10","resistance band row anchored"],
+     ["Wide push-up","6–8","wide push up"],
+     ["Shoulder press","Light band or water bottles","resistance band shoulder press"],
+     ["Close-grip push-up","5–8","close grip push up"]]},
+   {id:"c",title:"Core",min:15,dose:"40 sec work, 20 sec to switch · 2 rounds|3 rounds|2 rounds",items:[
+     ["Plank arm reach","Slow, alternate arms","plank alternating arm reach","Keep your hips square."],
+     ["Copenhagen plank, short lever","10 sec each side, knee on the bench","copenhagen plank knee on the bench","Hips up the whole time."],
+     ["Dead bug","Bent knees, slow","dead bug exercise","Low back stays down."],
+     ["Bird dog","Slow, opposite arm and leg","bird dog exercise","Don't twist."],
+     ["High-reach march","Controlled knee drive","high knee march arms overhead","Stand tall."]]},
+   {id:"rec",title:"Recovery mobility",min:10,dose:"Easy, no forcing, nothing that hurts",items:[
+     ["Frog pose with rotation","2 min","frog pose hip mobility rotation"],
+     ["Kneeling adductor rocks","1 min","kneeling adductor rock back"],
+     ["Pigeon stretch","2 min, 1 each side","pigeon stretch"],
+     ["Runner's lunge to hamstring shift","2 min","runners lunge hamstring stretch flow"],
+     ["Kneeling hip flexor stretch","2 min, 1 each side","kneeling hip flexor stretch"],
+     ["Ankle mobility, knee to wall","1 min","knee to wall ankle mobility drill"]]}]},
+ w2tue:{lbl:"Training + legs before",c:"var(--slate)",sh:"Train",
+  note:"Team training tonight. At home before you leave (or at the field), do the short leg block, then the Mobility Before routine. After training, stretch. Keep the leg block smooth and controlled: you want fresh legs for practice.",
+  sess:[
+   {id:"l",title:"Legs before training",min:12,dose:"controlled, not to failure",items:[
+     ["Banded split squat","2×8 each|2×8 each, 3-sec lower|1×8 each","banded split squat"],
+     ["Single-leg RDL, bodyweight","2×6 each, slow|2×8 each|1×8 each","single leg romanian deadlift"],
+     ["Copenhagen plank, knee on the bench","2×15 sec each side|2×20 sec each side|1×20 sec each side","copenhagen plank knee on the bench"],
+     ["Single-leg balance, reach 3 ways","1×5 each leg|2×5 each leg|1×5 each leg","single leg balance star excursion reach"]]},
+   PRE,
+   {id:"t",title:"Team training",min:90,dose:"Tick it when you're done",items:[["Team training","Attention · Intensity · Intent",""]]},
+   POST("training")]},
+ w2wed:{lbl:"Conditioning night",c:"var(--ink)",sh:"Condition",
+  note:"Conditioning night. If your team runs conditioning tonight, do that session and tick what you did. If not, do this one: running intervals in a gym, a driveway or any space about 20 yards long, then core and stretching. About 45 minutes.",
+  sess:[
+   PRE,
+   {id:"k",title:"Conditioning",min:20,dose:"Hard means about 8 out of 10. Walk during the easy part.",items:[
+     ["15–15s","2 sets of 6 rounds: 15 sec hard run, 15 sec walk. 3 min rest between sets.|3 sets of 6 rounds. 3 min rest between sets.|2 sets of 6 rounds","15 15 interval running soccer conditioning"],
+     ["Shuttle runs, 5-10-5","4 reps, 60 sec rest|6 reps, 60 sec rest|4 reps, 60 sec rest","5 10 5 pro agility shuttle"],
+     ["Cool-down jog","3 min easy",""]]},
+   {id:"c",title:"Core to finish",min:6,dose:"Go through the list 2 times",items:[["Front plank","30–45 sec","front plank proper form"],["Side plank","20–30 sec each side","side plank proper form"],["Split-stance Pallof press","10 each side","split stance pallof press"]]},
+   POST("conditioning")]},
+ w2thu:{lbl:"Training + legs before",c:"var(--slate)",sh:"Train",
+  note:"Team training tonight. Before you leave, do the short landing and hamstring block, then the Mobility Before routine. After training, stretch. Freeze every landing for 2 seconds.",
+  sess:[
+   {id:"l",title:"Legs before training",min:12,dose:"quality landings, quiet feet",items:[
+     ["Snap-down to stick","2×5","snap down drill landing"],
+     ["Lateral hop & stick","2×5 each side|2×6 each side|1×5 each side","lateral hop and stick"],
+     ["Single-leg hop & stick","2×4 each|2×5 each|1×4 each","single leg hop and stick"],
+     ["Nordic hamstring, with a partner","1×4|2×4|1×4","nordic hamstring curl partner beginner"]]},
+   PRE,
+   {id:"t",title:"Team training",min:90,dose:"Tick it when you're done",items:[["Team training","Attention · Intensity · Intent",""]]},
+   POST("training")]},
+ w2fut:{lbl:"Futsal",c:"var(--blue2)",sh:"Futsal",
+  note:"Futsal tonight. Mobility Before routine before you play, then stretch after. Hard floors are tough on calves and feet: don't skip the calf stretches.",
+  sess:[PRE,{id:"t",title:"Futsal",dose:"Tick it when you're done",items:[["Futsal","Quick feet, sole of the foot, play fast",""]]},POST("futsal")]},
+ w2sat:{lbl:"Easy day",c:"var(--silver)",sh:"Easy",
+  note:"Easy day: light bands, balance and ball work. No strength work, no jumping. Got a game? Tap the game day button below.",
+  sess:[
+   {id:"b",title:"Bands",min:6,dose:"Go through the list 1 time, 10 reps each, light band",items:BANDS},
+   {id:"bal",title:"Balance",min:5,dose:"6 exercises, add a ball",items:[MOB[1]]},
+   BALL]}
+};}

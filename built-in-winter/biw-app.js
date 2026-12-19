@@ -59,11 +59,11 @@ function basePlan(pr,bl){
 }
 const fmt=d=>d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
 const dose=(x,i)=>Array.isArray(x)?x[i]:x.includes("|")?x.split("|")[i]:x;
-const it=(arr,i)=>arr.map(([n,d,q])=>[n,dose(d,i),q]);
+const it=(arr,i)=>arr.map(([n,d,q,cue])=>[n,dose(d,i),q,cue]);
 
 function sessions(day){const o=sessions0(day),c=CAL[S.w];if(c&&c.brk&&CARDIO[day])o.push(CARDIO[day]);return o}
 function sessions0(day){
-  if(XT[day]){const ph=CAL[S.w].ph||0;return XT[day].sess.map(x=>({...x,items:it(x.items,ph)}))}
+  if(XT[day]){const ph=CAL[S.w].ph||0;return XT[day].sess.map(x=>({...x,dose:dose(x.dose,ph),items:it(x.items,ph)}))}
   const blk=S.blk,i=(S.track==="mat"?2:0)+(blk-1),core=it(blk===1?CORE1:CORE2,i),band={id:"b",title:"Band warm-up",dose:BANDDOSE[day],items:BANDS};
   const fin={id:"c",title:"Core to finish",dose:"Pick any 4 and go through them 2 times",items:core.slice(0,4)};
   if(day==="test")return[{...band,dose:"Go through the list 1 time, 10 reps each"},{id:"t",title:"Tests",dose:"Rest 1–2 min between tests",items:[...TESTS.map(t=>[t.n,t.h+(t.lr?", each leg/side":""),t.q]),["Movement videos","Film yourself doing: split squat, single-leg RDL, side plank, side hop landing","lateral hop and stick"]]},{id:"m",title:"Mobility",dose:"10 min",items:[["Mobility: After routine","Tap Daily mobility above",""]]}];
@@ -86,7 +86,7 @@ function chips(el,opts,get,set){el.innerHTML=opts.map(([v,l])=>`<button type="bu
 
 function render(){
   chips($("track"),TRACKS,v=>S.track===v,v=>{S.track=v;store.set("track",v)});
-  {const fx=!!CAL[S.w].fix;$("prac").hidden=fx;const pn=$("pracfix");if(pn)pn.hidden=!fx;const po=$("pracnote");if(po)po.hidden=fx}
+  {const fx=!!CAL[S.w].fix;$("prac").hidden=fx;const pn=$("pracfix");if(pn)pn.hidden=!fx;const po=$("pracnote");if(po)po.hidden=fx;const pf=$("pracfixw");if(pf)pf.hidden=!fx;const pl=$("praclab");if(pl)pl.hidden=fx}
   chips($("prac"),DOW.map((d,k)=>[k,d]),v=>S.prac.includes(+v),v=>{v=+v;S.prac=S.prac.includes(v)?S.prac.filter(x=>x!==v):[...S.prac,v].sort();store.set("prac",S.prac)});
   const P=plan(),DL=store.get("days",{}),c=CAL[S.w];
   if(ymd(dayDate())!==S.lk)loadDay();
@@ -109,12 +109,22 @@ function render(){
   $("gamebtn").textContent=g?"⚽ Game day ✓ · tap to undo":"⚽ Game on "+DOW[curDay()]+" "+fmt(dayDate())+"? Mark it as a game day";
   $("daynote").textContent=(ymd(dayDate())===todayKey?"Today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+(c.preview&&t!=="game"?"Preview · ":"")+DT[t][0]+". "+DAYNOTE[t]+(c.preview&&!isOff(t)&&t!=="game"?" "+c.dn:"");
   $("hwrap").hidden=S.track!=="dev";
-  $("list").innerHTML=sessions(t).map(s=>`<div class="sec"><h3>${s.title}<small>${s.dose}</small></h3>${s.items.map(([n,d,q],k)=>{const c=checks[key(s.id,k)];return `<div class="item${c?" done":""}"><label><input type="checkbox" data-k="${key(s.id,k)}"${c?" checked":""}><span><span class="n">${n}</span><span class="d">${d}</span></span></label>${q?`<a href="${yt(q)}" target="_blank" rel="noopener">Watch</a>`:""}</div>`}).join("")}</div>`).join("");
+  listRender(t);
   $("feelday").textContent="For "+(ymd(dayDate())===todayKey?"today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+DT[t][0]+". Tap a different day in My week to change it.";
   $("rpe").innerHTML=EFF.map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.rpe===v}">${v}</button>`).join("");
   $("body").innerHTML=["Felt good","A bit sore","Very sore","Pain"].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.body===v}">${v}</button>`).join("");
   $("painwrap").hidden=S.body!=="Pain";
   update();
+}
+// Today's session as fold-down blocks: one block open at a time, so the whole session fits on a phone screen.
+// The first block with something left to tick opens by itself; finishing a block opens the next one.
+const blkDone=s=>s.items.filter((_,k)=>checks[key(s.id,k)]).length;
+function listRender(t){
+  const ss=sessions(t),dk=ymd(dayDate())+"|"+t+"|"+S.track;
+  if(S.openKey!==dk){S.openKey=dk;const f=ss.find(s=>blkDone(s)<s.items.length);S.open=f?f.id:null}
+  const mins=ss.reduce((a,s)=>a+(s.min&&s.id!=="t"?s.min:0),0);
+  $("list").innerHTML=(mins?`<p class="note tmin">${mins} min of work · ${ss.length} blocks · tap a block to open it</p>`:"")+ss.map(s=>{const n=s.items.length,dn=blkDone(s);
+    return `<details class="sec blk${dn===n?" full":""}" data-id="${s.id}"${S.open===s.id?" open":""}><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc">${dn}/${n}</span><small>${s.dose}</small></summary>${s.items.map(([n,d,q,cue],k)=>{const c=checks[key(s.id,k)];return `<div class="item${c?" done":""}"><label><input type="checkbox" data-k="${key(s.id,k)}"${c?" checked":""}><span class="tx"><span class="n">${n}</span> <span class="d">${d}</span>${cue?`<em class="cue">${cue}</em>`:""}</span></label>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`}).join("")}</details>`}).join("");
 }
 const TIDS=TESTS.flatMap(t=>t.lr?[t.id+"L",t.id+"R"]:[t.id]);
 const FIELDS=["did","pain","height","note",...TIDS];
@@ -168,7 +178,13 @@ function hist(){
 
 $("gamebtn").onclick=()=>{const k=ymd(dayDate());if(games[k])delete games[k];else games[k]=1;store.set("games",games);render()};
 $("weekstrip").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.sel=+b.dataset.d;render()};
-$("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)checks[k]=1;else delete checks[k];store.set("chk",checks);e.target.closest(".item").classList.toggle("done",e.target.checked);update()});
+$("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)checks[k]=1;else delete checks[k];store.set("chk",checks);e.target.closest(".item").classList.toggle("done",e.target.checked);
+  const bl=e.target.closest(".blk"),ss=sessions(dayType()),s=ss.find(x=>x.id===bl.dataset.id),dn=blkDone(s),full=dn===s.items.length;
+  bl.querySelector(".bc").textContent=dn+"/"+s.items.length;bl.classList.toggle("full",full);
+  if(full&&e.target.checked){const nx=ss.slice(ss.indexOf(s)+1).find(x=>blkDone(x)<x.items.length);S.open=nx?nx.id:null;listRender(dayType());const o=nx&&$("list").querySelector(`[data-id="${nx.id}"]`);if(o)o.scrollIntoView({block:"nearest",behavior:"smooth"})}
+  update()});
+$("list").addEventListener("click",e=>{const sm=e.target.closest("summary");if(!sm)return;e.preventDefault();const id=sm.parentElement.dataset.id;S.open=S.open===id?null:id;
+  $("list").querySelectorAll(".blk").forEach(d=>d.open=d.dataset.id===S.open);const o=S.open&&sm.parentElement;if(o)o.scrollIntoView({block:"nearest",behavior:"smooth"})});
 $("rpe").onclick=e=>{const b=e.target.closest("button");if(b){S.rpe=S.rpe===b.dataset.v?"":b.dataset.v;render()}};
 $("body").onclick=e=>{const b=e.target.closest("button");if(b){S.body=b.dataset.v;render()}};
 {const v=store.get("name",null);if(v!=null)$("name").value=v;$("name").addEventListener("input",()=>{store.set("name",$("name").value);update()})}
