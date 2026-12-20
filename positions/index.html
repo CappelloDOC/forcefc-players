@@ -194,6 +194,10 @@ header h1{font-size:clamp(20px,5.6vw,30px);line-height:1.05;margin:0}
 header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 .u433 g text{font-size:3.2px;font-family:var(--force-display);font-weight:800}
 .u433 g text.nm{font:700 2.3px var(--force-display);text-transform:uppercase;letter-spacing:.05px;paint-order:stroke;stroke:#1f5a28;stroke-width:1.1px;stroke-linejoin:round}
+.stbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px}
+.stbar span{width:100%;font:700 12.5px var(--force-display);letter-spacing:.1em;text-transform:uppercase;color:var(--force-mute)}
+.stbar button{flex:1 1 auto;min-height:40px;padding:0 10px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:700 13px var(--force-display);text-transform:uppercase;cursor:pointer}
+.stbar button[aria-pressed="true"]{background:var(--force-primary);border-color:var(--force-primary)}
 </style>
 </head>
 <body>
@@ -254,6 +258,19 @@ function pitch433(p){
   return '<div class="pitchwrap"><svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="4-3-3 numbered 1 to 11. Tap a player to open that position."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
   '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?'Your position is in blue. Tap any player to switch.':'Tap your position. We attack toward the top.')+'</p></div>';
 }
+var S9={"s4121":{name:"4-1-2-1",note:"Out of possession. With the ball the full backs push on: 2-1-4-1.",dots:[["gk","1",34,94],["fb","3",10,72],["cb","4",22,82],["cb","5",46,82],["fb","2",58,72],["six","6",34,64],["eight","8",20,44],["ten","10",48,44],["nine","9",34,20]],miss:{wing:"Our wingers play 8, 10 or 9 here; the full backs give the width."}},
+"s323":{name:"3-2-3",note:"With the ball the back three split: 2-2-4.",dots:[["fb","3",12,78],["cb","5",34,82],["fb","2",56,78],["gk","1",34,94],["six","6",22,58],["eight","8",46,58],["wing","11",11,28],["nine","9",34,20],["wing","7",57,28]],miss:{ten:"Our 10s play the 8 or the 9 here."}}};
+var s9=function(){try{return localStorage.getItem("ffc-9v9")||"s4121"}catch(e){return "s4121"}};
+function pitch9(p){
+  var k=s9(),S=S9[k]||S9["s4121"],has=S.dots.some(function(d){return d[0]===p.id});
+  var lab=function(id){var x=D.positions.filter(function(q){return q.id===id})[0];return x?x.name.replace(/ \(\d+\)$/,""):""};
+  var dots=S.dots.map(function(d){var on=p.id===d[0];return '<g class="'+(on?"on":"")+'" data-go="'+d[0]+'" role="link" tabindex="0" aria-label="'+esc(lab(d[0]))+'" transform="translate('+d[2]+' '+d[3]+')"><title>'+esc(lab(d[0]))+'</title><circle r="4.2"/><text>'+d[1]+'</text><text class="nm" y="7">'+esc(lab(d[0]))+'</text></g>'}).join("");
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="9v9 shape">'+Object.keys(S9).map(function(x){return '<button type="button" data-s9="'+x+'" aria-pressed="'+(x===k)+'">'+S9[x].name+'</button>'}).join("")+'</div>'+
+  '<div class="shape">9v9 · '+S.name+'</div><p>'+esc(S.note)+'</p>'+
+  '<svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="9v9 '+S.name+'. Your position is in blue."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="17" y="1.5" width="34" height="14"/><rect class="ln" x="17" y="89.5" width="34" height="14"/>'+dots+'</svg>'+
+  '<p class="note" style="margin:10px 0 0;text-align:center">'+(has?'Your position is in blue.':esc((S.miss||{})[p.id]||""))+' We attack toward the top.</p></div>';
+}
+function stageBar(){var cs=stg();return '<div class="stbar" role="group" aria-label="Your stage"><span>Your stage</span>'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===cs)+'">'+esc(s[0])+'</button>'}).join("")+'</div>'}
 function posOfDot(id){for(var i=0;i<D.positions.length;i++)if(D.positions[i].dots.indexOf(id)>-1)return D.positions[i];return null}
 function pitch(p){
   var sh=D.shape;
@@ -290,7 +307,7 @@ function show(hash,scroll){
    '<section class="phero"><span class="badge">'+esc(p.num)+'</span><div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p></div></section>'+
    '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
   if(tab==="job"){
-    h+=pitch433(p)+
+    h+=stageBar()+(stg()==="developmental"?pitch9(p):pitch433(p))+
     '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
     '<h2>Your 4 KPIs</h2><p class="note" style="margin:6px 0 0">One for each moment. Count them on film in <a href="#'+p.id+'/grow">My growth</a>.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
     '<details class="ab" style="margin-top:16px"><summary><b>Team shapes</b><span>Where you play when we have the ball and when they do</span></summary><div class="abd"><div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+'</div></details>'+'<details class="ab" style="margin-top:8px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
@@ -310,7 +327,7 @@ function show(hash,scroll){
   if(tab==="grow"&&window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,a);
   if(scroll){try{window.scrollTo(0,0)}catch(e){}}
 }
-document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
 document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
 show(location.hash.slice(1),false);
