@@ -146,6 +146,21 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .kpi4{display:grid;gap:10px;margin-top:12px}
 @media(min-width:640px){.kpi4{grid-template-columns:1fr 1fr}}
 .kpi4 p{margin:6px 0 0;font-size:15px;line-height:21px}.kpi4 .no{color:var(--force-mute)}
+.abl{display:grid;gap:8px;margin-top:12px}
+.ab{background:var(--force-raised);border-radius:4px}
+.ab summary{list-style:none;cursor:pointer;padding:12px 44px 12px 14px;position:relative;display:grid;gap:2px;min-height:48px}
+.ab summary::-webkit-details-marker{display:none}
+.ab summary::after{content:"+";position:absolute;right:14px;top:10px;font:800 24px var(--force-display);color:var(--force-link)}
+.ab[open] summary::after{content:"–"}
+.ab summary b{font:700 17px/22px var(--force-display);text-transform:uppercase}
+.ab summary span{color:var(--force-mute);font-size:15px;line-height:21px}
+.ab summary:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}
+.abd{padding:0 14px 14px;border-top:1px solid var(--force-line)}
+.abd .lab{margin-top:12px;font:700 12.5px var(--force-display);text-transform:uppercase;letter-spacing:.08em;color:var(--force-link)}
+.abd p{margin:4px 0 0;font-size:15px;line-height:22px}
+.abd .sv{color:var(--force-mute);font-size:14px}.abd .sv a{color:var(--force-link)}
+.vid{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.vid a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px;background:#000;border:1px solid var(--force-line);color:#fff;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
@@ -162,7 +177,7 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js?v=2026-12-19b"></script>
-<script src="abilities.js?v=2026-12-19b"></script>
+<script src="abilities.js?v=2026-12-20b"></script>
 <script src="growth.js?v=2026-12-19b"></script>
 <script>
 (function(){
@@ -177,13 +192,13 @@ function stageCards(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"];return '
 var RATE='<h2>Rating scale</h2><p class="note" style="margin:6px 0 0">Your film tally turns into your rating. Targets: Foundational 50%, Developmental 65%, Competitive 75%, Performance 90%+.</p>'+table(["Rating","On film","What it means"],[["1 Emerging","Under 25%","Rarely, even with help"],["2 Developing","25–39%","Sometimes"],["3 Applying","40–49%","In familiar situations"],["4 Consistent","50–75%","Most of the time, even under pressure"],["5 Impactful","Over 75%","Every big moment, on your own"]].map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}))+'<div class="card" style="margin-top:10px"><div class="k">Ready for more</div><p>'+esc(A.ready||"")+'</p></div>';
 function every(){
   var E=A.every;if(!E)return '';
-  var kv=function(a){return a.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'})};
-  return '<section class="hero"><div class="num">ALL POSITIONS</div><h2>Every Force player</h2><p>Every player needs these abilities first. Your position adds detail on top. Rate yourself 1 to 5 on each one, then tap your position on the pitch or pick it above.</p></section>'+pitch({dots:[]})+
-  '<h2>On the ball</h2>'+table(["Ability","What it looks like"],kv(E.ball))+
-  '<h2>Off the ball</h2>'+table(["Ability","What it looks like"],kv(E.off))+
-  '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../builtinwinter/">Built in Winter</a> program builds these.</p>'+table(["Ability","What it looks like"],kv(E.phys))+
+  var kv=function(a){return '<div class="abl">'+a.map(function(r){if(Array.isArray(r))r={name:r[0],short:r[1]};var v=r.videos||[];return '<details class="ab"><summary><b>'+esc(r.name)+'</b><span>'+esc(r.short)+'</span></summary><div class="abd">'+(r.look?'<div class="lab">What we look for</div><p>'+esc(r.look)+'</p>':'')+(r.not?'<div class="lab">Not this</div><p>'+esc(r.not)+'</p>':'')+(r.serves?'<p class="sv">Part of <a href="https://forcefc-coaches.com/club-identity/#model">'+esc(r.serves)+'</a> in our game model</p>':'')+'<div class="lab">Watch it in a game</div>'+(v.length?'<ul class="vid">'+v.map(function(x){return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ '+esc(x.t)+'</a></li>'}).join("")+'</ul>':'<p class="sv">Game clips coming soon.</p>')+'</div></details>'}).join("")+'</div>'};
+  return '<section class="hero"><div class="num">ALL POSITIONS</div><h2>Every Force player</h2><p>Every player needs these abilities first. Tap one to see what we look for and watch it in a game. Your position adds detail on top. Rate yourself 1 to 5 on each one, then tap your position on the pitch or pick it above.</p></section>'+pitch({dots:[]})+
+  '<h2>On the ball</h2>'+kv(E.ball)+
+  '<h2>Off the ball</h2>'+kv(E.off)+
+  '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../builtinwinter/">Built in Winter</a> program builds these.</p>'+kv(E.phys)+
   '<h2>Checkpoints by stage</h2><p class="note" style="margin:6px 0 0">Find your team’s stage. You should be able to do everything at your stage and the stages before it.</p>'+'<p class="note" style="margin:6px 0 0"><b>Discovery · U7 and younger:</b> '+esc(A.discovery)+'</p>'+stageCards(E.checks)+
-  '<h2>My growth: review your film</h2><p class="note" style="margin:6px 0 0">Pick your position above and scroll to <b>My growth</b>: tally your film, rate yourself and send it to your coach.</p><ol class="steps"><li>Pick one fall game. Watch one half and follow only yourself.</li><li>Open your position and find your 3 Film KPIs.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
+  '<h2>My growth: review your film</h2><p class="note" style="margin:6px 0 0">Pick your position above and scroll to <b>My growth</b>: tally your film, rate yourself and send it to your coach.</p><ol class="steps"><li>Pick one fall game. Watch one half and follow only yourself.</li><li>Open your position and find your 4 KPIs, one for each moment.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
 }
 function csv(p,a){
   var rows=[["Position",p.name],["Game",""],["Half",""],[],["Principle","KPI","Count this","Tally ✓","Tally ✗","Score %"]];
