@@ -165,18 +165,44 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .xtra a{display:inline-flex;align-items:center;min-height:40px;color:var(--force-link);font-weight:600}
 .vid{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .vid a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px;background:#000;border:1px solid var(--force-line);color:#fff;text-decoration:none;font-weight:600}
+header .hwp{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;background:var(--force-primary);color:#fff;text-decoration:none;font:800 14px var(--force-display);text-transform:uppercase;letter-spacing:.04em}
+.land h2{margin:22px 0 4px;font:800 clamp(32px,9vw,44px)/1 var(--force-display);text-transform:uppercase}
+.land p{margin:0;color:var(--force-mute);font-size:16px;line-height:23px}
+.found h2{margin-top:30px}
+.grp{margin:16px 0 0;font:700 12.5px var(--force-display);letter-spacing:.1em;text-transform:uppercase;color:var(--force-mute)}
+.mg{margin-top:24px;margin-bottom:8px}.mg summary b{color:#fff}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.chips a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-radius:4px;background:#000;border:1px solid var(--force-line);color:#fff;text-decoration:none;font-weight:600}
+.chips a b{min-width:34px;height:28px;padding:0 6px;border-radius:4px;background:var(--force-primary);display:inline-grid;place-items:center;font:800 13px var(--force-display)}
+.back{margin:12px 0 0}.back a{display:inline-flex;align-items:center;min-height:44px;color:var(--force-link);text-decoration:none;font:700 15px var(--force-display);text-transform:uppercase}
+.phero{display:flex;gap:14px;align-items:center;margin-top:6px}
+.phero .badge{flex:none;min-width:76px;height:76px;padding:0 8px;box-sizing:border-box;border-radius:6px;background:var(--force-primary);display:grid;place-items:center;font:800 26px var(--force-display)}
+.phero h2{margin:0;font:800 clamp(26px,7vw,34px)/1.05 var(--force-display);text-transform:uppercase}
+.phero p{margin:6px 0 0;color:var(--force-mute);font-size:15px;line-height:21px}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:16px -16px 0;padding:8px 16px;background:var(--force-bg);border-bottom:1px solid var(--force-line)}
+.tabs a{display:grid;place-items:center;min-height:44px;border-radius:4px;background:var(--force-raised);color:#fff;text-decoration:none;font:700 13px var(--force-display);text-transform:uppercase;text-align:center;line-height:1.1;padding:0 4px}
+.tabs a[aria-current="page"]{background:var(--force-primary)}
+.panel .roles{margin-top:16px}
+.stpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.stpick button{display:grid;gap:2px;text-align:left;min-height:56px;padding:8px 12px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;cursor:pointer;font:inherit}
+.stpick button b{font:700 14px var(--force-display);text-transform:uppercase}.stpick button span{font-size:13px;color:var(--force-mute)}
+.stpick button[aria-pressed="true"]{background:var(--force-primary);border-color:var(--force-primary)}.stpick button[aria-pressed="true"] span{color:#d9e8f7}
+header{padding:12px 16px}
+header .in{gap:12px}
+header img{width:48px}
+header h1{font-size:clamp(20px,5.6vw,30px);line-height:1.05;margin:0}
+header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 </style>
 </head>
 <body>
 <header>
   <div class="in">
-    <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a>
-    <div><h1>Positional Profiles</h1><p class="eyebrow">Force FC · Zone 3 · 11v11</p></div>
+    <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest" width="48" height="45"></a>
+    <div style="flex:1"><h1>Positional Profiles</h1><p class="eyebrow">Force FC · Zone 3</p></div>
+    <a class="hwp" href="../how-we-play/">How we play</a>
   </div>
 </header>
 <main>
-  <p class="intro">How every position plays our game model. We attack in a <b>1-3-2-2-3</b> and defend in a <b>4-3-1-2</b>. Start with <b>Every player</b>, then pick your position to see your job in every moment, the abilities you need, your checkpoints and how to review your film.</p>
-  <nav class="pick" id="pick" aria-label="Positions"></nav>
   <div id="view"></div>
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
@@ -229,27 +255,53 @@ function pitch(p){
   '<svg class="pitch" viewBox="0 0 68 105" role="img" aria-label="Team shape with your position in blue. We attack toward the top."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
   '<p class="note" style="margin:10px 0 0">'+(p.dots.length?'Your position is in blue. Tap any player to open that position. ':'Tap your position to open it. ')+'We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
 }
-function show(id,scroll){
-  var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
-  if(!p&&A.every){cur="all";document.querySelectorAll("#pick a").forEach(function(a){a.setAttribute("aria-current",a.dataset.id==="all")});document.getElementById("view").innerHTML=every();if(scroll){try{document.getElementById("pick").scrollIntoView({block:"start"})}catch(e){}}return}
-  if(!p)p=D.positions[0];cur=p.id;
-  document.querySelectorAll("#pick a").forEach(function(a){a.setAttribute("aria-current",a.dataset.id===p.id)});
-  var x=extra(p);
-  var h='<section class="hero"><div class="num">#'+esc(p.num)+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p>'+
-   '<div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div><a class="gjump" href="#growth" onclick="document.getElementById(\'growth\').scrollIntoView({block:\'start\'});return false">My growth: review your film ↓</a></section>'+pitch(p)+
-   '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
-   x.need+
-   '<h2>Your role in every principle</h2><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div>'+
-   '<h2>How we measure you</h2><p class="note" style="margin:6px 0 0">One KPI for each moment of the game. Count them on film in <b>My growth</b> below. Your % is your rating: 4 is 50–75%, 5 is over 75%.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
-   x.film+
-   '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
-   '<h2>Words to know</h2><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div>';
-  document.getElementById("view").innerHTML=h;
-  if(window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,A.pos[p.id]);
-  if(scroll){try{document.getElementById("pick").scrollIntoView({block:"start"})}catch(e){}}
+var kv=function(a){return '<div class="abl">'+a.map(function(r){if(Array.isArray(r))r={name:r[0],short:r[1]};var v=r.videos||[];return '<details class="ab" id="ab-'+esc(r.id||"")+'"><summary><b>'+esc(r.name)+'</b><span>'+esc(r.short)+'</span></summary><div class="abd">'+(r.look?'<div class="lab">What we look for</div><p>'+esc(r.look)+'</p>':'')+(r.not?'<div class="lab">Not this</div><p>'+esc(r.not)+'</p>':'')+(r.serves?'<p class="sv">Part of <a href="https://forcefc-coaches.com/club-identity/#model">'+esc(r.serves)+'</a> in our game model</p>':'')+'<div class="lab">Watch it in a game</div>'+(v.length?'<ul class="vid">'+v.map(function(x){return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ '+esc(x.t)+'</a></li>'}).join("")+'</ul>':'<p class="sv">Game clips coming soon.</p>')+'<div class="xtra"><span>Extra, if you want more</span>'+(r.train||A.trainHome?'<a href="'+esc(r.train||A.trainHome)+'">Train '+esc(r.name.toLowerCase())+' at home →</a>':'<p>Coming soon: home training videos and individual sessions for '+esc(r.name.toLowerCase())+', from the Force FC home training library.</p>')+'</div>'+'</div></details>'}).join("")+'</div>'};
+var TABS=[["job","Job"],["abil","Abilities"],["stages","Stages"],["grow","My growth"]];
+var stg=function(){try{return localStorage.getItem("ffc-stage")||"competitive"}catch(e){return "competitive"}};
+function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),st=A.stages.filter(function(s){return s[5]===cs})[0]||A.stages[2],v=ch[st[5]]||[];
+  return '<div class="stpick" role="group" aria-label="Your stage">'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===st[5])+'"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+' · '+s[4]+'%'+(s[4]>=90?'+':'')+'</span></button>'}).join("")+'</div>'+
+  '<div class="sg" style="margin-top:12px"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}
+function landing(){
+  var E=A.every;
+  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+pitch({dots:[]})+
+  '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
+  '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+
+  '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+
+  '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+D.positions.map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
 }
-document.getElementById("pick").innerHTML=(A.every?'<a href="#all" data-id="all"><b>Every player</b><span>Start here</span></a>':'')+D.positions.map(function(p){return '<a href="#'+p.id+'" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><span>#'+esc(p.num)+'</span></a>'}).join("");
-document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+function show(hash,scroll){
+  var parts=String(hash||"").split("/"),id=parts[0],tab=parts[1]||"job";
+  var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
+  var V=document.getElementById("view");
+  if(!p){cur="all";V.innerHTML=landing();if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
+  if(TABS.every(function(t){return t[0]!==tab}))tab="job";
+  cur=p.id+"/"+tab;
+  var a=A.pos[p.id]||{};
+  var h='<div class="back"><a href="#all">‹ All positions</a></div>'+
+   '<section class="phero"><span class="badge">'+esc(p.num)+'</span><div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p></div></section>'+
+   '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
+  if(tab==="job"){
+    h+='<div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+
+    '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
+    '<h2>Your 4 KPIs</h2><p class="note" style="margin:6px 0 0">One for each moment. Count them on film in <a href="#'+p.id+'/grow">My growth</a>.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
+    '<details class="ab" style="margin-top:16px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
+    '<details class="ab" style="margin-top:8px"><summary><b>Words to know</b><span>The cues your coach will use</span></summary><div class="abd"><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div></div></details>';
+  }else if(tab==="abil"){
+    h+='<h2>Your position adds</h2>'+(a.tech?kv(a.tech.map(function(t){return{name:t,short:"Technical"}}).concat(a.phys.map(function(t){return{name:t,short:"Physical"}}))):'')+
+    (a.read?'<div class="card" style="margin-top:10px"><div class="k">Read the game</div><p>'+esc(a.read)+'</p></div>':'')+
+    '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
+    '<p class="note" style="margin:14px 0 0">Plus <a href="#all">the foundation</a>: what every Force player does.</p>';
+  }else if(tab==="stages"){
+    h+='<h2>Pick your stage</h2>'+(a.checks?stageOne(a.checks):'');
+  }else{
+    h+='<div id="growth"></div>'+(a.film?'<a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>':'')+RATE;
+  }
+  h+='</div>';
+  V.innerHTML=h;
+  if(tab==="grow"&&window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,a);
+  if(scroll){try{window.scrollTo(0,0)}catch(e){}}
+}
+document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
 document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
 show(location.hash.slice(1),false);
