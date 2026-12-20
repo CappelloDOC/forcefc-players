@@ -192,6 +192,8 @@ header .in{gap:12px}
 header img{width:48px}
 header h1{font-size:clamp(20px,5.6vw,30px);line-height:1.05;margin:0}
 header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
+.u433 g text{font-size:3.2px;font-family:var(--force-display);font-weight:800}
+.u433 g text.nm{font:700 2.3px var(--force-display);text-transform:uppercase;letter-spacing:.05px;paint-order:stroke;stroke:#1f5a28;stroke-width:1.1px;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -245,6 +247,13 @@ function extra(p){
       '<div id="growth"></div><a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>'
   };
 }
+var U433=[["gk","1","Keeper",34,94],["fb","3","Full back",10,70],["cb","4","Center back",21,82],["cb","5","Center back",47,82],["fb","2","Full back",58,70],["six","6","Holding mid",34,64],["eight","8","Central mid",20,49],["ten","10","Attacking mid",48,43],["wing","11","Winger",11,25],["nine","9","Striker",34,16],["wing","7","Winger",57,25]];
+function pitch433(p){
+  var dots=U433.map(function(d){var on=p&&p.id===d[0],nm=D.positions.filter(function(x){return x.id===d[0]})[0];
+    return '<g class="'+(on?"on":"")+'" data-go="'+d[0]+'" role="link" tabindex="0" aria-label="'+esc(nm?nm.name:d[2])+'" transform="translate('+d[3]+' '+d[4]+')"><title>'+esc(nm?nm.name:d[2])+'</title><circle r="4.2"/><text>'+d[1]+'</text><text class="nm" y="7">'+esc(d[2])+'</text></g>'}).join("");
+  return '<div class="pitchwrap"><svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="4-3-3 numbered 1 to 11. Tap a player to open that position."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
+  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?'Your position is in blue. Tap any player to switch.':'Tap your position. We attack toward the top.')+'</p></div>';
+}
 function posOfDot(id){for(var i=0;i<D.positions.length;i++)if(D.positions[i].dots.indexOf(id)>-1)return D.positions[i];return null}
 function pitch(p){
   var sh=D.shape;
@@ -263,7 +272,7 @@ function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),s
   '<div class="sg" style="margin-top:12px"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}
 function landing(){
   var E=A.every;
-  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+pitch({dots:[]})+
+  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+pitch433(null)+
   '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
   '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+
   '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+
@@ -281,10 +290,10 @@ function show(hash,scroll){
    '<section class="phero"><span class="badge">'+esc(p.num)+'</span><div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p></div></section>'+
    '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
   if(tab==="job"){
-    h+='<div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+
+    h+=pitch433(p)+
     '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
     '<h2>Your 4 KPIs</h2><p class="note" style="margin:6px 0 0">One for each moment. Count them on film in <a href="#'+p.id+'/grow">My growth</a>.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
-    '<details class="ab" style="margin-top:16px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
+    '<details class="ab" style="margin-top:16px"><summary><b>Team shapes</b><span>Where you play when we have the ball and when they do</span></summary><div class="abd"><div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+'</div></details>'+'<details class="ab" style="margin-top:8px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
     '<details class="ab" style="margin-top:8px"><summary><b>Words to know</b><span>The cues your coach will use</span></summary><div class="abd"><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div></div></details>';
   }else if(tab==="abil"){
     h+='<h2>Your position adds</h2>'+(a.tech?kv(a.tech.map(function(t){return{name:t,short:"Technical"}}).concat(a.phys.map(function(t){return{name:t,short:"Physical"}}))):'')+
