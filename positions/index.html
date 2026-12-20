@@ -198,6 +198,14 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 .stbar span{width:100%;font:700 12.5px var(--force-display);letter-spacing:.1em;text-transform:uppercase;color:var(--force-mute)}
 .stbar button{flex:1 1 auto;min-height:40px;padding:0 10px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:700 13px var(--force-display);text-transform:uppercase;cursor:pointer}
 .stbar button[aria-pressed="true"]{background:var(--force-primary);border-color:var(--force-primary)}
+.plist{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.plist li{background:var(--force-raised);border-radius:4px;padding:10px 12px;font-size:15px;line-height:21px}
+.mind{display:grid;gap:8px;margin-top:8px}
+.mind div{background:var(--force-raised);border-radius:4px;padding:10px 14px;display:grid;gap:2px}
+.mind b{font:700 16px var(--force-display);text-transform:uppercase}.mind span{color:var(--force-mute);font-size:15px;line-height:21px}
+.card.dv{margin-top:14px}.card.dv p{font-size:15px;line-height:21px}
+.pill3{display:grid;gap:8px;margin-top:10px}.pill3 div{background:#000;border-radius:4px;padding:10px 12px;display:grid}.pill3 b{font:700 15px var(--force-display);text-transform:uppercase}.pill3 span{color:var(--force-mute);font-size:14px}
+.trn2{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--force-link);font-weight:700}
 </style>
 </head>
 <body>
@@ -213,7 +221,7 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js?v=2026-12-19b"></script>
-<script src="abilities.js?v=2026-12-20f"></script>
+<script src="abilities.js?v=2026-12-20g"></script>
 <script src="growth.js?v=2026-12-19b"></script>
 <script>
 (function(){
@@ -258,18 +266,24 @@ function pitch433(p){
   return '<div class="pitchwrap"><svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="4-3-3 numbered 1 to 11. Tap a player to open that position."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
   '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?'Your position is in blue. Tap any player to switch.':'Tap your position. We attack toward the top.')+'</p></div>';
 }
-var S9={"s4121":{name:"4-1-2-1",note:"Out of possession. With the ball the full backs push on: 2-1-4-1.",dots:[["gk","1",34,94],["fb","3",10,72],["cb","4",22,82],["cb","5",46,82],["fb","2",58,72],["six","6",34,64],["eight","8",20,44],["ten","10",48,44],["nine","9",34,20]],miss:{wing:"Our wingers play 8, 10 or 9 here; the full backs give the width."}},
-"s323":{name:"3-2-3",note:"With the ball the back three split: 2-2-4.",dots:[["fb","3",12,78],["cb","5",34,82],["fb","2",56,78],["gk","1",34,94],["six","6",22,58],["eight","8",46,58],["wing","11",11,28],["nine","9",34,20],["wing","7",57,28]],miss:{ten:"Our 10s play the 8 or the 9 here."}}};
-var s9=function(){try{return localStorage.getItem("ffc-9v9")||"s4121"}catch(e){return "s4121"}};
+var s9=function(){try{var v=localStorage.getItem("ffc-9v9");return v==="B"?"B":"A"}catch(e){return "A"}};
+var SH9={gk:"Keeper",cb:"CB",fb:"Wide back",six:"Holding",eight:"Mid",wing:"Winger",nine:"Striker"};
+var devOf=function(id){var P=(A.dev||{}).pos||{};return P[id]||(id==="ten"?P.eight:null)};
 function pitch9(p){
-  var k=s9(),S=S9[k]||S9["s4121"],has=S.dots.some(function(d){return d[0]===p.id});
-  var lab=function(id){var x=D.positions.filter(function(q){return q.id===id})[0];return x?x.name.replace(/ \(\d+\)$/,""):""};
-  var dots=S.dots.map(function(d){var on=p.id===d[0];return '<g class="'+(on?"on":"")+'" data-go="'+d[0]+'" role="link" tabindex="0" aria-label="'+esc(lab(d[0]))+'" transform="translate('+d[2]+' '+d[3]+')"><title>'+esc(lab(d[0]))+'</title><circle r="4.2"/><text>'+d[1]+'</text><text class="nm" y="7">'+esc(lab(d[0]))+'</text></g>'}).join("");
-  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="9v9 shape">'+Object.keys(S9).map(function(x){return '<button type="button" data-s9="'+x+'" aria-pressed="'+(x===k)+'">'+S9[x].name+'</button>'}).join("")+'</div>'+
-  '<div class="shape">9v9 · '+S.name+'</div><p>'+esc(S.note)+'</p>'+
-  '<svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="9v9 '+S.name+'. Your position is in blue."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="17" y="1.5" width="34" height="14"/><rect class="ln" x="17" y="89.5" width="34" height="14"/>'+dots+'</svg>'+
-  '<p class="note" style="margin:10px 0 0;text-align:center">'+(has?'Your position is in blue.':esc((S.miss||{})[p.id]||""))+' We attack toward the top.</p></div>';
+  var V=A.dev||{},k=s9(),S=V.systems[k],dp=devOf(p.id),mine=dp&&dp.dots?dp.dots[k]||[]:[];
+  var owner=function(dot){var P=V.pos;for(var id in P)if((P[id].dots[k]||[]).indexOf(dot)>-1)return P[id];return null};
+  var dots=Object.keys(S.pos).map(function(dot){var c=S.pos[dot][out?0:1],o=owner(dot),on=mine.indexOf(dot)>-1,go=o?o.id:"";
+    return '<g class="'+(on?"on":"")+'" data-go="'+go+'" role="link" tabindex="0" aria-label="'+esc(o?o.name:"")+'" transform="translate('+c[1]+' '+(86-c[0])+')"><title>'+esc(o?o.name:"")+'</title><circle r="4"/><text>'+esc(S.num[dot]||"")+'</text><text class="nm" y="'+(go==="gk"?-5.6:6.6)+'">'+esc(SH9[go]||"")+'</text></g>'}).join("");
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="9v9 system">'+["A","B"].map(function(x){return '<button type="button" data-s9="'+x+'" aria-pressed="'+(x===k)+'">'+esc(V.systems[x].oop)+'</button>'}).join("")+'</div>'+
+  '<div class="seg" role="group" aria-label="Phase" style="margin-top:6px"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
+  '<div class="shape">9v9 · '+esc(out?S.oop:S.ip)+'</div><p>'+esc(S.how)+'</p>'+
+  '<svg class="pitch u433" viewBox="0 0 64 86" role="img" aria-label="9v9 '+esc(S.name)+'. Your position is in blue."><rect class="gr" width="64" height="86"/><rect class="ln" x="1.5" y="1.5" width="61" height="83"/><line class="ln" x1="1.5" y1="43" x2="62.5" y2="43"/><circle class="ln" cx="32" cy="43" r="8"/><rect class="ln" x="16" y="1.5" width="32" height="12"/><rect class="ln" x="16" y="72.5" width="32" height="12"/>'+dots+'</svg>'+
+  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p.id==="ten"?'In 9v9 our 10s play as an 8. ':'')+'Your position is in blue. We attack toward the top.</p></div>';
 }
+function devCard(p,k){var d=devOf(p.id);if(!d)return "";k=k||s9();
+  return '<div class="card dv"><div class="k">In 9v9'+(p.id==="ten"?' · you play as an 8':'')+'</div><p>'+esc(d.job)+'</p><div class="roles" style="margin-top:10px"><div><b>We have the ball</b>'+esc(d.ip)+'</div><div><b>They have the ball</b>'+esc(d.oop)+'</div></div>'+(d.sys&&d.sys[k]?'<p class="sv" style="margin-top:8px">'+esc(d.sys[k])+'</p>':'')+(d.check?'<p style="margin-top:8px"><b>Checkpoint:</b> '+esc(d.check)+'</p>':'')+'</div>'}
+function lists(groups){return groups.filter(function(g){return g[1]&&g[1].length}).map(function(g){return '<h3 class="grp">'+g[0]+'</h3><ul class="plist">'+g[1].map(function(t){return '<li>'+esc(Array.isArray(t)?t[0]+": "+t[1]:t)+'</li>'}).join("")+'</ul>'}).join("")}
+function foundCard(){var F=A.found||{};return '<div class="card dv"><div class="k">Foundational · U8–U10</div><p>'+esc(F.note||"")+'</p><div class="pill3">'+(F.pillars||[]).map(function(x){return '<div><b>'+esc(x.k)+'</b><span>'+esc(x.t)+'</span></div>'}).join("")+'</div><a class="trn2" href="#all">Go to the foundation →</a></div>'}
 function stageBar(){var cs=stg();return '<div class="stbar" role="group" aria-label="Your stage"><span>Your stage</span>'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===cs)+'">'+esc(s[0])+'</button>'}).join("")+'</div>'}
 function posOfDot(id){for(var i=0;i<D.positions.length;i++)if(D.positions[i].dots.indexOf(id)>-1)return D.positions[i];return null}
 function pitch(p){
@@ -291,7 +305,7 @@ function landing(){
   var E=A.every;
   return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+pitch433(null)+
   '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
-  '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+
+  '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
   '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+
   '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+D.positions.map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
 }
@@ -307,16 +321,20 @@ function show(hash,scroll){
    '<section class="phero"><span class="badge">'+esc(p.num)+'</span><div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p></div></section>'+
    '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
   if(tab==="job"){
-    h+=stageBar()+(stg()==="developmental"?pitch9(p):pitch433(p))+
+    var sg=stg();h+=stageBar()+(sg==="foundational"?foundCard():sg==="developmental"?pitch9(p)+devCard(p):pitch433(p))+
     '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
     '<h2>Your 4 KPIs</h2><p class="note" style="margin:6px 0 0">One for each moment. Count them on film in <a href="#'+p.id+'/grow">My growth</a>.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
     '<details class="ab" style="margin-top:16px"><summary><b>Team shapes</b><span>Where you play when we have the ball and when they do</span></summary><div class="abd"><div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+'</div></details>'+'<details class="ab" style="margin-top:8px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
     '<details class="ab" style="margin-top:8px"><summary><b>Words to know</b><span>The cues your coach will use</span></summary><div class="abd"><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div></div></details>';
   }else if(tab==="abil"){
-    h+='<h2>Your position adds</h2>'+(a.tech?kv(a.tech.map(function(t){return{name:t,short:"Technical"}}).concat(a.phys.map(function(t){return{name:t,short:"Physical"}}))):'')+
+    var sg2=stg(),dvp=devOf(p.id);
+    if(sg2==="foundational"){h+=stageBar()+foundCard();}
+    else if(sg2==="developmental"&&dvp){h+=stageBar()+'<h2>In 9v9, start with</h2>'+lists([["Technical",dvp.tech],["Tactical",dvp.tact],["Physical",dvp.phys],["Mental",dvp.ment]])+'<p class="note" style="margin:14px 0 0">These grow into the 11v11 profile at U13. Plus <a href="#all">the foundation</a>.</p>';}
+    else{
+    h+=stageBar()+'<h2>Your position adds</h2>'+lists([["Technical",a.tech],["Tactical",a.tact],["Physical",a.phys],["Mental",a.ment]])+
     (a.read?'<div class="card" style="margin-top:10px"><div class="k">Read the game</div><p>'+esc(a.read)+'</p></div>':'')+
     '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
-    '<p class="note" style="margin:14px 0 0">Plus <a href="#all">the foundation</a>: what every Force player does.</p>';
+    '<p class="note" style="margin:14px 0 0">Plus <a href="#all">the foundation</a>: what every Force player does.</p>';}
   }else if(tab==="stages"){
     h+='<h2>Pick your stage</h2>'+(a.checks?stageOne(a.checks):'');
   }else{
