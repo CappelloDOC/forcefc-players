@@ -74,7 +74,7 @@ function sessions0(day){
   if(day==="la")return[band,{id:"f",title:"Feet & ankles",dose:"8 min",items:it(FEET,i)},{id:"a",title:"Leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGA,i)},fin];
   if(day==="lb")return[band,{id:"j",title:"Jumps",dose:JNOTE[i]+" · freeze on every landing for 2 seconds",items:JUMPS[i]},{id:"l",title:"One-leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGB,i)},fin];
   if(day==="cr")return[band,{id:"f",title:"Feet & ankles",dose:"7 min",items:it(FEET,i)},{id:"c",title:"Core",dose:"Go through the list 2–3 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"r",title:"Injury-proofing",dose:"8 min",items:it(ROB,i)},...(blk===2?[{id:"p",title:"Fast core",dose:"Move as fast as you can, rest fully between sets",items:it(POWER,i)}]:[])];
-  if(day==="rest")return[{id:"o",title:"Day off",dose:"Nothing required",items:[["Optional: easy walk or stretching","10–20 min, only if you feel like it","easy full body stretching routine"]]}];
+  if(day==="rest")return[{id:"o",title:"Day off",dose:"Nothing required",items:[["Optional: light walk or stretching","10–20 min, only if you feel like it","easy full body stretching routine"]]}];
   return[band,{id:"m",title:"Stretching & balance",dose:"35 min",items:[["Full stretching routine","20 min, 12 stretches","dynamic mobility routine soccer players"],MOB[1]]}];
 }
 const curDay=()=>S.sel==null?(S.w===curWk()&&inProgram()?todayIdx:0):S.sel;
