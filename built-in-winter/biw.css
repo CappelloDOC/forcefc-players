@@ -177,3 +177,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .count span,.stats span{font-size:13px}
 @media (max-width:560px){header p{font-size:12px;line-height:15px}header .count span{font-size:12px}.tabs button{font-size:14px}}
 #libcats .li{color:var(--link)}
+/* Light version: used automatically when the phone is set to light mode. Header, tabs and footer stay black (brand). */
+@media (prefers-color-scheme: light){
+:root{color-scheme:light;--surface:#f2f3f5;--raised:#ffffff;--ink:#111214;--mute:#4d4f55;--link:#085eab;--line:#d9dbe0;--strong:#9a9ca3;--focus:#085eab}
+header,.tabs{--ink:#f1f1f2;--mute:#a7a7ab;--link:#5ea3e8;--line:#2c2c30}
+header{border-bottom-color:#2c2c30}
+.flag{background:#e8f0f9}
+.stats div{background:var(--raised);color:var(--ink)}
+.card{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.week button[aria-pressed=true] span{color:#fff}
+.cal li.now em{color:#fff}
+}
