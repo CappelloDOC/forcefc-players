@@ -236,14 +236,20 @@ window.BIW_WEEK=(tr,fut,tc)=>{
   const rest=free(6)?6:pick([5,4,3,2,1,0],()=>true);if(rest!=null)o[rest]="rest";
   return o.map(t=>t||"w2easy");
 };
-// Library tab: every supplemental workout, open any time.
+const XL=id=>XLIB.find(x=>x.id===id);
+// Library tab: every supplemental workout, open any time. cat = the category in the Library index (chips at the top).
 window.BIW_LIB=[
- MOBLIB,
- {g:"Strength night",list:window.BIW_EXTRA.w2str.sess.map(x=>({...x}))},
- {g:"Before team training",list:[{...window.BIW_EXTRA.w2trA.sess[0],title:"Legs before training · A"},{...window.BIW_EXTRA.w2trB.sess[0],title:"Legs before training · B (landings)"}]},
- {g:"Speed & agility on your own",list:SPD_SOLO},
- {g:"Conditioning",list:[{...window.BIW_EXTRA.w2cond.sess[1],title:"Conditioning at home"},window.BIW_EXTRA.w2cond.sess[2]]},
- {g:"Day before a tryout or game",note:"An easy session to stay sharp, about 45 minutes. Finish feeling quick and fresh, not tired. You need a jump rope, a mini band, a ball and a wall.",list:[
+ {...MOBLIB,cat:"Mobility & recovery"},
+ {g:"Before team training",cat:"Warm-up & activation",list:[{...window.BIW_EXTRA.w2trA.sess[0],title:"Legs before training · A"},{...window.BIW_EXTRA.w2trB.sess[0],title:"Legs before training · B (landings)"}]},
+ {g:"Bands and feet",cat:"Warm-up & activation",list:[XL("bd"),XL("ff")]},
+ {g:"Strength night",cat:"Strength",list:window.BIW_EXTRA.w2str.sess.map(x=>({...x}))},
+ {g:"Injury-proofing",cat:"Strength",list:[XL("ip")]},
+ {g:"Core",cat:"Core",list:[XL("cx"),XL("pw")]},
+ {g:"Speed & agility on your own",cat:"Speed & agility",list:SPD_SOLO},
+ {g:"Conditioning",cat:"Conditioning",list:[{...window.BIW_EXTRA.w2cond.sess[1],title:"Conditioning at home"},window.BIW_EXTRA.w2cond.sess[2]]},
+ {g:"Ball work",cat:"Technical",list:[BALL]},
+ {g:"Cardio",cat:"Cardio",list:[CARDIO.rec,CARDIO.la,CARDIO.cr,CARDIO.lb].map((x,k)=>({...x,id:"kc"+k}))},
+ {g:"Day before a tryout or game",cat:"Game & tryout prep",note:"An easy session to stay sharp, about 45 minutes. Finish feeling quick and fresh, not tired. You need a jump rope, a mini band, a ball and a wall.",list:[
   {id:"pt1",title:"Activation",min:10,dose:"Easy pace, move well",items:[
    ["Jump rope","3×45 sec, 15 sec rest: two feet, then alternating feet, then side to side","jump rope basic bounce beginner"],
    ["Lateral band walk","2×10 steps each way","lateral band walk"],
@@ -264,6 +270,5 @@ window.BIW_LIB=[
   {id:"pt4",title:"Tonight",dose:"Set yourself up for tomorrow",items:[
    ["Light stretching","Mobility After routine or 10 min of easy stretching",""],
    ["Eat and drink","A good dinner and water through the evening",""],
-   ["Get ready","Pack your gear, fill your water bottle, early bedtime",""]]}]},
- {g:"Extras",list:[BALL,...XLIB]}];
+   ["Get ready","Pack your gear, fill your water bottle, early bedtime",""]]}]}];
 }
