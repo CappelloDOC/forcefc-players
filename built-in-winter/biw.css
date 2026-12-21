@@ -188,3 +188,18 @@ header{border-bottom-color:#2c2c30}
 .week button[aria-pressed=true] span{color:#fff}
 .cal li.now em{color:#fff}
 }
+
+/* Player info: compact (Dec 2026). Name + age group on one row, days in one row, futsal/team speed folded away. */
+.row.me2{grid-template-columns:minmax(0,1fr) 96px!important}
+.chips.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.chips.days.d8{grid-template-columns:auto repeat(7,minmax(0,1fr))}
+.chips.days button{min-width:0;padding:0 2px;font-size:14px}
+.opt{margin-top:16px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+.opt>summary{list-style:none;cursor:pointer;padding:10px 12px;min-height:44px;font-weight:600;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.opt>summary::-webkit-details-marker{display:none}
+.opt>summary span{font-weight:400;font-size:14px;color:var(--mute)}
+.me .opt>summary::after{content:"+";margin-left:auto;font:700 20px/20px var(--disp);color:var(--link)}
+.me .opt[open]>summary::after{content:"\2013"}
+.opt>:not(summary){margin-left:12px;margin-right:12px}
+.opt>.note{margin-bottom:12px}
+.chips.days.d8 button{font-size:13px}

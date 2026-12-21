@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="/biw-badge_1.png">
 <link rel="apple-touch-icon" href="/biw-badge_1.png">
 <link rel="stylesheet" href="../css/site.css">
-<link rel="stylesheet" href="biw.css?v=2027-01-04j">
+<link rel="stylesheet" href="biw.css?v=2027-01-04m">
 </head>
 <body>
 <header>
@@ -46,20 +46,22 @@
   <details class="card me" id="mecard" open>
     <summary><h2 id="h-me">Player info</h2><span class="ms">Tap to edit</span></summary>
     <p class="note" style="margin-top:0">Fill this in once. It's saved on this phone only.</p>
-    <div class="row">
-      <div><label class="f" for="name">Your first and last name</label><input id="name" type="text" autocomplete="name"></div>
+    <div class="row me2">
+      <div><label class="f" for="name">First and last name</label><input id="name" type="text" autocomplete="name"></div>
       <div><label class="f" for="team">Age group</label><select id="team"><option value="U13 RL">U13</option><option value="U14 RL">U14</option></select></div>
     </div>
     <div class="chips" id="track" hidden></div>
     <label class="f" id="praclab">My team training days</label>
-    <div class="chips sm" id="prac"></div>
-    <div id="w2opts">
-      <label class="f">Futsal day (from Jan 4)</label>
-      <div class="chips sm" id="fut"></div>
-      <label class="f">Team speed &amp; agility session with your coaches (from Jan 4)</label>
-      <div class="chips sm" id="tc"></div>
-      <p class="note">Your week builds itself from these. Not in futsal, or no team speed session? Leave it on None. Everyone also gets a speed &amp; agility session on their own.</p>
-    </div>
+    <div class="chips sm days" id="prac"></div>
+    <details class="opt" id="w2opts">
+      <summary>Futsal or team speed &amp; agility? <span>Optional · weekly · from Jan 4</span></summary>
+      <label class="f">Futsal day</label>
+      <div class="chips sm days d8" id="fut"></div>
+      <label class="f">Team speed &amp; agility day</label>
+      <div class="chips sm days d8" id="tc"></div>
+      <p class="note">Only if you do them. Your week adds them in every week.</p>
+    </details>
+    <p class="note">Games change week to week. Tap the day in My week and mark it as a game day.</p>
   </details>
 
   <section class="card" aria-labelledby="h-week">
@@ -157,6 +159,6 @@
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="biw-data.js?v=2027-01-04h"></script>
-<script src="biw-app.js?v=2027-01-04h"></script>
+<script src="biw-app.js?v=2027-01-04m"></script>
 </body>
 </html>

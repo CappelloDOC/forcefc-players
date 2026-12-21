@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id);
 // Built in Winter Google Sheet (Apps Script web app). Set to "" to keep journals on the phone only.
 const LOG_URL="https://script.google.com/macros/s/AKfycbx7aymLtAAjNrBnZyJIBQBrsrLjBBk23bp-Jw4YD2IF0BhpTI8TYGV6OuKp82hfbxuGbw/exec";
-if(LOG_URL){const n1=document.querySelector("#mecard .note");if(n1)n1.textContent="Fill this in once. It's saved on this phone, and your name and age group go with the workouts you send your coach.";
+if(LOG_URL){const n1=document.querySelector("#mecard .note");if(n1)n1.textContent="Fill this in once. Your name and age group go with the workouts you send your coach.";
   const n2=[...document.querySelectorAll('[aria-labelledby="h-feel"] .note')].pop();if(n2)n2.innerHTML="Your journal saves on this phone as you type. When you tap <b>Save to my journal</b>, your coach gets your name, team, the date, the workout, how many exercises you did, how hard it was and your notes. Pain notes stay on this phone only. If something hurts, tell your coach.";}
 const PFX=window.BIW_KEY||"ffcw_";
 const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
@@ -88,7 +88,7 @@ function chips(el,opts,get,set){el.innerHTML=opts.map(([v,l])=>`<button type="bu
 function render(){
   chips($("track"),TRACKS,v=>S.track===v,v=>{S.track=v;store.set("track",v)});
   {const fx=!!CAL[S.w].fix;$("prac").hidden=fx;const pn=$("pracfix");if(pn)pn.hidden=!fx;const po=$("pracnote");if(po)po.hidden=fx;const pf=$("pracfixw");if(pf)pf.hidden=!fx;const pl=$("praclab");if(pl)pl.hidden=fx}
-  {const xw=$("w2opts");if(xw)xw.hidden=!CAL.some(x=>x.custom);
+  {const xw=$("w2opts");if(xw){xw.hidden=!CAL.some(x=>x.custom);if(!xw.dataset.o){xw.dataset.o=1;if(S.fut>=0||S.tc>=0)xw.open=true}}
    if($("fut"))chips($("fut"),[[-1,"None"],...DOW.map((d,k)=>[k,d])],v=>S.fut===+v,v=>{S.fut=+v;store.set("fut",S.fut)});
    if($("tc"))chips($("tc"),[[-1,"None"],...DOW.map((d,k)=>[k,d])],v=>S.tc===+v,v=>{S.tc=+v;store.set("tc",S.tc)});}
   chips($("prac"),DOW.map((d,k)=>[k,d]),v=>S.prac.includes(+v),v=>{v=+v;S.prac=S.prac.includes(v)?S.prac.filter(x=>x!==v):[...S.prac,v].sort();store.set("prac",S.prac)});
