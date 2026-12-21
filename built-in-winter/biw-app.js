@@ -175,7 +175,13 @@ function foldGroups(el,groups,ph=0){
   el.innerHTML=groups.map(g=>(g.g?`<h3 class="lg">${g.g}</h3>`:"")+(g.note?`<p class="note" style="margin-top:0">${g.note}</p>`:"")+g.list.map(s=>`<details class="sec blk lib"><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc"></span><small>${dose(s.dose,ph)}</small></summary>${s.items.map(([n,d,q,cue])=>`<div class="item"><span class="tx" style="flex:1"><span class="n">${n}</span> <span class="d">${dose(d,ph)}</span>${cue?`<em class="cue">${cue}</em>`:""}</span>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`).join("")}</details>`).join("")).join("");
   el.onclick=e=>{const sm=e.target.closest("summary");if(!sm)return;e.preventDefault();const d=sm.parentElement,o=!d.open;el.querySelectorAll("details").forEach(x=>x.open=false);d.open=o;if(o)d.scrollIntoView({block:"nearest",behavior:"smooth"})};
 }
-function libRender(){const L=window.BIW_LIB,el=$("liblist");if(L&&el)foldGroups(el,L)}
+// Library index: one chip per category (group.cat), plus All. Pages without categories show no chips.
+  let libCat="All";
+  function libRender(){const L=window.BIW_LIB,el=$("liblist"),cx=$("libcats");if(!L||!el)return;
+    const cats=[...new Set(L.map(g=>g.cat).filter(Boolean))];
+    if(cx){cx.hidden=!cats.length;cx.innerHTML=["All",...cats].map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===libCat}">${c}</button>`).join("");
+      cx.onclick=e=>{const b=e.target.closest("button");if(b){libCat=b.dataset.v;libRender()}}}
+    foldGroups(el,libCat==="All"?L:L.filter(g=>g.cat===libCat))}
 // Speed tab: the 10-week Speed & Agility program (window.BIW_SPEED). Pick a week to see that week's team and solo sessions.
 function spdRender(){
   const P=window.BIW_SPEED,el=$("spdlist"),wk=$("spdweeks");if(!P||!el||!wk)return;
