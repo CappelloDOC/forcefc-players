@@ -54,9 +54,14 @@ textarea{min-height:80px;resize:vertical}
 .chips button{font:600 15px/20px var(--body);min-height:44px;padding:0 16px;border-radius:2px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--blue);color:var(--white);border-color:var(--blue)}
 .chips.sm button{min-width:52px;padding:0 8px}
-#libcats{display:grid;grid-template-columns:1fr 1fr}
+#libcats{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px}
 #libcats[hidden]{display:none}
-#libcats button{padding:6px 10px;line-height:18px}
+#libcats button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;line-height:18px;min-height:56px}
+#libcats .li{width:26px;height:26px;flex:none;color:var(--blue)}
+#libcats button[aria-pressed=true] .li{color:var(--white)}
+.blk.lib .eq{display:block;margin-top:2px;font-style:italic}
+.blk.lib.ses>.sesb{padding:4px 8px 8px}
+.blk.lib.ses>.sesb>.blk{margin-top:8px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .note{font-size:14px;line-height:20px;color:var(--mute);margin:8px 0 0}
 .flag{background:#000;border-left:4px solid var(--blue);border-radius:2px;padding:8px 12px;font-size:14px;line-height:20px;margin-top:16px}

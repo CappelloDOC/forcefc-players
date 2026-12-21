@@ -237,19 +237,9 @@ window.BIW_WEEK=(tr,fut,tc)=>{
   return o.map(t=>t||"w2easy");
 };
 const XL=id=>XLIB.find(x=>x.id===id);
-// Library tab: every supplemental workout, open any time. cat = the category in the Library index (chips at the top).
-window.BIW_LIB=[
- {...MOBLIB,cat:"Mobility & recovery"},
- {g:"Before team training",cat:"Warm-up & activation",list:[{...window.BIW_EXTRA.w2trA.sess[0],title:"Legs before training · A"},{...window.BIW_EXTRA.w2trB.sess[0],title:"Legs before training · B (landings)"}]},
- {g:"Bands and feet",cat:"Warm-up & activation",list:[XL("bd"),XL("ff")]},
- {g:"Strength night",cat:"Strength",list:window.BIW_EXTRA.w2str.sess.map(x=>({...x}))},
- {g:"Injury-proofing",cat:"Strength",list:[XL("ip")]},
- {g:"Core",cat:"Core",list:[XL("cx"),XL("pw")]},
- {g:"Speed & agility on your own",cat:"Speed & agility",list:SPD_SOLO},
- {g:"Conditioning",cat:"Conditioning",list:[{...window.BIW_EXTRA.w2cond.sess[1],title:"Conditioning at home"},window.BIW_EXTRA.w2cond.sess[2]]},
- {g:"Ball work",cat:"Technical",list:[BALL]},
- {g:"Cardio",cat:"Cardio",list:[CARDIO.rec,CARDIO.la,CARDIO.cr,CARDIO.lb].map((x,k)=>({...x,id:"kc"+k}))},
- {g:"Day before a tryout or game",cat:"Game & tryout prep",note:"An easy session to stay sharp, about 45 minutes. Finish feeling quick and fresh, not tired. You need a jump rope, a mini band, a ball and a wall.",list:[
+// Library tab. Each block lives in ONE category (cat) and is listed once. Full sessions are lists of block keys,
+// so changing a block changes every session that uses it. eq = what you need. Icons are drawn in biw-app.js.
+const PT=[
   {id:"pt1",title:"Activation",min:10,dose:"Easy pace, move well",items:[
    ["Jump rope","3×45 sec, 15 sec rest: two feet, then alternating feet, then side to side","jump rope basic bounce beginner"],
    ["Lateral band walk","2×10 steps each way","lateral band walk"],
@@ -270,5 +260,52 @@ window.BIW_LIB=[
   {id:"pt4",title:"Tonight",dose:"Set yourself up for tomorrow",items:[
    ["Light stretching","Mobility After routine or 10 min of easy stretching",""],
    ["Eat and drink","A good dinner and water through the evening",""],
-   ["Get ready","Pack your gear, fill your water bottle, early bedtime",""]]}]}];
+   ["Get ready","Pack your gear, fill your water bottle, early bedtime",""]]}];
+{const X=window.BIW_EXTRA,S=x=>({...x}),M=MOBLIB.list,Z=SPD_SOLO,P=PT;
+const B={
+ // Warm-up & mobility
+ mp0:{...M[0],min:4,cat:"wu",eq:"Mini band"}, mp1:{...M[1],min:5,cat:"wu",eq:"No equipment"}, mp2:{...M[2],min:3,cat:"wu",eq:"10–15 m of space"},
+ mq0:{...M[3],min:2,cat:"wu",eq:"Mini band, long band"}, mq1:{...M[4],min:8,cat:"wu",eq:"Long band"},
+ act:{...X.w2str.sess[0],title:"Jump rope activation",cat:"wu",eq:"Jump rope"},
+ pt1:{...P[0],title:"Easy activation",cat:"wu",eq:"Jump rope, mini band"},
+ bd:{...XL("bd"),cat:"wu",eq:"Mini band, long band"},
+ ff:{...XL("ff"),cat:"wu",eq:"Jump rope, a step"},
+ bal:{...X.w2easy.sess[1],cat:"wu",eq:"A ball"},
+ rec:{...X.w2str.sess[4],cat:"wu",eq:"No equipment"},
+ lA:{...X.w2trA.sess[0],title:"Legs before training · A",cat:"wu",eq:"Mini band, a bench"},
+ lB:{...X.w2trB.sess[0],title:"Legs before training · B (landings)",cat:"wu",eq:"A partner"},
+ // Strength & core
+ a:{...X.w2str.sess[1],cat:"sc",eq:"No equipment"},
+ u:{...X.w2str.sess[2],cat:"sc",eq:"Long band"},
+ c:{...X.w2str.sess[3],title:"Core circuit",cat:"sc",eq:"A bench or couch"},
+ cx:{...XL("cx"),title:"Core list",cat:"sc",eq:"Mini band, long band, a bench"},
+ cf:{...X.w2cond.sess[2],title:"Short core finisher",cat:"sc",eq:"Long band"},
+ pw:{...XL("pw"),cat:"sc",eq:"Long band, a ball, a wall"},
+ ip:{...XL("ip"),cat:"sc",eq:"A bench, long band"},
+ // Speed & agility
+ za:{...Z[0],title:"Speed warm-up",cat:"sp",eq:"Mini band"}, zb:{...Z[1],cat:"sp",eq:"No equipment"},
+ zc:{...Z[2],cat:"sp",eq:"4 markers, 10 yards"}, zd:{...Z[3],cat:"sp",eq:"A wall, 10 yards"},
+ ze:{...Z[4],title:"Quick cool-down",cat:"sp",eq:"No equipment"},
+ // Cardio & conditioning
+ k:{...X.w2cond.sess[1],title:"Running conditioning",cat:"cd",eq:"About 20 yards of space"},
+ run:{...P[2],cat:"cd",eq:"Running shoes"},
+ kl:{...CARDIO.rec,title:"Long and easy",cat:"cd",eq:"Anything that keeps you moving"},
+ ke:{...CARDIO.la,title:"Easy cardio",cat:"cd",eq:"Running shoes or a bike"},
+ ki:{...CARDIO.cr,title:"Cardio intervals",cat:"cd",eq:"Jump rope, bike or space to run"},
+ // Technical
+ ball:{...BALL,title:"Ball mastery",cat:"tc",eq:"A ball"},
+ wall:{...P[1],cat:"tc",eq:"A ball, a wall"}
+};
+Object.keys(B).forEach(k=>B[k].key=k);
+window.BIW_LIB={
+ cats:[["ses","Full sessions","ses"],["wu","Warm-up & mobility","wu"],["sc","Strength & core","sc"],["sp","Speed & agility","sp"],["cd","Cardio & conditioning","cd"],["tc","Technical","tc"]],
+ blocks:B,
+ sessions:[
+  {title:"Strength night",min:60,note:"Five blocks, on a timer. Reps are targets: stop a set before your form breaks.",b:["act","a","u","c","rec"]},
+  {title:"Conditioning night",min:50,note:"Hard means about 8 out of 10. Walk during the easy parts.",b:["mp0","mp1","mp2","k","cf","mq0","mq1"]},
+  {title:"Speed & agility on your own",min:35,note:"Control first, then speed. Not the day before a game.",b:["za","zb","zc","zd","ze"]},
+  {title:"Easy day",min:21,note:"Light work only. No strength work, no jumping.",b:["bd","bal","ball"]},
+  {title:"Day before a game or tryout",min:45,note:"Stay sharp, finish fresh. Tonight: light stretching, a good dinner, water, pack your gear and get to bed early.",b:["pt1","wall","run"]}
+ ]};
+}
 }
