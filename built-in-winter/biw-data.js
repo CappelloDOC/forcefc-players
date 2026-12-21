@@ -243,6 +243,27 @@ window.BIW_LIB=[
  {g:"Before team training",list:[{...window.BIW_EXTRA.w2trA.sess[0],title:"Legs before training · A"},{...window.BIW_EXTRA.w2trB.sess[0],title:"Legs before training · B (landings)"}]},
  {g:"Speed & agility on your own",list:SPD_SOLO},
  {g:"Conditioning",list:[{...window.BIW_EXTRA.w2cond.sess[1],title:"Conditioning at home"},window.BIW_EXTRA.w2cond.sess[2]]},
+ {g:"Day before a tryout or game",note:"An easy session to stay sharp, about 45 minutes. Finish feeling quick and fresh, not tired. You need a jump rope, a mini band, a ball and a wall.",list:[
+  {id:"pt1",title:"Activation",min:10,dose:"Easy pace, move well",items:[
+   ["Jump rope","3×45 sec, 15 sec rest: two feet, then alternating feet, then side to side","jump rope basic bounce beginner"],
+   ["Lateral band walk","2×10 steps each way","lateral band walk"],
+   ["Monster walk","2×10 steps forward and back","monster walk resistance band"],
+   ["Banded glute bridge","2×10","banded glute bridge mini band"],
+   ["Clamshell","1×10 each side","banded clamshell exercise"],
+   ["Leg swings","10 front to back and 10 side to side, each leg","leg swings dynamic warm up soccer"]]},
+  {id:"pt2",title:"Ball work at a wall",min:15,dose:"Clean, sharp touches. Rest 30 sec between sets.",items:[
+   ["1-touch passing off the wall","2×45 sec, both feet","one touch wall passing soccer"],
+   ["2-touch: receive across your body, then pass","2×45 sec each way","two touch wall passing soccer"],
+   ["Receive on your back foot and open up","2×45 sec, switch sides each rep","receive back foot open body soccer"],
+   ["Juggling or free touches","2–3 min","soccer juggling progression beginner"],
+   ["Finish: 10 perfect passes in a row","Each foot",""]]},
+  {id:"pt3",title:"Easy run",min:20,dose:"2 miles at talking pace",items:[
+   ["Easy 2 miles","You should be able to talk the whole way. Not timed.","easy jog conversation pace"],
+   ["Strides (optional)","4×15 sec near the end: fast but relaxed, walk back","running strides drill"],
+   ["Legs feel heavy?","Cut it to 1–1.5 miles. You lose nothing.",""]]},
+  {id:"pt4",title:"Tonight",dose:"Set yourself up for tomorrow",items:[
+   ["Light stretching","Mobility After routine or 10 min of easy stretching",""],
+   ["Eat and drink","A good dinner and water through the evening",""],
+   ["Get ready","Pack your gear, fill your water bottle, early bedtime",""]]}]},
  {g:"Extras",list:[BALL,...XLIB]}];
 }
-
