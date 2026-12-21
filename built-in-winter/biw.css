@@ -157,4 +157,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lg{font-size:14px;line-height:20px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--link);margin:20px 0 0}
 .blk.lib .item{padding:8px 12px}
 .blk.lib .bc{display:none}
-.chips button.now{border-color:var(--focus)}
+.chips button.now{border-color:var(--focus)}/* Readability (Dec 2026): small text raised to 14px+ (body text 15–16px), icons in the brighter Force blue. */
+.note,.flag{font-size:15px;line-height:22px}
+.ms{font-size:14px;line-height:20px}
+.item .d,.blk .item .d{font-size:15px;line-height:21px}
+.blk .item .n{font-size:16px}
+.blk .item .tx{line-height:21px}
+.blk .item .cue{font-size:14px;line-height:19px}
+.blk>summary small{font-size:15px;line-height:21px}
+.blk .bm{font-size:14px}
+.blk .item a,.item a{font-size:13px}
+.lg{font-size:15px}
+.cal li,.hist li{font-size:15px;line-height:22px}
+.cal li b{font-size:15px}
+.sec h3 small{font-size:15px;line-height:21px}
+.trow .tl small{font-size:14px;line-height:18px}.trow .lab{font-size:13px}
+.tres{font-size:14px;line-height:18px}.tres th{font-size:13px}
+.week span{font-size:12px;line-height:14px}.week b{font-size:13px}
+.count span,.stats span{font-size:13px}
+@media (max-width:560px){header p{font-size:12px;line-height:15px}header .count span{font-size:12px}.tabs button{font-size:14px}}
+#libcats .li{color:var(--link)}
