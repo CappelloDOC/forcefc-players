@@ -175,14 +175,31 @@ function foldGroups(el,groups,ph=0){
   el.innerHTML=groups.map(g=>(g.g?`<h3 class="lg">${g.g}</h3>`:"")+(g.note?`<p class="note" style="margin-top:0">${g.note}</p>`:"")+g.list.map(s=>`<details class="sec blk lib"><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc"></span><small>${dose(s.dose,ph)}</small></summary>${s.items.map(([n,d,q,cue])=>`<div class="item"><span class="tx" style="flex:1"><span class="n">${n}</span> <span class="d">${dose(d,ph)}</span>${cue?`<em class="cue">${cue}</em>`:""}</span>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`).join("")}</details>`).join("")).join("");
   el.onclick=e=>{const sm=e.target.closest("summary");if(!sm)return;e.preventDefault();const d=sm.parentElement,o=!d.open;el.querySelectorAll("details").forEach(x=>x.open=false);d.open=o;if(o)d.scrollIntoView({block:"nearest",behavior:"smooth"})};
 }
-// Library index: one chip per category (group.cat), plus All. Pages without categories show no chips.
-  let libCat="All";
+// Library tab (window.BIW_LIB from biw-data.js): category buttons with icons, two columns.
+  // "Full sessions" lists ready-made workouts built from blocks; every other category lists each block once.
+  const LIBICON={
+    ses:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 13l2.5 2.5 4.5-5"/>',
+    wu:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/>',
+    sc:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',
+    sp:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+    cd:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M6 12h3l1.5-2.5 2 5 1.5-2.5h4"/>',
+    tc:'<circle cx="12" cy="12" r="9"/><path d="M12 8.5l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 3v5.5M20.6 9.6l-5.3 1.3M17 19.3l-3-4.5M7 19.3l3-4.5M3.4 9.6l5.3 1.3"/>'};
+  const ico=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LIBICON[k]||""}</svg>`;
+  let libCat=null;
+  const blkHtml=s=>`<details class="sec blk lib" data-k="${s.key||""}"><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc"></span><small>${dose(s.dose,0)}${s.eq?`<span class="eq">Need: ${s.eq}</span>`:""}</small></summary>${s.items.map(([n,d,q,cue])=>`<div class="item"><span class="tx" style="flex:1"><span class="n">${n}</span> <span class="d">${dose(d,0)}</span>${cue?`<em class="cue">${cue}</em>`:""}</span>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`).join("")}</details>`;
   function libRender(){const L=window.BIW_LIB,el=$("liblist"),cx=$("libcats");if(!L||!el)return;
-    const cats=[...new Set(L.map(g=>g.cat).filter(Boolean))];
-    if(cx){cx.hidden=!cats.length;cx.innerHTML=["All",...cats].map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===libCat}">${c}</button>`).join("");
+    if(!L.cats){if(cx)cx.hidden=true;return foldGroups(el,L)}
+    if(!libCat)libCat=L.cats[0][0];
+    if(cx){cx.hidden=false;cx.innerHTML=L.cats.map(([id,n,ic])=>`<button type="button" data-v="${id}" aria-pressed="${id===libCat}">${ico(ic)}<span>${n}</span></button>`).join("");
       cx.onclick=e=>{const b=e.target.closest("button");if(b){libCat=b.dataset.v;libRender()}}}
-    foldGroups(el,libCat==="All"?L:L.filter(g=>g.cat===libCat))}
-// Speed tab: the 10-week Speed & Agility program (window.BIW_SPEED). Pick a week to see that week's team and solo sessions.
+    const B=L.blocks;
+    el.innerHTML=libCat==="ses"
+      ? `<p class="note" style="margin-top:0">Ready-made workouts. Open one, then open each block as you go. Each block also lives in its own category.</p>`+L.sessions.map(s=>`<details class="sec blk lib ses"><summary><span class="bt">${s.title}</span><span class="bm">${s.min} min</span><span class="bc"></span><small>${s.note}</small></summary><div class="sesb">${s.b.map(k=>blkHtml(B[k])).join("")}</div></details>`).join("")
+      : Object.values(B).filter(b=>b.cat===libCat).map(blkHtml).join("");
+    el.onclick=e=>{const sm=e.target.closest("summary");if(!sm)return;e.preventDefault();const d=sm.parentElement,o=!d.open;
+      [...d.parentElement.children].forEach(x=>{if(x.tagName==="DETAILS")x.open=false});d.open=o;if(o)d.scrollIntoView({block:"nearest",behavior:"smooth"})};
+  }
+  // Speed tab: the 10-week Speed & Agility program (window.BIW_SPEED). Pick a week to see that week's team and solo sessions.
 function spdRender(){
   const P=window.BIW_SPEED,el=$("spdlist"),wk=$("spdweeks");if(!P||!el||!wk)return;
   const st=D(P.start),cur=Math.max(0,Math.min(P.weeks-1,Math.floor((D(todayKey)-st)/6048e5)));
