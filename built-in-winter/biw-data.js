@@ -69,56 +69,66 @@ const XLIB=[{id:"ff",title:"Feet & ankles",min:8,dose:"Good before any session",
 // Speed & Agility: 10 weeks from Jan 4 (runs past Built in Winter, to Mar 14). Focus: stability and agility for body control.
 // One 75-min session a week with the team (coaches run it) and one shorter session on your own.
 // Doses step through the phases with "a|b|c|d": weeks 1–3 Control, 4–6 Change direction, 7–9 React, 10 Show it (lighter).
+// A different tag game every week: fun first, and every game rewards body control. byWeek blocks pick their item by week (1–10).
+const SPD_TAG=[
+ ["Wk 1 · Stork freeze tag","Tagged? Freeze on one leg, arms out. A teammate frees you by touching hands. Switch taggers every 60 sec.","freeze tag soccer warm up"],
+ ["Wk 2 · Stork safe tag","You're safe while you balance on one leg, for up to 3 sec. Then you have to run again.","stork tag balance game kids"],
+ ["Wk 3 · Line tag","Everyone, taggers too, can only move along the field lines. Stop and turn under control at every corner.","line tag game"],
+ ["Wk 4 · Gate escape tag","Escape through cone gates. Coach calls a colour and only that colour gate is safe. Cut hard to get there.","cone gate tag game soccer"],
+ ["Wk 5 · Everybody's it, shrinking grid","Everyone is a tagger. Tagged? Take 5 lateral hops & stick, then back in. The grid gets smaller every round.","everybody's it tag game"],
+ ["Wk 6 · Tail tag","Pinnie tucked in your waistband. Steal tails, protect yours. Shuffle, turn and dodge, no grabbing shirts.","tail tag flag game soccer"],
+ ["Wk 7 · Odd-even reaction tag","Partners stand back to back. Coach calls odd or even, one chases and one escapes to a line 10 yd away.","reaction tag partner chase sprint drill"],
+ ["Wk 8 · Shadow then tag","Mirror your partner for 5 sec. On the whistle the leader is it and has 5 yd to tag.","mirror drill reaction partner"],
+ ["Wk 9 · Dribble tag","Everyone dribbles a ball. Taggers tag with a hand while keeping their own ball close. Lose your ball? You're it.","dribble tag soccer game"],
+ ["Wk 10 · Tag tournament","The team votes on its two favourite games from the 10 weeks, then plays a final.","tag game soccer"]];
 const SPD_TEAM=[
- {id:"sa",title:"Activation",min:15,dose:"Wake up the hips, ankles and trunk",items:[
+ {id:"sa",title:"Activation",min:12,dose:"Wake up the hips, ankles and trunk",items:[
    ["Jog, skip, shuffle, backpedal, carioca","3 min, across and back","dynamic warm up soccer shuffle carioca"],
-   ["Mini band: side walk, monster walk, glute bridge march","4 min, 10 each","lateral band walk"],
-   ["Single-leg balance, reach 3 ways","2×4 each leg|2×4 each leg, eyes on a partner|2×4 each leg, catch a ball|1×4 each leg","single leg balance star excursion reach","Knee over toes, hips level."],
+   ["Mini band: side walk, monster walk, glute bridge march","3 min, 10 each","lateral band walk"],
    ["World's greatest stretch + hip openers","3 min","worlds greatest stretch soccer"],
    ["A-march, A-skip, 3 build-up runs","3 min","a skip drill"]]},
- {id:"sl",title:"Stability & landing",min:12,dose:"Freeze every landing for 2 seconds",items:[
-   ["Snap-down to stick","3×5|2×5|2×5|2×5","snap down drill landing","Hips back, chest up, quiet feet."],
-   ["Lateral hop & stick","2×5 each side|3×5 each side|2×5 each side, coach calls the direction|2×5 each side","lateral hop and stick","Land on the outside foot, knee stays over toes."],
+ {id:"sl",title:"Single-leg stability",min:13,dose:"Every rep on one leg · freeze every landing for 2 seconds",items:[
+   ["Single-leg balance, partner taps","2×20 sec each leg, partner gives light pushes|2×20 sec each leg, eyes on a partner's hand|2×20 sec each leg, catch and pass a ball|1×20 sec each leg","single leg balance perturbation partner","Knee soft, hips level, don't let them move you."],
+   ["Single-leg RDL with reach","2×6 each|2×8 each, reach to a cone|3×6 each, reach to 3 cones|2×6 each","single leg romanian deadlift reach","Hinge at the hip, standing knee stays soft."],
    ["Single-leg hop & stick","2×4 each, forward|3×4 each, forward and 45°|3×4 each, 3 directions|2×4 each","single leg hop and stick","Stick it like a statue."],
+   ["Lateral bound & stick","2×4 each side, short|3×4 each side|3×4 each side, coach calls the side|2×4 each side","lateral bounds stick landing","Land on the outside foot, knee over toes."],
    ["Copenhagen plank, short lever","2×15 sec each side|2×20 sec each side|2×20 sec each side, long lever if ready|2×15 sec each side","copenhagen plank knee on the bench","Hips up the whole time."]]},
- {id:"sc",title:"Acceleration",min:10,dose:"Full speed, walk back, full rest · \"Push the ground back\"",items:[
+ {id:"sc",title:"Acceleration",min:8,dose:"Full speed, walk back, full rest · \"Push the ground back\"",items:[
    ["Wall drill","2×5 each leg, slow and strong|2×5 each leg, fast switch|2×5 each leg, fast switch|1×5 each leg","wall drill acceleration","Straight line from ankle to head."],
-   ["Falling starts, 10 yd","4 reps|3 reps|2 reps|3 reps","falling start sprint drill"],
-   ["Half-kneeling or push-up starts, 10 yd","3 reps|4 reps|3 partner races|3 reps","push up start sprint drill"]]},
- {id:"sd",title:"Change of direction",min:15,dose:"Rest 45–60 sec between reps · \"Get low before you turn\"",items:[
+   ["Falling or half-kneeling starts, 10 yd","4 reps|4 reps|3 partner races|3 reps","falling start sprint drill"]]},
+ {id:"sd",title:"Change of direction",min:12,dose:"Rest 45–60 sec between reps · \"Get low before you turn\"",items:[
    ["Sprint, stop and stick","4 reps: 10 yd, stop in 3 steps|3 reps: stop in 2 steps|3 reps: stop, then go another way|3 reps","deceleration drill sprint stop","Lower your hips as you slow down."],
    ["Shuffle to sprint","3 each way, shuffle 3 yd then sprint 10|4 each way|4 each way, on the coach's call|3 each way","lateral shuffle to sprint drill"],
-   ["5-10-5 shuttle","2 reps, walk-through then half speed|4 reps|4 reps, timed|3 reps, timed","5 10 5 pro agility shuttle","Plant the outside foot, push off low."],
-   ["Curved run around a cone","2 each way|3 each way|3 each way, with a ball|2 each way","curved sprint cone soccer","Lean in, stay on your toes."]]},
- {id:"sr",title:"Reactive agility",min:13,dose:"Eyes up, react, keep your balance",items:[
+   ["5-10-5 shuttle","2 reps, walk-through then half speed|4 reps|4 reps, timed|3 reps, timed","5 10 5 pro agility shuttle","Plant the outside foot, push off low."]]},
+ {id:"sr",title:"Reactive agility",min:8,dose:"Eyes up, react, keep your balance",items:[
    ["Mirror drill, with a partner","4×5 sec|5×6 sec|6×6 sec|4×5 sec","mirror drill reaction partner"],
-   ["Colour-cone call","4 reps, coach calls the cone|6 reps|6 reps, with a ball|4 reps","reaction cone drill colour call soccer"],
-   ["1v1 chase and evade, in a channel","4 rounds|5 rounds|6 rounds, attacker has a ball|4 rounds","1v1 tag channel agility game soccer"]]},
+   ["Colour-cone call","4 reps, coach calls the cone|6 reps|6 reps, with a ball|4 reps","reaction cone drill colour call soccer"]]},
+ {id:"tg",title:"Tag game",min:12,dose:"A new game every week · play hard, stay on your feet",byWeek:SPD_TAG.map(t=>[t])},
  {id:"sk",title:"Cooldown",min:10,dose:"Light, then stretch and check in",items:[
    ["Light jog and walk","2 min",""],
    ["Stretch: hip flexor, hamstring, groin, calf, quad","30 sec each, each side","soccer cool down stretches"],
    ["Check-in with your coach","Anything sore? Say so now.",""]]}];
 const SPD_SOLO=[
- {id:"za",title:"Warm up",min:8,dose:"A space about 10 yards long, 4 markers (cones, shoes, bottles)",items:[
+ {id:"za",title:"Warm up",min:7,dose:"A space about 10 yards long, 4 markers (cones, shoes, bottles)",items:[
    ["Mini band: side walk, monster walk, glute bridge","1 time through, 10 each","lateral band walk"],
    ["Leg swings and ankle rocks","10 each leg","leg swings front to back warm up"],
    ["A-skips, then 3 build-up runs","10 yd each","a skip drill"]]},
- {id:"zb",title:"Balance & landing",min:8,dose:"Freeze every landing for 2 seconds",items:[
+ {id:"zb",title:"Single-leg stability",min:12,dose:"Every rep on one leg · freeze every landing for 2 seconds",items:[
    ["Single-leg balance, reach 3 ways","2×4 each leg|2×4 each leg, eyes closed on the last set|2×4 each leg, toss a ball to yourself|1×4 each leg","single leg balance star excursion reach","Knee over toes, hips level."],
-   ["Snap-down to stick","2×5","snap down drill landing"],
-   ["Lateral hop & stick","2×5 each side|3×5 each side|2×6 each side, quicker|2×5 each side","lateral hop and stick"],
-   ["Single-leg hop & stick","2×3 each|2×4 each, forward and 45°|3×4 each, 3 directions|2×3 each","single leg hop and stick"]]},
- {id:"zc",title:"Footwork & change of direction",min:10,dose:"Quality over speed in weeks 1–3",items:[
-   ["Quick feet on a line: in-out, side to side","3×10 sec|3×15 sec|4×15 sec|3×10 sec","quick feet line drills soccer"],
+   ["Single-leg RDL","2×6 each|2×8 each|3×8 each, hold a backpack|2×6 each","single leg romanian deadlift","Hips stay square."],
+   ["Single-leg squat to a chair","2×5 each|2×6 each|3×6 each, lower chair|2×5 each","single leg box squat","Knee tracks over your middle toe."],
+   ["Single-leg hop & stick","2×3 each|2×4 each, forward and 45°|3×4 each, 3 directions|2×3 each","single leg hop and stick"],
+   ["Lateral bound & stick","2×3 each side|2×4 each side|3×4 each side|2×3 each side","lateral bounds stick landing"]]},
+ {id:"zc",title:"Footwork & change of direction",min:9,dose:"Quality over speed in weeks 1–3",items:[
+   ["Quick feet on a line: in-out, side to side, one-foot hops","3×10 sec|3×15 sec|4×15 sec|3×10 sec","quick feet line drills soccer"],
    ["Sprint, stop and stick","4 reps|4 reps, stop in 2 steps|4 reps, stop then go another way|3 reps","deceleration drill sprint stop"],
-   ["5-10-5 shuttle","2 reps, half speed|3 reps|4 reps, time it|3 reps, time it","5 10 5 pro agility shuttle","Plant the outside foot, push off low."],
-   ["Curved run around a marker","2 each way|3 each way|3 each way, with a ball|2 each way","curved sprint cone soccer"]]},
- {id:"zd",title:"Acceleration",min:5,dose:"Full speed, walk back",items:[
-   ["Wall drill","2×5 each leg","wall drill acceleration"],
+   ["5-10-5 shuttle","2 reps, half speed|3 reps|4 reps, time it|3 reps, time it","5 10 5 pro agility shuttle","Plant the outside foot, push off low."]]},
+ {id:"zd",title:"Acceleration",min:4,dose:"Full speed, walk back",items:[
    ["Falling starts, 10 yd","3 reps|4 reps|4 reps|3 reps","falling start sprint drill"]]},
- {id:"ze",title:"Cool down",min:4,dose:"Hold each stretch 30 sec",items:[
+ {id:"ze",title:"Cool down",min:3,dose:"Hold each stretch 30 sec",items:[
    ["Stretch: hip flexor, hamstring, groin, calf","30 sec each, each side","soccer cool down stretches"]]}];
 window.BIW_SPEED={start:"2027-01-04",weeks:10,phases:["Control","Control","Control","Change direction","Change direction","Change direction","React","React","React","Show it · lighter week"],team:SPD_TEAM,solo:SPD_SOLO};
+window.BIW_SPDWK=d=>Math.max(0,Math.min(9,Math.floor((d-new Date(window.BIW_SPEED.start+"T00:00:00"))/6048e5)));
 window.BIW_SPDPH=d=>{const w=Math.floor((d-new Date(window.BIW_SPEED.start+"T00:00:00"))/6048e5);return w<3?0:w<6?1:w<9?2:3};
 // Winter 2 day types (U13 & U14 page only; another page can set its own window.BIW_EXTRA).
 // Doses step through the three Winter 2 weeks with "wk4|wk5|wk6" (wk6 is the lighter week).
@@ -147,7 +157,7 @@ window.BIW_EXTRA={
      ["8 · Jump rope: alternating feet","1 min","jump rope alternate foot step"],
      ["9 · Inchworm to plank","1 min","inchworm to plank"],
      ["10 · Single-leg balance with knee drive","1 min, switch legs halfway","single leg balance knee drive"]]},
-   {id:"a",title:"Lower-body strength",min:20,dose:"6 stations · 40 sec work, 20 sec to switch · 2 rounds|3 rounds if you're ready|2 rounds, smoother and deeper",items:[
+   {id:"a",title:"Lower-body strength",min:20,dose:"6 stations · 40 sec work, 20 sec to switch · 2 rounds|6 stations · 40 sec work, 20 sec to switch · 3 rounds if you're ready|6 stations · 40 sec work, 20 sec to switch · 2 rounds, smoother and deeper",items:[
      ["Split squat","6–8 each side","split squat proper form","Control the knee on the way down."],
      ["Single-leg RDL, bodyweight","6 each side","single leg romanian deadlift","Hinge at the hip, hips stay square."],
      ["Lateral lunge","5 each side","lateral lunge proper form","Sit into the hip, control the way back."],
@@ -160,7 +170,7 @@ window.BIW_EXTRA={
      ["Wide push-up","6–8","wide push up"],
      ["Shoulder press","Light band or water bottles","resistance band shoulder press"],
      ["Close-grip push-up","5–8","close grip push up"]]},
-   {id:"c",title:"Core",min:15,dose:"40 sec work, 20 sec to switch · 2 rounds|3 rounds|2 rounds",items:[
+   {id:"c",title:"Core",min:15,dose:"40 sec work, 20 sec to switch · 2 rounds|40 sec work, 20 sec to switch · 3 rounds|40 sec work, 20 sec to switch · 2 rounds",items:[
      ["Plank arm reach","Slow, alternate arms","plank alternating arm reach","Keep your hips square."],
      ["Copenhagen plank, short lever","10 sec each side, knee on the bench","copenhagen plank knee on the bench","Hips up the whole time."],
      ["Dead bug","Bent knees, slow","dead bug exercise","Low back stays down."],
@@ -286,6 +296,7 @@ const B={
  za:{...Z[0],title:"Speed warm-up",cat:"sp",eq:"Mini band"}, zb:{...Z[1],cat:"sp",eq:"No equipment"},
  zc:{...Z[2],cat:"sp",eq:"4 markers, 10 yards"}, zd:{...Z[3],cat:"sp",eq:"A wall, 10 yards"},
  ze:{...Z[4],title:"Quick cool-down",cat:"sp",eq:"No equipment"},
+  tgl:{id:"tgl",title:"Tag games",dose:"One a week in the team session · play one with friends any time",items:SPD_TAG,cat:"sp",eq:"A few friends, a small space"},
  // Cardio & conditioning
  k:{...X.w2cond.sess[1],title:"Running conditioning",cat:"cd",eq:"About 20 yards of space"},
  run:{...P[2],cat:"cd",eq:"Running shoes"},

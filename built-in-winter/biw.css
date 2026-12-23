@@ -203,3 +203,4 @@ header{border-bottom-color:#2c2c30}
 .opt>:not(summary){margin-left:12px;margin-right:12px}
 .opt>.note{margin-bottom:12px}
 .chips.days.d8 button{font-size:13px}
+#printlink a{color:var(--link);font-weight:600}
