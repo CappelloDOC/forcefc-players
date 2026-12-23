@@ -48,6 +48,7 @@ h2{font-size:22px;line-height:28px;font-weight:700;margin-top:32px;text-transfor
 svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .pitch .gr{fill:#1f5a28}.pitch .ln{fill:none;stroke:rgba(255,255,255,.6);stroke-width:.35}
 .pitch g circle{fill:#3a3a3e;stroke:rgba(255,255,255,.7);stroke-width:.4}
+.pitch g[data-go]{cursor:pointer}.pitch g[data-go]:hover circle,.pitch g[data-go]:focus circle{stroke:#fff;stroke-width:.9}.pitch g:focus{outline:none}
 .pitch g.on circle{fill:var(--force-primary);stroke:#fff;stroke-width:.9}
 .pitch g text{font:700 2.8px var(--force-body);fill:#fff;text-anchor:middle;dominant-baseline:central}
 @media(prefers-reduced-motion:no-preference){.pitch g{transition:transform .6s ease}}
@@ -86,23 +87,142 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .dl:hover,.dl:focus-visible{background:var(--force-primary)}
 .tbl th.film{width:auto}.tbl th .q{display:block;margin-top:6px;font:400 15px/21px var(--force-body);text-transform:none;letter-spacing:0;color:var(--force-text)}
 .steps{margin:12px 0 0;padding-left:22px}.steps li{margin:6px 0}
+.gjump{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;border-radius:4px;background:var(--force-primary);color:#fff;text-decoration:none;font:700 15px var(--force-display);text-transform:uppercase;letter-spacing:.04em}
+#growth{scroll-margin-top:80px}
+.grow{margin-top:32px;border:2px solid var(--force-primary);border-radius:4px;overflow:hidden}
+.gtop{background:var(--force-primary);padding:18px 18px 16px}
+.gtop .num{font:800 14px var(--force-display);letter-spacing:.12em;color:#cfe2f5}
+.gtop h2{margin:2px 0 0;font-size:clamp(26px,7vw,34px);line-height:1.05;font-weight:800}
+.gtop p{margin:8px 0 0}
+.gsteps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;counter-reset:g}
+.gsteps li{counter-increment:g;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 12px 3px 4px;font:600 14px/22px var(--force-body)}
+.gsteps li::before{content:counter(g);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:#fff;color:var(--force-primary);font:800 13px var(--force-display)}
+.grow>.gh,.grow>.note,.grow>.tal,.grow>.rates,.grow>.g2,.grow>label,.grow>.gsend,.grow>#gstat,.grow>#ghw{margin-left:16px;margin-right:16px}
+.gh{font:700 18px/24px var(--force-display);text-transform:uppercase;letter-spacing:.02em;margin-top:22px;color:var(--force-link)}
+.gh.small{font-size:14px;margin:0}
+.grow>.note{margin-top:4px}
+.tal,.rates{display:grid;gap:10px;margin-top:10px}
+.tk,.rt{background:var(--force-raised);border-radius:4px;padding:12px 14px}
+.tq b{display:block;font:700 17px/22px var(--force-display);text-transform:uppercase}
+.tq small{font:700 12px var(--force-display);letter-spacing:.08em;color:var(--force-mute)}
+.tq span{display:block;margin-top:4px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tb button{min-height:48px;padding:0 16px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:700 16px var(--force-body);cursor:pointer}
+.tb .yes{border-color:var(--force-primary)}.tb .yes:active{background:var(--force-primary)}
+.tb em{font-style:normal;display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--force-line)}
+.tb .yes em{background:var(--force-primary)}
+.tb .pct{font:800 22px var(--force-display);color:var(--force-link);min-width:56px}
+.tb .und{margin-left:auto;min-height:40px;font-weight:600;font-size:14px;color:var(--force-mute)}
+.rt{display:grid;gap:8px}
+@media(min-width:640px){.rt{grid-template-columns:1fr auto;align-items:center}}
+.rt b{display:block;font:700 16px var(--force-display);text-transform:uppercase}
+.rt span{color:var(--force-mute);font-size:14px;line-height:20px}
+.rb{display:flex;gap:6px}
+.rb button{width:48px;height:48px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:800 18px var(--force-display);cursor:pointer}
+.rb button[aria-pressed=true]{background:var(--force-primary);border-color:var(--force-primary)}
+.g2{display:grid;gap:12px;margin-top:12px}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}
+.grow label{display:grid;gap:4px;margin-top:12px;font:600 14px/18px var(--force-body)}
+.g2 label{margin:0}
+.grow input,.grow select,.grow textarea{font:16px/22px var(--force-body);padding:10px 12px;min-height:46px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;width:100%}
+.grow input:focus,.grow select:focus,.grow textarea:focus,.grow button:focus-visible{outline:2px solid var(--force-link);outline-offset:1px}
+.gsend{display:block;width:calc(100% - 32px);min-height:52px;margin-top:16px;border:0;border-radius:4px;background:var(--force-primary);color:#fff;font:800 18px var(--force-display);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+#gstat{min-height:22px;margin-top:8px;margin-bottom:0;color:var(--force-link);font-weight:600}
+#ghw{margin-top:10px}.ghist{margin:4px 0 0;padding-left:18px;color:var(--force-mute);font-size:14px}
+.grow>.note:last-of-type{margin-bottom:12px}
+.grow{padding-bottom:16px}
+.stg{display:grid;gap:12px;margin-top:12px}
+.sg{background:var(--force-raised);border-radius:4px;padding:14px 16px}
+.sgh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.sgh b{font:800 19px var(--force-display);text-transform:uppercase}
+.sgh span{color:var(--force-mute);font-size:14px}
+.sgh .tgt{margin-left:auto;font:800 15px var(--force-display);color:#fff;background:var(--force-primary);border-radius:4px;padding:2px 10px}
+.sq{margin:2px 0 0;font-style:italic;color:var(--force-mute);font-size:14px}
+.sm{display:grid;gap:8px;margin-top:10px}
+@media(min-width:700px){.sm{grid-template-columns:1fr 1fr}}
+.sm div{border-left:3px solid var(--c);padding:2px 0 2px 10px}
+.sm span{font:700 12.5px var(--force-display);text-transform:uppercase;letter-spacing:.06em;color:var(--force-link)}
+.sm p{margin:2px 0 0;font-size:15px;line-height:21px}
+.kpi4{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.kpi4{grid-template-columns:1fr 1fr}}
+.kpi4 p{margin:6px 0 0;font-size:15px;line-height:21px}.kpi4 .no{color:var(--force-mute)}
+.abl{display:grid;gap:8px;margin-top:12px}
+.ab{background:var(--force-raised);border-radius:4px}
+.ab summary{list-style:none;cursor:pointer;padding:12px 44px 12px 14px;position:relative;display:grid;gap:2px;min-height:48px}
+.ab summary::-webkit-details-marker{display:none}
+.ab summary::after{content:"+";position:absolute;right:14px;top:10px;font:800 24px var(--force-display);color:var(--force-link)}
+.ab[open] summary::after{content:"–"}
+.ab summary b{font:700 17px/22px var(--force-display);text-transform:uppercase}
+.ab summary span{color:var(--force-mute);font-size:15px;line-height:21px}
+.ab summary:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}
+.abd{padding:0 14px 14px;border-top:1px solid var(--force-line)}
+.abd .lab{margin-top:12px;font:700 12.5px var(--force-display);text-transform:uppercase;letter-spacing:.08em;color:var(--force-link)}
+.abd p{margin:4px 0 0;font-size:15px;line-height:22px}
+.abd .sv{color:var(--force-mute);font-size:14px}.abd .sv a{color:var(--force-link)}
+.xtra{margin-top:14px;padding:10px 12px;border:1px dashed var(--force-line);border-radius:4px}
+.xtra span{display:block;font:700 12px var(--force-display);text-transform:uppercase;letter-spacing:.08em;color:var(--force-mute)}
+.xtra p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--force-mute)}
+.xtra a{display:inline-flex;align-items:center;min-height:40px;color:var(--force-link);font-weight:600}
+.vid{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.vid a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px;background:#000;border:1px solid var(--force-line);color:#fff;text-decoration:none;font-weight:600}
+header .hwp{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:4px;background:var(--force-primary);color:#fff;text-decoration:none;font:800 14px var(--force-display);text-transform:uppercase;letter-spacing:.04em}
+.land h2{margin:22px 0 4px;font:800 clamp(32px,9vw,44px)/1 var(--force-display);text-transform:uppercase}
+.land p{margin:0;color:var(--force-mute);font-size:16px;line-height:23px}
+.found h2{margin-top:30px}
+.grp{margin:16px 0 0;font:700 12.5px var(--force-display);letter-spacing:.1em;text-transform:uppercase;color:var(--force-mute)}
+.mg{margin-top:24px;margin-bottom:8px}.mg summary b{color:#fff}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.chips a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-radius:4px;background:#000;border:1px solid var(--force-line);color:#fff;text-decoration:none;font-weight:600}
+.chips a b{min-width:34px;height:28px;padding:0 6px;border-radius:4px;background:var(--force-primary);display:inline-grid;place-items:center;font:800 13px var(--force-display)}
+.back{margin:12px 0 0}.back a{display:inline-flex;align-items:center;min-height:44px;color:var(--force-link);text-decoration:none;font:700 15px var(--force-display);text-transform:uppercase}
+.phero{display:flex;gap:14px;align-items:center;margin-top:6px}
+.phero .badge{flex:none;min-width:76px;height:76px;padding:0 8px;box-sizing:border-box;border-radius:6px;background:var(--force-primary);display:grid;place-items:center;font:800 26px var(--force-display)}
+.phero h2{margin:0;font:800 clamp(26px,7vw,34px)/1.05 var(--force-display);text-transform:uppercase}
+.phero p{margin:6px 0 0;color:var(--force-mute);font-size:15px;line-height:21px}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:16px -16px 0;padding:8px 16px;background:var(--force-bg);border-bottom:1px solid var(--force-line)}
+.tabs a{display:grid;place-items:center;min-height:44px;border-radius:4px;background:var(--force-raised);color:#fff;text-decoration:none;font:700 13px var(--force-display);text-transform:uppercase;text-align:center;line-height:1.1;padding:0 4px}
+.tabs a[aria-current="page"]{background:var(--force-primary)}
+.panel .roles{margin-top:16px}
+.stpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.stpick button{display:grid;gap:2px;text-align:left;min-height:56px;padding:8px 12px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;cursor:pointer;font:inherit}
+.stpick button b{font:700 14px var(--force-display);text-transform:uppercase}.stpick button span{font-size:13px;color:var(--force-mute)}
+.stpick button[aria-pressed="true"]{background:var(--force-primary);border-color:var(--force-primary)}.stpick button[aria-pressed="true"] span{color:#d9e8f7}
+header{padding:12px 16px}
+header .in{gap:12px}
+header img{width:48px}
+header h1{font-size:clamp(20px,5.6vw,30px);line-height:1.05;margin:0}
+header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
+.u433 g text{font-size:3.2px;font-family:var(--force-display);font-weight:800}
+.u433 g text.nm{font:700 2.3px var(--force-display);text-transform:uppercase;letter-spacing:.05px;paint-order:stroke;stroke:#1f5a28;stroke-width:1.1px;stroke-linejoin:round}
+.stbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px}
+.stbar span{width:100%;font:700 12.5px var(--force-display);letter-spacing:.1em;text-transform:uppercase;color:var(--force-mute)}
+.stbar button{flex:1 1 auto;min-height:40px;padding:0 10px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:700 13px var(--force-display);text-transform:uppercase;cursor:pointer}
+.stbar button[aria-pressed="true"]{background:var(--force-primary);border-color:var(--force-primary)}
+.plist{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.plist li{background:var(--force-raised);border-radius:4px;padding:10px 12px;font-size:15px;line-height:21px}
+.mind{display:grid;gap:8px;margin-top:8px}
+.mind div{background:var(--force-raised);border-radius:4px;padding:10px 14px;display:grid;gap:2px}
+.mind b{font:700 16px var(--force-display);text-transform:uppercase}.mind span{color:var(--force-mute);font-size:15px;line-height:21px}
+.card.dv{margin-top:14px}.card.dv p{font-size:15px;line-height:21px}
+.pill3{display:grid;gap:8px;margin-top:10px}.pill3 div{background:#000;border-radius:4px;padding:10px 12px;display:grid}.pill3 b{font:700 15px var(--force-display);text-transform:uppercase}.pill3 span{color:var(--force-mute);font-size:14px}
+.trn2{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--force-link);font-weight:700}
 </style>
 </head>
 <body>
 <header>
   <div class="in">
-    <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a>
-    <div><h1>Positional Profiles</h1><p class="eyebrow">Force FC · Zone 3 · 11v11</p></div>
+    <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest" width="48" height="45"></a>
+    <div style="flex:1"><h1>Positional Profiles</h1><p class="eyebrow">Force FC · Zone 3</p></div>
+    <a class="hwp" href="../how-we-play/">How we play</a>
   </div>
 </header>
 <main>
-  <p class="intro">How every position plays our game model. We attack in a <b>1-3-2-2-3</b> and defend in a <b>4-3-1-2</b>. Start with <b>Every player</b>, then pick your position to see your job in every moment, the abilities you need, your checkpoints and how to review your film.</p>
-  <nav class="pick" id="pick" aria-label="Positions"></nav>
   <div id="view"></div>
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
-<script src="data.js"></script>
-<script src="abilities.js"></script>
+<script src="data.js?v=2026-12-22a"></script>
+<script src="abilities.js?v=2026-12-22b"></script>
+<script src="growth.js?v=2026-12-19b"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -112,17 +232,17 @@ var MOM=[["ip","In possession","#085eab",["ippi","c2d","fta"]],["lose","We lose 
 var code=function(id){for(var i=0;i<D.principles.length;i++)if(D.principles[i].id===id)return D.principles[i].code;return id};
 function table(head,rows){return '<div class="tw"><table class="tbl"><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>'}
 function list(a){return '<ul>'+a.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>'}
-function stageRows(items){return A.stages.map(function(s,i){var v=items[i];return '<tr><th>'+esc(s[0])+'<small>'+esc(s[1])+'</small></th><td>'+(typeof v==="string"?esc(v):list(v||[]))+'</td></tr>'})}
-var RATE='<h2>Rating scale</h2>'+table(["Rating","What it means"],[["1 Emerging","Rarely, even with help"],["2 Developing","Sometimes"],["3 Applying","In familiar situations"],["4 Consistent","50–75% of the time, even under pressure"],["5 Impactful","Every big moment, on your own"]].map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}));
+function stageCards(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"];return '<div class="stg">'+A.stages.map(function(st){var v=ch[st[5]]||[];return '<div class="sg"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}).join("")+'</div>'}
+var RATE='<h2>Rating scale</h2><p class="note" style="margin:6px 0 0">Your film tally turns into your rating. Targets: Foundational 50%, Developmental 65%, Competitive 75%, Performance 90%+.</p>'+table(["Rating","On film","What it means"],[["1 Emerging","Under 25%","Rarely, even with help"],["2 Developing","25–39%","Sometimes"],["3 Applying","40–49%","In familiar situations"],["4 Consistent","50–75%","Most of the time, even under pressure"],["5 Impactful","Over 75%","Every big moment, on your own"]].map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}))+'<div class="card" style="margin-top:10px"><div class="k">Ready for more</div><p>'+esc(A.ready||"")+'</p></div>';
 function every(){
   var E=A.every;if(!E)return '';
-  var kv=function(a){return a.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'})};
-  return '<section class="hero"><div class="num">ALL POSITIONS</div><h2>Every Force player</h2><p>Every player needs these abilities first. Your position adds detail on top. Rate yourself 1 to 5 on each one, then pick your position above.</p></section>'+
-  '<h2>On the ball</h2>'+table(["Ability","What it looks like"],kv(E.ball))+
-  '<h2>Off the ball</h2>'+table(["Ability","What it looks like"],kv(E.off))+
-  '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../builtinwinter/">Built in Winter</a> program builds these.</p>'+table(["Ability","What it looks like"],kv(E.phys))+
-  '<h2>Checkpoints by stage</h2><p class="note" style="margin:6px 0 0">Find your team’s stage. You should be able to do everything at your stage and the stages before it.</p>'+table(["Stage","You can"],stageRows(E.checks))+
-  '<h2>Review your fall film</h2><ol class="steps"><li>Pick one fall game. Watch one half and follow only yourself.</li><li>Open your position and find your 3 Film KPIs.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
+  var kv=function(a){return '<div class="abl">'+a.map(function(r){if(Array.isArray(r))r={name:r[0],short:r[1]};var v=r.videos||[];return '<details class="ab" id="ab-'+esc(r.id||"")+'"><summary><b>'+esc(r.name)+'</b><span>'+esc(r.short)+'</span></summary><div class="abd">'+(r.look?'<div class="lab">What we look for</div><p>'+esc(r.look)+'</p>':'')+(r.not?'<div class="lab">Not this</div><p>'+esc(r.not)+'</p>':'')+(r.serves?'<p class="sv">Part of <a href="https://forcefc-coaches.com/club-identity/#model">'+esc(r.serves)+'</a> in our game model</p>':'')+(r.build?'<div class="lab">How we build it</div><p><a href="../built-in-winter/">Built in Winter</a> and our team fitness sessions. We test it in February.</p>'+(r.where?'<div class="lab">Where we train it</div><p class="sv">'+r.where.map(esc).join('<br>')+'</p>':''):'<div class="lab">Watch it in a game</div>'+(v.length?'<ul class="vid">'+v.map(function(x){return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ '+esc(x.t)+'</a></li>'}).join("")+'</ul>':'<p class="sv">Game clips coming soon.</p>')+(r.where?'<div class="lab">Where we train it</div><p class="sv">'+r.where.map(esc).join('<br>')+'</p>':'')+'<div class="xtra"><span>Extra, if you want more</span>'+(r.train||A.trainHome?'<a href="'+esc(r.train||A.trainHome)+'">Train '+esc(r.name.toLowerCase())+' at home →</a>':'<p>Coming soon: home training videos and individual sessions for '+esc(r.name.toLowerCase())+', from the Force FC home training library.</p>')+'</div>')+'</div></details>'}).join("")+'</div>'};
+  return '<section class="hero"><div class="num">ALL POSITIONS</div><h2>Every Force player</h2><p>Every player needs these abilities first. Tap one to see what we look for and watch it in a game. Your position adds detail on top. Rate yourself 1 to 5 on each one, then tap your position on the pitch or pick it above.</p></section>'+pitch({dots:[]})+
+  '<h2>On the ball</h2>'+kv(E.ball)+
+  '<h2>Off the ball</h2>'+kv(E.off)+
+  '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../built-in-winter/">Built in Winter</a> program builds these.</p>'+kv(E.phys)+
+  '<h2>Checkpoints by stage</h2><p class="note" style="margin:6px 0 0">Find your team’s stage. You should be able to do everything at your stage and the stages before it.</p>'+'<p class="note" style="margin:6px 0 0"><b>Discovery · U7 and younger:</b> '+esc(A.discovery)+'</p>'+stageCards(E.checks)+
+  '<h2>My growth: review your film</h2><p class="note" style="margin:6px 0 0">Pick your position above and scroll to <b>My growth</b>: tally your film, rate yourself and send it to your coach.</p><ol class="steps"><li>Pick one fall game. Watch one half and follow only yourself.</li><li>Open your position and find your 4 KPIs, one for each moment.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
 }
 function csv(p,a){
   var rows=[["Position",p.name],["Game",""],["Half",""],[],["Principle","KPI","Count this","Tally ✓","Tally ✗","Score %"]];
@@ -135,41 +255,98 @@ function extra(p){
   return {
     need:'<h2>What you need</h2>'+table(["Type","Ability"],a.tech.map(function(t){return '<tr><th>Technical</th><td>'+esc(t)+'</td></tr>'}).concat(a.phys.map(function(t){return '<tr><th>Physical</th><td>'+esc(t)+'</td></tr>'})))+
       '<div class="cards" style="grid-template-columns:1fr"><div class="card"><div class="k">Read the game</div><p>'+esc(a.read)+'</p></div></div>',
-    film:'<h2>Checkpoints by stage</h2>'+table(["Stage","You can"],stageRows(a.checks))+
-      '<h2>Review your fall film</h2><p class="note" style="margin:6px 0 0">Watch one half of one fall game. Tally ✓ or ✗ each time the moment happens. Score = ✓ ÷ total. Our goal by the end of the year is a 4: 50–75%.</p>'+
-      table(["KPI · count this","✓","✗","%"],a.film.map(function(f){return '<tr><th class="film">'+esc(f[1])+'<small>'+esc(f[0])+'</small><span class="q">'+esc(f[2])+'</span></th><td class="box"></td><td class="box"></td><td class="box"></td></tr>'}))+
-      '<a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Download tally sheet</a>'
+    film:'<h2>Checkpoints by stage</h2>'+stageCards(a.checks)+
+      '<div id="growth"></div><a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>'
   };
 }
+var U433=[["gk","1","Keeper",34,94],["fb","3","Full back",10,70],["cb","4","Center back",21,82],["cb","5","Center back",47,82],["fb","2","Full back",58,70],["six","6","Holding mid",34,64],["eight","8","Central mid",20,49],["ten","10","Attacking mid",48,43],["wing","11","Winger",11,25],["nine","9","Striker",34,16],["wing","7","Winger",57,25]];
+function pitch433(p){
+  var dots=U433.map(function(d){var on=p&&p.id===d[0],nm=D.positions.filter(function(x){return x.id===d[0]})[0];
+    return '<g class="'+(on?"on":"")+'" data-go="'+d[0]+'" role="link" tabindex="0" aria-label="'+esc(nm?nm.name:d[2])+'" transform="translate('+d[3]+' '+d[4]+')"><title>'+esc(nm?nm.name:d[2])+'</title><circle r="4.2"/><text>'+d[1]+'</text><text class="nm" y="7">'+esc(d[2])+'</text></g>'}).join("");
+  return '<div class="pitchwrap"><svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="4-3-3 numbered 1 to 11. Tap a player to open that position."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
+  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?'Your position is in blue. Tap any player to switch.':'Tap your position. We attack toward the top.')+'</p></div>';
+}
+var s9=function(){try{var v=localStorage.getItem("ffc-9v9");return v==="B"?"B":"A"}catch(e){return "A"}};
+var SH9={gk:"Keeper",cb:"CB",fb:"Wide back",six:"Holding",eight:"Mid",wing:"Winger",nine:"Striker"};
+var devOf=function(id){var P=(A.dev||{}).pos||{};return P[id]||(id==="ten"?P.eight:null)};
+function pitch9(p){
+  var V=A.dev||{},k=s9(),S=V.systems[k],dp=devOf(p.id),mine=dp&&dp.dots?dp.dots[k]||[]:[];
+  var owner=function(dot){var P=V.pos;for(var id in P)if((P[id].dots[k]||[]).indexOf(dot)>-1)return P[id];return null};
+  var dots=Object.keys(S.pos).map(function(dot){var c=S.pos[dot][out?0:1],o=owner(dot),on=mine.indexOf(dot)>-1,go=o?o.id:"";
+    return '<g class="'+(on?"on":"")+'" data-go="'+go+'" role="link" tabindex="0" aria-label="'+esc(o?o.name:"")+'" transform="translate('+c[1]+' '+(86-c[0])+')"><title>'+esc(o?o.name:"")+'</title><circle r="4"/><text>'+esc(S.num[dot]||"")+'</text><text class="nm" y="'+(go==="gk"?-5.6:6.6)+'">'+esc(SH9[go]||"")+'</text></g>'}).join("");
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="9v9 system">'+["A","B"].map(function(x){return '<button type="button" data-s9="'+x+'" aria-pressed="'+(x===k)+'">'+esc(V.systems[x].oop)+'</button>'}).join("")+'</div>'+
+  '<div class="seg" role="group" aria-label="Phase" style="margin-top:6px"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
+  '<div class="shape">9v9 · '+esc(out?S.oop:S.ip)+'</div><p>'+esc(S.how)+'</p>'+
+  '<svg class="pitch u433" viewBox="0 0 64 86" role="img" aria-label="9v9 '+esc(S.name)+'. Your position is in blue."><rect class="gr" width="64" height="86"/><rect class="ln" x="1.5" y="1.5" width="61" height="83"/><line class="ln" x1="1.5" y1="43" x2="62.5" y2="43"/><circle class="ln" cx="32" cy="43" r="8"/><rect class="ln" x="16" y="1.5" width="32" height="12"/><rect class="ln" x="16" y="72.5" width="32" height="12"/>'+dots+'</svg>'+
+  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p.id==="ten"?'In 9v9 our 10s play as an 8. ':'')+'Your position is in blue. We attack toward the top.</p></div>';
+}
+function devCard(p,k){var d=devOf(p.id);if(!d)return "";k=k||s9();
+  return '<div class="card dv"><div class="k">In 9v9'+(p.id==="ten"?' · you play as an 8':'')+'</div><p>'+esc(d.job)+'</p><div class="roles" style="margin-top:10px"><div><b>We have the ball</b>'+esc(d.ip)+'</div><div><b>They have the ball</b>'+esc(d.oop)+'</div></div>'+(d.sys&&d.sys[k]?'<p class="sv" style="margin-top:8px">'+esc(d.sys[k])+'</p>':'')+(d.check?'<p style="margin-top:8px"><b>Checkpoint:</b> '+esc(d.check)+'</p>':'')+'</div>'}
+function lists(groups){return groups.filter(function(g){return g[1]&&g[1].length}).map(function(g){return '<h3 class="grp">'+g[0]+'</h3><ul class="plist">'+g[1].map(function(t){return '<li>'+esc(Array.isArray(t)?t[0]+": "+t[1]:t)+'</li>'}).join("")+'</ul>'}).join("")}
+function foundCard(){var F=A.found||{};return '<div class="card dv"><div class="k">Foundational · U8–U10</div><p>'+esc(F.note||"")+'</p><div class="pill3">'+(F.pillars||[]).map(function(x){return '<div><b>'+esc(x.k)+'</b><span>'+esc(x.t)+'</span></div>'}).join("")+'</div><a class="trn2" href="#all">Go to the foundation →</a></div>'}
+function stageBar(){var cs=stg();return '<div class="stbar" role="group" aria-label="Your stage"><span>Your stage</span>'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===cs)+'">'+esc(s[0])+'</button>'}).join("")+'</div>'}
+function posOfDot(id){for(var i=0;i<D.positions.length;i++)if(D.positions[i].dots.indexOf(id)>-1)return D.positions[i];return null}
 function pitch(p){
   var sh=D.shape;
   var dots=sh.dots.map(function(d){var x=out?d[5]:d[2],y=out?d[6]:d[3],on=p.dots.indexOf(d[0])>-1;
-    return '<g class="'+(on?"on":"")+'" style="transform:translate('+x+'px,'+y+'px)" transform="translate('+x+' '+y+')"><circle r="3.4"/><text'+((out?d[4]:d[1]).length>2?' style="font-size:2.3px"':'')+'>'+esc(out?d[4]:d[1])+'</text></g>'}).join("");
+    var pp=posOfDot(d[0]);return '<g class="'+(on?"on":"")+'" data-go="'+(pp?esc(pp.id):"")+'" role="link" tabindex="0" aria-label="'+(pp?esc(pp.name):"")+'" style="transform:translate('+x+'px,'+y+'px)" transform="translate('+x+' '+y+')"><title>'+(pp?esc(pp.name):"")+'</title><circle r="3.4"/><text'+((out?d[4]:d[1]).length>2?' style="font-size:2.3px"':'')+'>'+esc(out?d[4]:d[1])+'</text></g>'}).join("");
   return '<div class="pitchwrap"><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
   '<div class="shape">'+esc(out?sh.oop:sh.ip)+'</div><p>'+esc(out?sh.oopNote:sh.ipNote)+'</p>'+
   '<svg class="pitch" viewBox="0 0 68 105" role="img" aria-label="Team shape with your position in blue. We attack toward the top."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
-  '<p class="note" style="margin:10px 0 0">Your position is in blue. We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
+  '<p class="note" style="margin:10px 0 0">'+(p.dots.length?'Your position is in blue. Tap any player to open that position. ':'Tap your position to open it. ')+'We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
 }
-function show(id,scroll){
+var kv=function(a){return '<div class="abl">'+a.map(function(r){if(Array.isArray(r))r={name:r[0],short:r[1]};var v=r.videos||[];return '<details class="ab" id="ab-'+esc(r.id||"")+'"><summary><b>'+esc(r.name)+'</b><span>'+esc(r.short)+'</span></summary><div class="abd">'+(r.look?'<div class="lab">What we look for</div><p>'+esc(r.look)+'</p>':'')+(r.not?'<div class="lab">Not this</div><p>'+esc(r.not)+'</p>':'')+(r.serves?'<p class="sv">Part of <a href="https://forcefc-coaches.com/club-identity/#model">'+esc(r.serves)+'</a> in our game model</p>':'')+(r.build?'<div class="lab">How we build it</div><p><a href="../built-in-winter/">Built in Winter</a> and our team fitness sessions. We test it in February.</p>'+(r.where?'<div class="lab">Where we train it</div><p class="sv">'+r.where.map(esc).join('<br>')+'</p>':''):'<div class="lab">Watch it in a game</div>'+(v.length?'<ul class="vid">'+v.map(function(x){return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ '+esc(x.t)+'</a></li>'}).join("")+'</ul>':'<p class="sv">Game clips coming soon.</p>')+(r.where?'<div class="lab">Where we train it</div><p class="sv">'+r.where.map(esc).join('<br>')+'</p>':'')+'<div class="xtra"><span>Extra, if you want more</span>'+(r.train||A.trainHome?'<a href="'+esc(r.train||A.trainHome)+'">Train '+esc(r.name.toLowerCase())+' at home →</a>':'<p>Coming soon: home training videos and individual sessions for '+esc(r.name.toLowerCase())+', from the Force FC home training library.</p>')+'</div>')+'</div></details>'}).join("")+'</div>'};
+var TABS=[["job","Job"],["abil","Abilities"],["stages","Stages"],["grow","My growth"]];
+var stg=function(){try{return localStorage.getItem("ffc-stage")||"competitive"}catch(e){return "competitive"}};
+function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),st=A.stages.filter(function(s){return s[5]===cs})[0]||A.stages[2],v=ch[st[5]]||[];
+  return '<div class="stpick" role="group" aria-label="Your stage">'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===st[5])+'"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+' · '+s[4]+'%'+(s[4]>=90?'+':'')+'</span></button>'}).join("")+'</div>'+
+  '<div class="sg" style="margin-top:12px"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}
+function landing(){
+  var E=A.every;
+  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+pitch433(null)+
+  '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
+  '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
+  '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+
+  '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+D.positions.map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
+}
+function show(hash,scroll){
+  var parts=String(hash||"").split("/"),id=parts[0],tab=parts[1]||"job";
   var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
-  if(!p&&A.every){cur="all";document.querySelectorAll("#pick a").forEach(function(a){a.setAttribute("aria-current",a.dataset.id==="all")});document.getElementById("view").innerHTML=every();if(scroll){try{document.getElementById("pick").scrollIntoView({block:"start"})}catch(e){}}return}
-  if(!p)p=D.positions[0];cur=p.id;
-  document.querySelectorAll("#pick a").forEach(function(a){a.setAttribute("aria-current",a.dataset.id===p.id)});
-  var x=extra(p);
-  var h='<section class="hero"><div class="num">#'+esc(p.num)+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p>'+
-   '<div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div></section>'+pitch(p)+
-   '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
-   x.need+
-   '<h2>Your role in every principle</h2><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div>'+
-   '<h2>How we measure you</h2><p class="note" style="margin:6px 0 0">The player KPIs that matter most in this position. In your evaluation (IDP) you’re rated 1 to 5 on each principle, on Attention, Intensity and Intent.</p><div class="cards">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3><p>'+esc(k.def_)+'</p></div>'}).join("")+'</div>'+
-   x.film+
-   '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
-   '<h2>Words to know</h2><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div>';
-  document.getElementById("view").innerHTML=h;
-  if(scroll){try{document.getElementById("pick").scrollIntoView({block:"start"})}catch(e){}}
+  var V=document.getElementById("view");
+  if(!p){cur="all";V.innerHTML=landing();if(/^ab-/.test(id)){var d=document.getElementById(id);if(d){d.open=true;setTimeout(function(){try{d.scrollIntoView({block:"start"})}catch(e){}},50)}}else if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
+  if(TABS.every(function(t){return t[0]!==tab}))tab="job";
+  cur=p.id+"/"+tab;
+  var a=A.pos[p.id]||{};
+  var h='<div class="back"><a href="#all">‹ All positions</a></div>'+
+   '<section class="phero"><span class="badge">'+esc(p.num)+'</span><div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p></div></section>'+
+   '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
+  if(tab==="job"){
+    var sg=stg();h+=stageBar()+(sg==="foundational"?foundCard():sg==="developmental"?pitch9(p)+devCard(p):pitch433(p))+
+    '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
+    '<h2>Your 4 KPIs</h2><p class="note" style="margin:6px 0 0">One for each moment. Count them on film in <a href="#'+p.id+'/grow">My growth</a>.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
+    '<details class="ab" style="margin-top:16px"><summary><b>Team shapes</b><span>Where you play when we have the ball and when they do</span></summary><div class="abd"><div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+'</div></details>'+'<details class="ab" style="margin-top:8px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
+    '<details class="ab" style="margin-top:8px"><summary><b>Words to know</b><span>The cues your coach will use</span></summary><div class="abd"><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div></div></details>';
+  }else if(tab==="abil"){
+    var sg2=stg(),dvp=devOf(p.id);
+    if(sg2==="foundational"){h+=stageBar()+foundCard();}
+    else if(sg2==="developmental"&&dvp){h+=stageBar()+'<h2>In 9v9, start with</h2>'+lists([["Technical",dvp.tech],["Tactical",dvp.tact],["Physical",dvp.phys],["Mental",dvp.ment]])+'<p class="note" style="margin:14px 0 0">These grow into the 11v11 profile at U13. Plus <a href="#all">the foundation</a>.</p>';}
+    else{
+    h+=stageBar()+'<h2>Your position adds</h2>'+lists([["Technical",a.tech],["Tactical",a.tact],["Physical",a.phys],["Mental",a.ment]])+
+    (a.read?'<div class="card" style="margin-top:10px"><div class="k">Read the game</div><p>'+esc(a.read)+'</p></div>':'')+
+    '<h2>Our standards in this position</h2><div class="stds">'+Object.keys(p.standards).map(function(k){return '<div class="card"><div class="k">'+esc(k)+'</div><p>'+esc(p.standards[k])+'</p></div>'}).join("")+'</div>'+
+    '<p class="note" style="margin:14px 0 0">Plus <a href="#all">the foundation</a>: what every Force player does.</p>';}
+  }else if(tab==="stages"){
+    h+='<h2>Pick your stage</h2>'+(a.checks?stageOne(a.checks):'');
+  }else{
+    h+='<div id="growth"></div>'+(a.film?'<a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>':'')+RATE;
+  }
+  h+='</div>';
+  V.innerHTML=h;
+  if(tab==="grow"&&window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,a);
+  if(scroll){try{window.scrollTo(0,0)}catch(e){}}
 }
-document.getElementById("pick").innerHTML=(A.every?'<a href="#all" data-id="all"><b>Every player</b><span>Start here</span></a>':'')+D.positions.map(function(p){return '<a href="#'+p.id+'" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><span>#'+esc(p.num)+'</span></a>'}).join("");
-document.getElementById("view").addEventListener("click",function(e){var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
 show(location.hash.slice(1),false);
 })();

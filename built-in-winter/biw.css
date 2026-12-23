@@ -54,6 +54,14 @@ textarea{min-height:80px;resize:vertical}
 .chips button{font:600 15px/20px var(--body);min-height:44px;padding:0 16px;border-radius:2px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--blue);color:var(--white);border-color:var(--blue)}
 .chips.sm button{min-width:52px;padding:0 8px}
+#libcats{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px}
+#libcats[hidden]{display:none}
+#libcats button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;line-height:18px;min-height:56px}
+#libcats .li{width:26px;height:26px;flex:none;color:var(--blue)}
+#libcats button[aria-pressed=true] .li{color:var(--white)}
+.blk.lib .eq{display:block;margin-top:2px;font-style:italic}
+.blk.lib.ses>.sesb{padding:4px 8px 8px}
+.blk.lib.ses>.sesb>.blk{margin-top:8px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .note{font-size:14px;line-height:20px;color:var(--mute);margin:8px 0 0}
 .flag{background:#000;border-left:4px solid var(--blue);border-radius:2px;padding:8px 12px;font-size:14px;line-height:20px;margin-top:16px}
@@ -149,4 +157,49 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lg{font-size:14px;line-height:20px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--link);margin:20px 0 0}
 .blk.lib .item{padding:8px 12px}
 .blk.lib .bc{display:none}
-.chips button.now{border-color:var(--focus)}
+.chips button.now{border-color:var(--focus)}/* Readability (Dec 2026): small text raised to 14px+ (body text 15–16px), icons in the brighter Force blue. */
+.note,.flag{font-size:15px;line-height:22px}
+.ms{font-size:14px;line-height:20px}
+.item .d,.blk .item .d{font-size:15px;line-height:21px}
+.blk .item .n{font-size:16px}
+.blk .item .tx{line-height:21px}
+.blk .item .cue{font-size:14px;line-height:19px}
+.blk>summary small{font-size:15px;line-height:21px}
+.blk .bm{font-size:14px}
+.blk .item a,.item a{font-size:13px}
+.lg{font-size:15px}
+.cal li,.hist li{font-size:15px;line-height:22px}
+.cal li b{font-size:15px}
+.sec h3 small{font-size:15px;line-height:21px}
+.trow .tl small{font-size:14px;line-height:18px}.trow .lab{font-size:13px}
+.tres{font-size:14px;line-height:18px}.tres th{font-size:13px}
+.week span{font-size:12px;line-height:14px}.week b{font-size:13px}
+.count span,.stats span{font-size:13px}
+@media (max-width:560px){header p{font-size:12px;line-height:15px}header .count span{font-size:12px}.tabs button{font-size:14px}}
+#libcats .li{color:var(--link)}
+/* Light version: used automatically when the phone is set to light mode. Header, tabs and footer stay black (brand). */
+@media (prefers-color-scheme: light){
+:root{color-scheme:light;--surface:#f2f3f5;--raised:#ffffff;--ink:#111214;--mute:#4d4f55;--link:#085eab;--line:#d9dbe0;--strong:#9a9ca3;--focus:#085eab}
+header,.tabs{--ink:#f1f1f2;--mute:#a7a7ab;--link:#5ea3e8;--line:#2c2c30}
+header{border-bottom-color:#2c2c30}
+.flag{background:#e8f0f9}
+.stats div{background:var(--raised);color:var(--ink)}
+.card{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.week button[aria-pressed=true] span{color:#fff}
+.cal li.now em{color:#fff}
+}
+
+/* Player info: compact (Dec 2026). Name + age group on one row, days in one row, futsal/team speed folded away. */
+.row.me2{grid-template-columns:minmax(0,1fr) 96px!important}
+.chips.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.chips.days.d8{grid-template-columns:auto repeat(7,minmax(0,1fr))}
+.chips.days button{min-width:0;padding:0 2px;font-size:14px}
+.opt{margin-top:16px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+.opt>summary{list-style:none;cursor:pointer;padding:10px 12px;min-height:44px;font-weight:600;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.opt>summary::-webkit-details-marker{display:none}
+.opt>summary span{font-weight:400;font-size:14px;color:var(--mute)}
+.me .opt>summary::after{content:"+";margin-left:auto;font:700 20px/20px var(--disp);color:var(--link)}
+.me .opt[open]>summary::after{content:"\2013"}
+.opt>:not(summary){margin-left:12px;margin-right:12px}
+.opt>.note{margin-bottom:12px}
+.chips.days.d8 button{font-size:13px}

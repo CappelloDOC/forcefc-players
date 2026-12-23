@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id);
 // Built in Winter Google Sheet (Apps Script web app). Set to "" to keep journals on the phone only.
 const LOG_URL="https://script.google.com/macros/s/AKfycbx7aymLtAAjNrBnZyJIBQBrsrLjBBk23bp-Jw4YD2IF0BhpTI8TYGV6OuKp82hfbxuGbw/exec";
-if(LOG_URL){const n1=document.querySelector("#mecard .note");if(n1)n1.textContent="Fill this in once. It's saved on this phone, and your name and age group go with the workouts you send your coach.";
+if(LOG_URL){const n1=document.querySelector("#mecard .note");if(n1)n1.textContent="Fill this in once. Your name and age group go with the workouts you send your coach.";
   const n2=[...document.querySelectorAll('[aria-labelledby="h-feel"] .note')].pop();if(n2)n2.innerHTML="Your journal saves on this phone as you type. When you tap <b>Save to my journal</b>, your coach gets your name, team, the date, the workout, how many exercises you did, how hard it was and your notes. Pain notes stay on this phone only. If something hurts, tell your coach.";}
 const PFX=window.BIW_KEY||"ffcw_";
 const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
@@ -71,10 +71,10 @@ function sessions0(day){
   
   if(day==="off")return[{id:"b",title:"Optional bands",dose:"Go through the list 1 time, only if you feel like it",items:BANDS}];
   if(day==="td"||day==="game")return[{id:"pre",title:day==="game"?"Before the game":"Before practice",dose:"12 min · see Daily mobility",items:[["Mobility: Before routine","Bands, loosen up, get fast · tap Daily mobility above",""]]},{id:"c",title:"Core",dose:"Go through the list 2 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"f",title:"Calf & foot",dose:"5 min",items:CALF},{id:"m",title:day==="game"?"After the game":"After practice",dose:"10 min · see Daily mobility",items:[["Mobility: After routine","Bands reset, then 30-sec stretches · tap Daily mobility above",""],MOB[1]]}];
-  if(day==="la")return[band,{id:"f",title:"Feet & ankles",dose:"8 min",items:it(FEET,i)},{id:"a",title:"Leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGA,i)},fin];
-  if(day==="lb")return[band,{id:"j",title:"Jumps",dose:JNOTE[i]+" · freeze on every landing for 2 seconds",items:JUMPS[i]},{id:"l",title:"One-leg strength circuits",dose:"Do both exercises in a circuit back to back. Rest 1 minute. Repeat for all sets, then go to the next circuit.",items:it(LEGB,i)},fin];
+  if(day==="la")return[band,{id:"f",title:"Feet & ankles",dose:"8 min",items:it(FEET,i)},{id:"a",title:"Leg strength circuits",dose:"3 circuits, 2 exercises in each. Do the 2 exercises back to back, rest 1 minute, and repeat until all sets are done. Then start the next circuit. Finish all 3.",items:it(LEGA,i)},fin];
+  if(day==="lb")return[band,{id:"j",title:"Jumps",dose:JNOTE[i]+" · freeze on every landing for 2 seconds",items:JUMPS[i]},{id:"l",title:"One-leg strength circuits",dose:"2 circuits, 2 exercises in each. Do the 2 exercises back to back, rest 1 minute, and repeat until all sets are done. Then start the next circuit. Finish all 2.",items:it(LEGB,i)},fin];
   if(day==="cr")return[band,{id:"f",title:"Feet & ankles",dose:"7 min",items:it(FEET,i)},{id:"c",title:"Core",dose:"Go through the list 2–3 times",items:core},{id:"u",title:"Push-ups & rows",dose:"5 min",items:it(UPPER,i)},{id:"r",title:"Injury-proofing",dose:"8 min",items:it(ROB,i)},...(blk===2?[{id:"p",title:"Fast core",dose:"Move as fast as you can, rest fully between sets",items:it(POWER,i)}]:[])];
-  if(day==="rest")return[{id:"o",title:"Day off",dose:"Nothing required",items:[["Optional: easy walk or stretching","10–20 min, only if you feel like it","easy full body stretching routine"]]}];
+  if(day==="rest")return[{id:"o",title:"Day off",dose:"Nothing required",items:[["Optional: light walk or stretching","10–20 min, only if you feel like it","easy full body stretching routine"]]}];
   return[band,{id:"m",title:"Stretching & balance",dose:"35 min",items:[["Full stretching routine","20 min, 12 stretches","dynamic mobility routine soccer players"],MOB[1]]}];
 }
 const curDay=()=>S.sel==null?(S.w===curWk()&&inProgram()?todayIdx:0):S.sel;
@@ -88,7 +88,7 @@ function chips(el,opts,get,set){el.innerHTML=opts.map(([v,l])=>`<button type="bu
 function render(){
   chips($("track"),TRACKS,v=>S.track===v,v=>{S.track=v;store.set("track",v)});
   {const fx=!!CAL[S.w].fix;$("prac").hidden=fx;const pn=$("pracfix");if(pn)pn.hidden=!fx;const po=$("pracnote");if(po)po.hidden=fx;const pf=$("pracfixw");if(pf)pf.hidden=!fx;const pl=$("praclab");if(pl)pl.hidden=fx}
-  {const xw=$("w2opts");if(xw)xw.hidden=!CAL.some(x=>x.custom);
+  {const xw=$("w2opts");if(xw){xw.hidden=!CAL.some(x=>x.custom);if(!xw.dataset.o){xw.dataset.o=1;if(S.fut>=0||S.tc>=0)xw.open=true}}
    if($("fut"))chips($("fut"),[[-1,"None"],...DOW.map((d,k)=>[k,d])],v=>S.fut===+v,v=>{S.fut=+v;store.set("fut",S.fut)});
    if($("tc"))chips($("tc"),[[-1,"None"],...DOW.map((d,k)=>[k,d])],v=>S.tc===+v,v=>{S.tc=+v;store.set("tc",S.tc)});}
   chips($("prac"),DOW.map((d,k)=>[k,d]),v=>S.prac.includes(+v),v=>{v=+v;S.prac=S.prac.includes(v)?S.prac.filter(x=>x!==v):[...S.prac,v].sort();store.set("prac",S.prac)});
@@ -175,8 +175,31 @@ function foldGroups(el,groups,ph=0,wk=0){
   el.innerHTML=groups.map(g=>(g.g?`<h3 class="lg">${g.g}</h3>`:"")+(g.note?`<p class="note" style="margin-top:0">${g.note}</p>`:"")+g.list.map(s0=>{const s=s0.byWeek?{...s0,items:s0.byWeek[wk]}:s0;return `<details class="sec blk lib"><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc"></span><small>${dose(s.dose,ph)}</small></summary>${s.items.map(([n,d,q,cue])=>`<div class="item"><span class="tx" style="flex:1"><span class="n">${n}</span> <span class="d">${dose(d,ph)}</span>${cue?`<em class="cue">${cue}</em>`:""}</span>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`).join("")}</details>`}).join("")).join("");
   el.onclick=e=>{const sm=e.target.closest("summary");if(!sm)return;e.preventDefault();const d=sm.parentElement,o=!d.open;el.querySelectorAll("details").forEach(x=>x.open=false);d.open=o;if(o)d.scrollIntoView({block:"nearest",behavior:"smooth"})};
 }
-function libRender(){const L=window.BIW_LIB,el=$("liblist");if(L&&el)foldGroups(el,L)}
-// Speed tab: the 10-week Speed & Agility program (window.BIW_SPEED). Pick a week to see that week's team and solo sessions.
+// Library tab (window.BIW_LIB from biw-data.js): category buttons with icons, two columns.
+  // "Full sessions" lists ready-made workouts built from blocks; every other category lists each block once.
+  const LIBICON={
+    ses:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 13l2.5 2.5 4.5-5"/>',
+    wu:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/>',
+    sc:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',
+    sp:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+    cd:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M6 12h3l1.5-2.5 2 5 1.5-2.5h4"/>',
+    tc:'<circle cx="12" cy="12" r="9"/><path d="M12 8.5l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 3v5.5M20.6 9.6l-5.3 1.3M17 19.3l-3-4.5M7 19.3l3-4.5M3.4 9.6l5.3 1.3"/>'};
+  const ico=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LIBICON[k]||""}</svg>`;
+  let libCat=null;
+  const blkHtml=s=>`<details class="sec blk lib" data-k="${s.key||""}"><summary><span class="bt">${s.title}</span>${s.min?`<span class="bm">${s.min} min</span>`:""}<span class="bc"></span><small>${dose(s.dose,0)}${s.eq?`<span class="eq">Need: ${s.eq}</span>`:""}</small></summary>${s.items.map(([n,d,q,cue])=>`<div class="item"><span class="tx" style="flex:1"><span class="n">${n}</span> <span class="d">${dose(d,0)}</span>${cue?`<em class="cue">${cue}</em>`:""}</span>${q?`<a href="${yt(q)}" target="_blank" rel="noopener" aria-label="Watch ${n.replace(/"/g,"")}">▶</a>`:""}</div>`).join("")}</details>`;
+  function libRender(){const L=window.BIW_LIB,el=$("liblist"),cx=$("libcats");if(!L||!el)return;
+    if(!L.cats){if(cx)cx.hidden=true;return foldGroups(el,L)}
+    if(!libCat)libCat=L.cats[0][0];
+    if(cx){cx.hidden=false;cx.innerHTML=L.cats.map(([id,n,ic])=>`<button type="button" data-v="${id}" aria-pressed="${id===libCat}">${ico(ic)}<span>${n}</span></button>`).join("");
+      cx.onclick=e=>{const b=e.target.closest("button");if(b){libCat=b.dataset.v;libRender()}}}
+    const B=L.blocks;
+    el.innerHTML=libCat==="ses"
+      ? `<p class="note" style="margin-top:0">Ready-made workouts. Open one, then open each block as you go. Each block also lives in its own category.</p>`+L.sessions.map(s=>`<details class="sec blk lib ses"><summary><span class="bt">${s.title}</span><span class="bm">${s.min} min</span><span class="bc"></span><small>${s.note}</small></summary><div class="sesb">${s.b.map(k=>blkHtml(B[k])).join("")}</div></details>`).join("")
+      : Object.values(B).filter(b=>b.cat===libCat).map(blkHtml).join("");
+    el.onclick=e=>{const sm=e.target.closest("summary");if(!sm)return;e.preventDefault();const d=sm.parentElement,o=!d.open;
+      [...d.parentElement.children].forEach(x=>{if(x.tagName==="DETAILS")x.open=false});d.open=o;if(o)d.scrollIntoView({block:"nearest",behavior:"smooth"})};
+  }
+  // Speed tab: the 10-week Speed & Agility program (window.BIW_SPEED). Pick a week to see that week's team and solo sessions.
 function spdRender(){
   const P=window.BIW_SPEED,el=$("spdlist"),wk=$("spdweeks");if(!P||!el||!wk)return;
   const st=D(P.start),cur=Math.max(0,Math.min(P.weeks-1,Math.floor((D(todayKey)-st)/6048e5)));

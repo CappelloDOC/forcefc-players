@@ -1,16 +1,16 @@
 // Built in Winter U13 & U14: program calendar and workouts. Edit here to change the program.
 const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const TRACKS=[["dev","Developing 13–16"],["mat","Mature 17–19"]];
-const DT={td:["Practice day","var(--slate)"],la:["Legs A","var(--blue)"],lb:["Legs B","var(--blue)"],cr:["Core & injury-proofing","var(--slate)"],rec:["Easy day","var(--silver)"],rest:["Day off","transparent"],off:["Holiday – off","transparent"],test:["Test day","var(--ink)"]};
-const DAYNOTE={td:"Before practice: do the Mobility Before routine (or your coach runs it with the team). After practice (or later today): core, push-ups and rows, calves and feet, then the Mobility After routine. No jumping today.",rest:"Rest up. A walk or easy stretching is fine. Days off don't break your streak.",la:"Home workout: leg strength. About 45 minutes.",lb:"Home workout: jumps first, then one-leg strength. About 45 minutes.",cr:"Home workout: core, push-ups and rows, and exercises that help prevent injuries. About 45 minutes.",rec:"Light bands, stretching and balance. No strength work, no jumping.",off:"Take the day off. Optional: 1 round of bands.",test:"Do the band warm-up, then the tests while you're fresh, then stretch. Type your results in the Test day box."};
+const DT={td:["Practice day","var(--slate)"],la:["Legs A","var(--blue)"],lb:["Legs B","var(--blue)"],cr:["Core & injury-proofing","var(--slate)"],rec:["Light day","var(--silver)"],rest:["Day off","transparent"],off:["Holiday – off","transparent"],test:["Test day","var(--ink)"]};
+const DAYNOTE={td:"Before practice: do the Mobility Before routine (or your coach runs it with the team). After practice (or later today): core, push-ups and rows, calves and feet, then the Mobility After routine. No jumping today.",rest:"Rest up. A walk or light stretching is fine. Days off don't break your streak.",la:"Home workout: leg strength. About 45 minutes.",lb:"Home workout: jumps first, then one-leg strength. About 45 minutes.",cr:"Home workout: core, push-ups and rows, and exercises that help prevent injuries. About 45 minutes.",rec:"Light bands, stretching and balance. No strength work, no jumping.",off:"Take the day off. Optional: 1 round of bands.",test:"Do the band warm-up, then the tests while you're fresh, then stretch. Type your results in the Test day box."};
 // Winter 2 (from Jan 4): each player sets their week in Player info (team training days, futsal, team conditioning).
 // buildW2 (below) turns those picks into the week. Mobility before and stretching after every training, futsal and game.
 // A page can set window.BIW_CAL / BIW_NWK before loading this file to run its own calendar.
 const NWK=window.BIW_NWK||6;
 const CAL=window.BIW_CAL||[
  {m:"2026-11-30",wk:0,blk:1,preview:1,lbl:"Get-set week",f:"Get set · set up and try a few exercises",
-  pb:"Set up your player info, look through your week, watch the videos and try a few exercises at an easy pace. Next week is an Explore week.",
-  pn:"Get-set week: try 1 round of anything that looks new, at an easy pace. Focus on form and watch the videos.",dn:"Get-set week: 1 round, easy pace."},
+  pb:"Set up your player info, look through your week, watch the videos and try a few exercises at a light pace. Next week is an Explore week.",
+  pn:"Get-set week: try 1 round of anything that looks new, at a light pace. Focus on form and watch the videos.",dn:"Get-set week: 1 round, light pace."},
  {m:"2026-12-07",wk:0,blk:1,preview:1,lbl:"Explore week",f:"Explore · try every workout, find what works for you",
   pb:"Try every workout at your own pace and find what you like. Write it in your journal. It doesn't count toward your stats yet.",
   pn:"Explore week: try every workout at your own pace. Add a round if it feels good. Write what you tried in your journal.",dn:"Explore week: your pace, try it all."},
@@ -21,7 +21,7 @@ const CAL=window.BIW_CAL||[
  {m:"2027-01-11",wk:5,blk:2,ph:1,custom:1,f:"Winter 2 · hardest week"},
  {m:"2027-01-18",wk:6,blk:2,ph:2,custom:1,f:"Lighter week · fitness testing is the first week of Feb",deload:1}];
 const BREAK=["la","cr","rec","lb","cr","rec","rest"];
-const SHORT={td:"Practice",la:"Legs A",lb:"Legs B",cr:"Core",rec:"Easy",rest:"Day off",off:"Holiday",test:"Test day"};
+const SHORT={td:"Practice",la:"Legs A",lb:"Legs B",cr:"Core",rec:"Light",rest:"Day off",off:"Holiday",test:"Test day"};
 const TESTN={1:"First tests",3:"Middle tests",6:"Final tests"};
 const BANDS=[["Banded glute bridge","Mini band above knees","banded glute bridge mini band"],["Clamshell","Each side","banded clamshell exercise"],["Lateral band walk","Each way","lateral band walk"],["Monster walk","Forward and back","monster walk resistance band"],["Banded squat","Knees out against the band","mini band squat"],["Standing hip kickback","Each leg","standing banded hip extension kickback"],["Pallof press","Each side, long band","pallof press resistance band"],["Band pull-apart","Long band","band pull apart"]];
 const BANDDOSE={td:"Go through the list 1 time, 10 reps each",la:"Go through the list 2 times, 15 reps each",lb:"Go through the list 2 times, 15 reps each",cr:"Go through the list 2 times, 15 reps each",rec:"Go through the list 1 time, 10 reps each, light band"};
@@ -29,7 +29,7 @@ const CORE1=[["Dead bug","8 each side, slow exhale","dead bug exercise"],["Bird 
 const CORE2=[["Banded dead bug","10 each side","banded dead bug"],["Plank, alternating arm reach","8 each side","plank alternating arm reach"],["Side plank + top-leg raise","8 each side","side plank leg raise"],["Split-stance Pallof press","10 each side","split stance pallof press"],["Copenhagen plank",["15–20 sec each side, knee on the bench","15–25 sec each side, knee on the bench","15–20 sec each side, knee on the bench","15–25 sec each side, foot on the bench"],"copenhagen plank foot on the bench"],["Bear crawl shoulder taps","10 each side","bear plank shoulder taps"],["Single-leg glute bridge","10 each side","single leg glute bridge"]];
 const FEET=[["Jump rope, two feet","3×30 sec|3×45 sec, add alternating feet|3×45 sec|3×60 sec, add side-to-side","jump rope basic bounce beginner"],["Single-leg pogo hops","2×8 each|2×12 each|2×12 each|3×12 each + clock hops","single leg pogo hops ankle"],["Single-leg calf raise, straight knee","2×12 each, 3-sec lower|2×15 each|3×12 each|3×10 each holding a backpack with books","single leg calf raise off step"],["Bent-knee calf raise (soleus)","2×12 each|2×15 each|3×12 each|3×10 each holding a backpack with books","bent knee calf raise soleus"],["Toe walks + heel walks","20 m each","toe walks heel walks exercise"]];
 const CALF=[["Single-leg calf raise, straight knee","1×12–15 each, 3-sec lower","single leg calf raise off step"],["Bent-knee calf raise (soleus)","1×12–15 each","bent knee calf raise soleus"],["Toe walks + heel walks","20 m each","toe walks heel walks exercise"]];
-const LEGA=[["Circuit 1 · Banded split squat","2×10 each|3×8 each, 3-sec lower|3×8 each, heavy band|3×6 each, heavy band + dumbbell","banded split squat"],["Circuit 1 · Single-leg RDL","2×8 each|3×8 each|3×8 each, heavy band|3×6 each, band or dumbbell","single leg romanian deadlift"],["Circuit 2 · Banded squat","2×12|3×10|3×8|3×6, 2-sec pause","resistance band squat"],["Circuit 2 · Nordic hamstring","Band-assisted 2×4|Partner 2×4|Partner 2×4 (Wk 3: 3×4)|Partner 3×5","nordic hamstring curl partner beginner"],["Circuit 3 · Lateral lunge","2×8 each side|3×8 each side|3×8 each side|3×8 each side, loaded","lateral lunge mini band"],["Circuit 3 · Wall sit","2×30 sec|2×45 sec|2×45 sec|2×60 sec","wall sit proper form"]];
+const LEGA=[["Circuit 1 · Bulgarian split squat, back foot on a couch or bench","2×6–8 each, bodyweight|3×6–8 each, 3-sec lower|3×8 each, 3-sec lower|3×6–8 each, holding a dumbbell or backpack","bulgarian split squat proper form"],["Circuit 1 · Single-leg RDL","2×8 each|3×8 each|3×8 each, heavy band|3×6 each, band or dumbbell","single leg romanian deadlift"],["Circuit 2 · Banded squat","2×12|3×10|3×8|3×6, 2-sec pause","resistance band squat"],["Circuit 2 · Nordic hamstring","Band-assisted 2×4|Partner 2×4|Partner 2×4 (Wk 3: 3×4)|Partner 3×5","nordic hamstring curl partner beginner"],["Circuit 3 · Lateral lunge","2×8 each side|3×8 each side|3×8 each side|3×8 each side, loaded","lateral lunge mini band"],["Circuit 3 · Wall sit","2×30 sec|2×45 sec|2×45 sec|2×60 sec","wall sit proper form"]];
 const LEGB=[["Circuit 1 · Step-up, knee height","2×8 each|3×8 each|3×8 each|3×6 each, loaded","step up exercise knee height"],["Circuit 1 · Banded hip thrust","2×12|3×12|3×10|3×8 single-leg","banded hip thrust"],["Circuit 2 · Reverse lunge","2×8 each|3×8 each|3×8 each|3×8 each, loaded","reverse lunge"],["Circuit 2 · Pistol squat to box","2×3 each|3×4 each|3×5 each|3×5 each, lower box","pistol squat to box progression"]];
 const JUMPS=[[["Snap-down to stick","3×5","snap down drill landing"],["Lateral hop & stick","2×5 each side","lateral hop and stick"],["Single-leg hop & stick","2×4 each","single leg hop and stick"]],[["Snap-down to stick","2×5","snap down drill landing"],["Split squat jump","2×4 each","split squat jump"],["Lateral bounds","2×4 each side","lateral bounds"],["Broad jump & stick","3×4","broad jump stick landing"]],[["Snap-down to stick","2×5","snap down drill landing"],["Lateral hop & stick","2×5 each side","lateral hop and stick"],["Single-leg hop & stick","2×4 each","single leg hop and stick"],["Broad jump & stick","2×4","broad jump stick landing"]],[["Split squat jump","3×4 each","split squat jump"],["Lateral bounds","3×5 each side","lateral bounds"],["Broad jump & stick","3×4","broad jump stick landing"],["Single-leg bound","2×3 each","single leg bound"]]];
 const JNOTE=["About 50 landings total","About 55 landings total","About 55 landings total","About 80 landings total"];
@@ -41,14 +41,14 @@ const MOBPRE=[
  {t:"2 · Move: loosen up",d:"About 5 min · smooth and controlled, not stretching and holding",items:[["Leg swings, front to back","10 each leg, hold a wall","leg swings front to back warm up"],["Leg swings, side to side","10 each leg","leg swings side to side warm up"],["Ankle rocks","10 each side, knee over toes, heel down","knee to wall ankle mobility drill"],["Walking knee hug","10 steps, rise onto your toes","walking knee hug warm up"],["Walking quad pull","10 steps","walking quad stretch warm up"],["World's greatest stretch","4 each side","worlds greatest stretch soccer"],["Open the gate / close the gate","6 each leg, each way","open the gate close the gate warm up"],["Lateral lunge shift","6 each side, stay low","lateral lunge shift warm up"]]},
  {t:"3 · Ready: get fast",d:"About 3 min · 10–15 m each",items:[["High knees","1 time down","high knees drill"],["Butt kicks","1 time down","butt kicks drill"],["A-skips","1 time down","a skip drill"],["Carioca","1 time each way","carioca drill"],["Build-up runs","3 runs: half speed, three-quarter, almost full","build up sprints warm up"]]}];
 const MOBPOST=[
- {t:"1 · Bands: reset",d:"About 2 min · light and easy",items:[["Banded glute bridge","10, slow","banded glute bridge mini band"],["Band pull-apart","15","band pull apart"]]},
+ {t:"1 · Bands: reset",d:"About 2 min · light and slow",items:[["Banded glute bridge","10, slow","banded glute bridge mini band"],["Band pull-apart","15","band pull apart"]]},
  {t:"2 · Stretch: hold and breathe",d:"About 8 min · hold each one 30 seconds, slow breaths, no bouncing",items:[["Calf stretch, straight knee","30 sec each leg, at a wall","standing calf stretch wall"],["Calf stretch, bent knee","30 sec each leg","soleus stretch bent knee"],["Kneeling hip flexor stretch","30 sec each side, squeeze your glute","kneeling hip flexor stretch"],["Lying hamstring stretch with band","30 sec each leg, band around your foot","lying hamstring stretch with band"],["Band leg out to the side","30 sec each leg, same band, let the leg fall out","banded adductor stretch lying"],["Quad stretch","30 sec each leg, standing or lying on your side","quad stretch"],["Figure-4 glute stretch","30 sec each side, lying on your back","figure 4 stretch lying"],["Butterfly stretch","30 sec","butterfly stretch groin"],["Child's pose with side reach","30 sec each side","childs pose side reach"]]}];
 const MOB=[["Stretching routine","12 stretches, same as summer","dynamic mobility routine soccer players"],["Balance routine","6 exercises, add a ball","single leg balance exercises soccer"]];
 const CARDIO={
- la:{id:"k",title:"Cardio · easy",dose:"15–20 min, after the workout or later in the day",items:[["Easy cardio","Jog, bike or brisk walk. You should be able to talk the whole time.","easy jog conversation pace"]]},
- lb:{id:"k",title:"Cardio · optional",dose:"10 min",items:[["Easy cool-down","Easy jog or bike after the jumps. Skip it if your legs feel heavy.",""]]},
- cr:{id:"k",title:"Cardio · intervals",dose:"About 20 min",items:[["Warm up","5 min easy jog, bike or jump rope",""],["Intervals","8 rounds: 30 sec fast, 60 sec easy. Run, bike or jump rope.","30 second interval running workout"],["Cool down","5 min easy, then stretch",""]]},
- rec:{id:"k",title:"Cardio · long and easy",dose:"30–40 min",items:[["Keep moving","Walk, bike, swim, skate, sled or play outside. Easy pace, keep it fun.",""]]}
+ la:{id:"k",title:"Cardio · light",dose:"15–20 min, after the workout or later in the day",items:[["Light cardio","Jog, bike or brisk walk. You should be able to talk the whole time.","easy jog conversation pace"]]},
+ lb:{id:"k",title:"Cardio · optional",dose:"10 min",items:[["Light cool-down","Light jog or bike after the jumps. Skip it if your legs feel heavy.",""]]},
+ cr:{id:"k",title:"Cardio · intervals",dose:"About 20 min",items:[["Warm up","5 min light jog, bike or jump rope",""],["Intervals","8 rounds: 30 sec fast, 60 sec light. Run, bike or jump rope.","30 second interval running workout"],["Cool down","5 min light, then stretch",""]]},
+ rec:{id:"k",title:"Cardio · long and light",dose:"30–40 min",items:[["Keep moving","Walk, bike, swim, skate, sled or play outside. Light pace, keep it fun.",""]]}
 };
 const TESTS=[
  {id:"push",n:"Push-ups",u:"reps",h:"As many as you can with good form; stop when your hips sag",q:"push up test proper form"},
@@ -61,7 +61,7 @@ const TESTS=[
  {id:"bj",n:"Standing broad jump",u:"in",h:"Best of 3 tries, freeze the landing",q:"standing broad jump test"},
  {id:"hop",n:"Single-leg hop for distance",u:"in",lr:1,h:"Best of 2 tries each leg, freeze the landing 2 sec",q:"single leg hop for distance test"},
  {id:"rope",n:"Jump rope, 30 sec",u:"jumps",h:"Count every jump",q:"jump rope 30 second test"}];
-const EFF=["Easy","Solid","Hard","Very hard","All out"];
+const EFF=["Light","Solid","Hard","Very hard","All out"];
 
 // Library pieces both pages share.
 const MOBLIB={g:"Mobility before and after",list:[...MOBPRE.map((x,k)=>({id:"mp"+k,title:"Before · "+x.t.replace(/^\d · /,""),dose:x.d,items:x.items})),...MOBPOST.map((x,k)=>({id:"mq"+k,title:"After · "+x.t.replace(/^\d · /,""),dose:x.d,items:x.items}))]};
@@ -104,8 +104,8 @@ const SPD_TEAM=[
    ["Mirror drill, with a partner","4×5 sec|5×6 sec|6×6 sec|4×5 sec","mirror drill reaction partner"],
    ["Colour-cone call","4 reps, coach calls the cone|6 reps|6 reps, with a ball|4 reps","reaction cone drill colour call soccer"]]},
  {id:"tg",title:"Tag game",min:12,dose:"A new game every week · play hard, stay on your feet",byWeek:SPD_TAG.map(t=>[t])},
- {id:"sk",title:"Cooldown",min:10,dose:"Easy, then stretch and check in",items:[
-   ["Easy jog and walk","2 min",""],
+ {id:"sk",title:"Cooldown",min:10,dose:"Light, then stretch and check in",items:[
+   ["Light jog and walk","2 min",""],
    ["Stretch: hip flexor, hamstring, groin, calf, quad","30 sec each, each side","soccer cool down stretches"],
    ["Check-in with your coach","Anything sore? Say so now.",""]]}];
 const SPD_SOLO=[
@@ -176,7 +176,7 @@ window.BIW_EXTRA={
      ["Dead bug","Bent knees, slow","dead bug exercise","Low back stays down."],
      ["Bird dog","Slow, opposite arm and leg","bird dog exercise","Don't twist."],
      ["High-reach march","Controlled knee drive","high knee march arms overhead","Stand tall."]]},
-   {id:"rec",title:"Recovery mobility",min:10,dose:"Easy, no forcing, nothing that hurts",items:[
+   {id:"rec",title:"Recovery mobility",min:10,dose:"Light, no forcing, nothing that hurts",items:[
      ["Frog pose with rotation","2 min","frog pose hip mobility rotation"],
      ["Kneeling adductor rocks","1 min","kneeling adductor rock back"],
      ["Pigeon stretch","2 min, 1 each side","pigeon stretch"],
@@ -198,10 +198,10 @@ window.BIW_EXTRA={
   note:"Conditioning night at home: running intervals in a gym, a driveway or any space about 20 yards long, then core and stretching. About 45 minutes. Hard means about 8 out of 10.",
   sess:[
    PRE,
-   {id:"k",title:"Conditioning",min:20,dose:"Hard means about 8 out of 10. Walk during the easy part.",items:[
+   {id:"k",title:"Conditioning",min:20,dose:"Hard means about 8 out of 10. Walk during the light part.",items:[
      ["15–15s","2 sets of 6 rounds: 15 sec hard run, 15 sec walk. 3 min rest between sets.|3 sets of 6 rounds. 3 min rest between sets.|2 sets of 6 rounds","15 15 interval running soccer conditioning"],
      ["Shuttle runs, 5-10-5","4 reps, 60 sec rest|6 reps, 60 sec rest|4 reps, 60 sec rest","5 10 5 pro agility shuttle"],
-     ["Cool-down jog","3 min easy",""]]},
+     ["Cool-down jog","3 min light",""]]},
    {id:"c",title:"Core to finish",min:6,dose:"Go through the list 2 times",items:[["Front plank","30–45 sec","front plank proper form"],["Side plank","20–30 sec each side","side plank proper form"],["Split-stance Pallof press","10 each side","split stance pallof press"]]},
    POST("conditioning")]},
  w2trB:{lbl:"Training + legs before",c:"var(--slate)",sh:"Train",
@@ -218,8 +218,8 @@ window.BIW_EXTRA={
  w2fut:{lbl:"Futsal",c:"var(--blue2)",sh:"Futsal",
   note:"Futsal today. Mobility Before routine before you play, then stretch after. Hard floors are tough on calves and feet: don't skip the calf stretches.",
   sess:[PRE,{id:"t",title:"Futsal",dose:"Tick it when you're done",items:[["Futsal","Quick feet, sole of the foot, play fast",""]]},POST("futsal")]},
- w2easy:{lbl:"Easy day",c:"var(--silver)",sh:"Easy",
-  note:"Easy day: light bands, balance and ball work. No strength work, no jumping. Got a game? Tap the game day button below.",
+ w2easy:{lbl:"Light day",c:"var(--silver)",sh:"Light",
+  note:"Light day: bands, balance and ball work. No strength work, no jumping. Got a game? Tap the game day button below.",
   sess:[
    {id:"b",title:"Bands",min:6,dose:"Go through the list 1 time, 10 reps each, light band",items:BANDS},
    {id:"bal",title:"Balance",min:5,dose:"6 exercises, add a ball",items:[MOB[1]]},
@@ -246,14 +246,77 @@ window.BIW_WEEK=(tr,fut,tc)=>{
   const rest=free(6)?6:pick([5,4,3,2,1,0],()=>true);if(rest!=null)o[rest]="rest";
   return o.map(t=>t||"w2easy");
 };
-// Library tab: every supplemental workout, open any time.
-window.BIW_LIB=[
- MOBLIB,
- {g:"Strength night",list:window.BIW_EXTRA.w2str.sess.map(x=>({...x}))},
- {g:"Before team training",list:[{...window.BIW_EXTRA.w2trA.sess[0],title:"Legs before training · A"},{...window.BIW_EXTRA.w2trB.sess[0],title:"Legs before training · B (landings)"}]},
- {g:"Speed & agility on your own",list:SPD_SOLO},
- {g:"Tag games",list:[{id:"tgl",title:"All 10 tag games",dose:"One a week in the team session · play one at home with friends any time",items:SPD_TAG}]},
- {g:"Conditioning",list:[{...window.BIW_EXTRA.w2cond.sess[1],title:"Conditioning at home"},window.BIW_EXTRA.w2cond.sess[2]]},
- {g:"Extras",list:[BALL,...XLIB]}];
+const XL=id=>XLIB.find(x=>x.id===id);
+// Library tab. Each block lives in ONE category (cat) and is listed once. Full sessions are lists of block keys,
+// so changing a block changes every session that uses it. eq = what you need. Icons are drawn in biw-app.js.
+const PT=[
+  {id:"pt1",title:"Activation",min:10,dose:"Light pace, move well",items:[
+   ["Jump rope","3×45 sec, 15 sec rest: two feet, then alternating feet, then side to side","jump rope basic bounce beginner"],
+   ["Lateral band walk","2×10 steps each way","lateral band walk"],
+   ["Monster walk","2×10 steps forward and back","monster walk resistance band"],
+   ["Banded glute bridge","2×10","banded glute bridge mini band"],
+   ["Clamshell","1×10 each side","banded clamshell exercise"],
+   ["Leg swings","10 front to back and 10 side to side, each leg","leg swings dynamic warm up soccer"]]},
+  {id:"pt2",title:"Ball work at a wall",min:15,dose:"Clean, sharp touches. Rest 30 sec between sets.",items:[
+   ["1-touch passing off the wall","2×45 sec, both feet","one touch wall passing soccer"],
+   ["2-touch: receive across your body, then pass","2×45 sec each way","two touch wall passing soccer"],
+   ["Receive on your back foot and open up","2×45 sec, switch sides each rep","receive back foot open body soccer"],
+   ["Juggling or free touches","2–3 min","soccer juggling progression beginner"],
+   ["Finish: 10 perfect passes in a row","Each foot",""]]},
+  {id:"pt3",title:"Light run",min:20,dose:"2 miles at talking pace",items:[
+   ["Light 2 miles","You should be able to talk the whole way. Not timed.","easy jog conversation pace"],
+   ["Strides (optional)","4×15 sec near the end: fast but relaxed, walk back","running strides drill"],
+   ["Legs feel heavy?","Cut it to 1–1.5 miles. You lose nothing.",""]]},
+  {id:"pt4",title:"Tonight",dose:"Set yourself up for tomorrow",items:[
+   ["Light stretching","Mobility After routine or 10 min of light stretching",""],
+   ["Eat and drink","A good dinner and water through the evening",""],
+   ["Get ready","Pack your gear, fill your water bottle, early bedtime",""]]}];
+{const X=window.BIW_EXTRA,S=x=>({...x}),M=MOBLIB.list,Z=SPD_SOLO,P=PT;
+const B={
+ // Warm-up & mobility
+ mp0:{...M[0],min:4,cat:"wu",eq:"Mini band"}, mp1:{...M[1],min:5,cat:"wu",eq:"No equipment"}, mp2:{...M[2],min:3,cat:"wu",eq:"10–15 m of space"},
+ mq0:{...M[3],min:2,cat:"wu",eq:"Mini band, long band"}, mq1:{...M[4],min:8,cat:"wu",eq:"Long band"},
+ act:{...X.w2str.sess[0],title:"Jump rope activation",cat:"wu",eq:"Jump rope"},
+ pt1:{...P[0],title:"Light activation",cat:"wu",eq:"Jump rope, mini band"},
+ bd:{...XL("bd"),cat:"wu",eq:"Mini band, long band"},
+ ff:{...XL("ff"),cat:"wu",eq:"Jump rope, a step"},
+ bal:{...X.w2easy.sess[1],cat:"wu",eq:"A ball"},
+ rec:{...X.w2str.sess[4],cat:"wu",eq:"No equipment"},
+ lA:{...X.w2trA.sess[0],title:"Legs before training · A",cat:"wu",eq:"Mini band, a bench"},
+ lB:{...X.w2trB.sess[0],title:"Legs before training · B (landings)",cat:"wu",eq:"A partner"},
+ // Strength & core
+ a:{...X.w2str.sess[1],cat:"sc",eq:"No equipment"},
+ u:{...X.w2str.sess[2],cat:"sc",eq:"Long band"},
+ c:{...X.w2str.sess[3],title:"Core circuit",cat:"sc",eq:"A bench or couch"},
+ cx:{...XL("cx"),title:"Core list",cat:"sc",eq:"Mini band, long band, a bench"},
+ cf:{...X.w2cond.sess[2],title:"Short core finisher",cat:"sc",eq:"Long band"},
+ pw:{...XL("pw"),cat:"sc",eq:"Long band, a ball, a wall"},
+ ip:{...XL("ip"),cat:"sc",eq:"A bench, long band"},
+ // Speed & agility
+ za:{...Z[0],title:"Speed warm-up",cat:"sp",eq:"Mini band"}, zb:{...Z[1],cat:"sp",eq:"No equipment"},
+ zc:{...Z[2],cat:"sp",eq:"4 markers, 10 yards"}, zd:{...Z[3],cat:"sp",eq:"A wall, 10 yards"},
+ ze:{...Z[4],title:"Quick cool-down",cat:"sp",eq:"No equipment"},
+  tgl:{id:"tgl",title:"Tag games",dose:"One a week in the team session · play one with friends any time",items:SPD_TAG,cat:"sp",eq:"A few friends, a small space"},
+ // Cardio & conditioning
+ k:{...X.w2cond.sess[1],title:"Running conditioning",cat:"cd",eq:"About 20 yards of space"},
+ run:{...P[2],cat:"cd",eq:"Running shoes"},
+ kl:{...CARDIO.rec,title:"Long and light",cat:"cd",eq:"Anything that keeps you moving"},
+ ke:{...CARDIO.la,title:"Light cardio",cat:"cd",eq:"Running shoes or a bike"},
+ ki:{...CARDIO.cr,title:"Cardio intervals",cat:"cd",eq:"Jump rope, bike or space to run"},
+ // Technical
+ ball:{...BALL,title:"Ball mastery",cat:"tc",eq:"A ball"},
+ wall:{...P[1],cat:"tc",eq:"A ball, a wall"}
+};
+Object.keys(B).forEach(k=>B[k].key=k);
+window.BIW_LIB={
+ cats:[["ses","Full sessions","ses"],["wu","Warm-up & mobility","wu"],["sc","Strength & core","sc"],["sp","Speed & agility","sp"],["cd","Cardio & conditioning","cd"],["tc","Technical","tc"]],
+ blocks:B,
+ sessions:[
+  {title:"Strength night",min:60,note:"Five blocks, on a timer. Reps are targets: stop a set before your form breaks.",b:["act","a","u","c","rec"]},
+  {title:"Conditioning night",min:50,note:"Hard means about 8 out of 10. Walk during the light parts.",b:["mp0","mp1","mp2","k","cf","mq0","mq1"]},
+  {title:"Speed & agility on your own",min:35,note:"Control first, then speed. Not the day before a game.",b:["za","zb","zc","zd","ze"]},
+  {title:"Light day",min:21,note:"Light work only. No strength work, no jumping.",b:["bd","bal","ball"]},
+  {title:"Day before a game or tryout",min:45,note:"Stay sharp, finish fresh. Tonight: light stretching, a good dinner, water, pack your gear and get to bed early.",b:["pt1","wall","run"]}
+ ]};
 }
-
+}

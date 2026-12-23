@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="/biw-badge_1.png">
 <link rel="apple-touch-icon" href="/biw-badge_1.png">
 <link rel="stylesheet" href="../css/site.css">
-<link rel="stylesheet" href="biw.css?v=2027-01-04e">
+<link rel="stylesheet" href="biw.css?v=2026-12-23a">
 </head>
 <body>
 <header>
@@ -46,20 +46,22 @@
   <details class="card me" id="mecard" open>
     <summary><h2 id="h-me">Player info</h2><span class="ms">Tap to edit</span></summary>
     <p class="note" style="margin-top:0">Fill this in once. It's saved on this phone only.</p>
-    <div class="row">
-      <div><label class="f" for="name">Your first and last name</label><input id="name" type="text" autocomplete="name"></div>
+    <div class="row me2">
+      <div><label class="f" for="name">First and last name</label><input id="name" type="text" autocomplete="name"></div>
       <div><label class="f" for="team">Age group</label><select id="team"><option value="U13 RL">U13</option><option value="U14 RL">U14</option></select></div>
     </div>
     <div class="chips" id="track" hidden></div>
     <label class="f" id="praclab">My team training days</label>
-    <div class="chips sm" id="prac"></div>
-    <div id="w2opts">
-      <label class="f">Futsal day (from Jan 4)</label>
-      <div class="chips sm" id="fut"></div>
-      <label class="f">Team speed &amp; agility session with your coaches (from Jan 4)</label>
-      <div class="chips sm" id="tc"></div>
-      <p class="note">Your week builds itself from these. Not in futsal, or no team speed session? Leave it on None. Everyone also gets a speed &amp; agility session on their own.</p>
-    </div>
+    <div class="chips sm days" id="prac"></div>
+    <details class="opt" id="w2opts">
+      <summary>Futsal or team speed &amp; agility? <span>Optional · weekly · from Jan 4</span></summary>
+      <label class="f">Futsal day</label>
+      <div class="chips sm days d8" id="fut"></div>
+      <label class="f">Team speed &amp; agility day</label>
+      <div class="chips sm days d8" id="tc"></div>
+      <p class="note">Only if you do them. Your week adds them in every week.</p>
+    </details>
+    <p class="note">Games change week to week. Tap the day in My week and mark it as a game day.</p>
   </details>
 
   <section class="card" aria-labelledby="h-week">
@@ -67,7 +69,7 @@
     <p class="note" id="wkline" style="margin-top:0"></p>
     <div class="week" id="weekstrip"></div>
     <p class="note" id="pracnote">Tap a day to see that session. Your week is built from your training days in Player info. From Jan 4 you get a strength night, speed &amp; agility (with your team and on your own), a short leg block before each team training, mobility before and stretching after every training, futsal and game, and one full day off. Got a game? Tap the day, then mark it as a game day.</p>
-    <div class="flag" id="preview" hidden>Preview week: try 1 round of anything that looks new, at an easy pace. Focus on form and watch the videos.</div>
+    <div class="flag" id="preview" hidden>Preview week: try 1 round of anything that looks new, at a light pace. Focus on form and watch the videos.</div>
     <div class="flag" id="deload" hidden>Lighter week: sets are already lowered in your sessions. Move well, stay fresh, and keep doing your mobility before and stretching after.</div>
     <div class="flag" id="pretrain" hidden>You have practice tomorrow, so only do half of the jumps today.</div>
     <div class="flag" id="brk" hidden>Christmas break: no team practice, but keep working. Full sets on workout days, bands every day, and the suggested cardio at the end of each session. Christmas Eve, Christmas Day and New Year's Day are off.</div>
@@ -100,7 +102,8 @@
   <section class="card" id="libcard" role="tabpanel" aria-labelledby="tab-lib">
     <p class="eyebrow" style="margin:0">Open any time</p>
     <h2 id="h-lib">Library</h2>
-    <p class="note" style="margin-top:0">Every workout in Built in Winter, in one place. Use it to look up an exercise, repeat a block you liked, or add extra work on an easy day. Tap a block to open it and ▶ to watch a demo.</p>
+    <p class="note" style="margin-top:0">Every workout in Built in Winter, in one place. Use it to look up an exercise, repeat a block you liked, or add extra work on a light day. Pick a full session, or build your own from the blocks in each category. Tap a block to open it and ▶ to watch a demo.</p>
+    <div class="chips sm" id="libcats" role="group" aria-label="Library categories" hidden></div>
     <div id="liblist"></div>
   </section>
 
@@ -155,7 +158,7 @@
   </section>
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
-<script src="biw-data.js?v=2027-01-04e"></script>
-<script src="biw-app.js?v=2027-01-04e"></script>
+<script src="biw-data.js?v=2026-12-23a"></script>
+<script src="biw-app.js?v=2026-12-23a"></script>
 </body>
 </html>
