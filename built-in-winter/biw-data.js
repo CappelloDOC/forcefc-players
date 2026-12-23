@@ -157,7 +157,7 @@ window.BIW_EXTRA={
      ["8 · Jump rope: alternating feet","1 min","jump rope alternate foot step"],
      ["9 · Inchworm to plank","1 min","inchworm to plank"],
      ["10 · Single-leg balance with knee drive","1 min, switch legs halfway","single leg balance knee drive"]]},
-   {id:"a",title:"Lower-body strength",min:20,dose:"6 stations · 40 sec work, 20 sec to switch · 2 rounds|3 rounds if you're ready|2 rounds, smoother and deeper",items:[
+   {id:"a",title:"Lower-body strength",min:20,dose:"6 stations · 40 sec work, 20 sec to switch · 2 rounds|6 stations · 40 sec work, 20 sec to switch · 3 rounds if you're ready|6 stations · 40 sec work, 20 sec to switch · 2 rounds, smoother and deeper",items:[
      ["Split squat","6–8 each side","split squat proper form","Control the knee on the way down."],
      ["Single-leg RDL, bodyweight","6 each side","single leg romanian deadlift","Hinge at the hip, hips stay square."],
      ["Lateral lunge","5 each side","lateral lunge proper form","Sit into the hip, control the way back."],
@@ -170,7 +170,7 @@ window.BIW_EXTRA={
      ["Wide push-up","6–8","wide push up"],
      ["Shoulder press","Light band or water bottles","resistance band shoulder press"],
      ["Close-grip push-up","5–8","close grip push up"]]},
-   {id:"c",title:"Core",min:15,dose:"40 sec work, 20 sec to switch · 2 rounds|3 rounds|2 rounds",items:[
+   {id:"c",title:"Core",min:15,dose:"40 sec work, 20 sec to switch · 2 rounds|40 sec work, 20 sec to switch · 3 rounds|40 sec work, 20 sec to switch · 2 rounds",items:[
      ["Plank arm reach","Slow, alternate arms","plank alternating arm reach","Keep your hips square."],
      ["Copenhagen plank, short lever","10 sec each side, knee on the bench","copenhagen plank knee on the bench","Hips up the whole time."],
      ["Dead bug","Bent knees, slow","dead bug exercise","Low back stays down."],

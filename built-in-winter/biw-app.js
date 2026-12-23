@@ -114,6 +114,7 @@ function render(){
   $("daynote").textContent=(ymd(dayDate())===todayKey?"Today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+(c.preview&&t!=="game"?"Preview · ":"")+DT[t][0]+". "+DAYNOTE[t]+(c.preview&&!isOff(t)&&t!=="game"?" "+c.dn:"");
   $("hwrap").hidden=S.track!=="dev";
   listRender(t);
+  {const pl=$("printlink");if(pl)pl.hidden=t!=="w2str"}
   $("feelday").textContent="For "+(ymd(dayDate())===todayKey?"today":DOW[curDay()]+" "+fmt(dayDate()))+" · "+DT[t][0]+". Tap a different day in My week to change it.";
   $("rpe").innerHTML=EFF.map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.rpe===v}">${v}</button>`).join("");
   $("body").innerHTML=["Felt good","A bit sore","Very sore","Pain"].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.body===v}">${v}</button>`).join("");
