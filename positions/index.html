@@ -223,7 +223,7 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 <script src="data.js?v=2026-12-22a"></script>
 <script src="abilities.js?v=2026-12-22b"></script>
 <script src="growth.js?v=2026-12-19b"></script>
-<script src="topfive.js?v=2026-12-25a"></script>
+<script src="topfive.js?v=2026-12-25b"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -348,7 +348,7 @@ function show(hash,scroll){
 }
 document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
 document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
-window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
+window.addEventListener("hashchange",function(){var k=window.FFC_KEEP;window.FFC_KEEP=false;var q=function(){var e=document.querySelector(".t5");return e?e.getBoundingClientRect().top:null},y=k?q():null;show(location.hash.slice(1),!k);if(y!==null&&q()!==null)window.scrollBy(0,q()-y)});
 show(location.hash.slice(1),false);
 })();
 </script>

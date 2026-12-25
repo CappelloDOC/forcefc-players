@@ -69,6 +69,7 @@ wing:{h:[102,48],s:[[76,80],[116,88]],e:[[48,94],[138,110]],w:[[28,120],[154,84]
 nine:{h:[80,46],s:[[60,82],[104,82]],e:[[30,86],[128,106]],w:[[8,104],[148,124]],p:[[72,150],[96,150]],k:[[62,202],[122,184]],f:[[54,252],[140,222]],t:[[40,260],[154,214]],b:[150,254]}
 };
 P.found=P.ten;
+var NAME={gk:"Goalkeeper",cb:"Center back",fb:"Full back",six:"Holding mid",eight:"Central mid",ten:"Attacking mid",wing:"Winger",nine:"Striker"};
 var NUM={gk:"1",cb:"4",fb:"2",six:"6",eight:"8",ten:"10",wing:"7",nine:"9",found:""};
 var css='.t5{margin-top:16px;background:var(--force-raised);border-top:3px solid var(--force-primary);border-radius:4px;overflow:hidden}'+
 '.t5 h2{margin:0;padding:14px 16px 0}.t5 .t5n{margin:2px 0 0;padding:0 16px;color:var(--force-mute);font-size:14px;line-height:20px}'+
@@ -80,37 +81,73 @@ var css='.t5{margin-top:16px;background:var(--force-raised);border-top:3px solid
 '.t5d{background:#000;padding:14px 16px 16px;border-top:1px solid var(--force-line)}.t5d h3{font-size:20px;line-height:24px;text-transform:uppercase}'+
 '.t5c{display:grid;gap:12px;margin-top:10px}@media(min-width:600px){.t5c{grid-template-columns:1fr 1fr}}.t5c b{display:block;font:700 15px/20px var(--force-display);color:var(--force-link)}.t5c p{margin:2px 0 0}'+
 '.t5d a{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;color:var(--force-link);font-weight:600}';
+css+='.t5p{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:12px 12px 0}.t5p a{display:grid;place-items:center;min-height:44px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;text-decoration:none;font:800 16px var(--force-display);transition:background .3s}.t5p a[aria-current]{background:var(--force-primary);border-color:var(--force-primary)}.t5p a:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}'+
+'.t5 .ring{fill:none;stroke:#fff;stroke-width:2;opacity:0}'+
+'@media(prefers-reduced-motion:no-preference){.t5 .ring{transform-box:fill-box;transform-origin:center;animation:t5ring 1.6s ease-out .3s 2}.t5 .pop{transform-box:fill-box;transform-origin:center;animation:t5pop .35s cubic-bezier(.3,1.6,.6,1) calc(var(--i)*70ms) backwards}.t5.in .t5l button{animation:t5in .35s ease-out calc(var(--i)*70ms + .15s) backwards}.t5d>*{animation:t5up .3s ease-out backwards}.t5.in .t5d>*{animation-delay:.55s}}'+
+'@keyframes t5ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2)}}@keyframes t5pop{from{opacity:0;transform:scale(.2)}}@keyframes t5in{from{opacity:0;transform:translateX(18px)}}@keyframes t5up{from{opacity:0;transform:translateY(8px)}}';
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 var mid=function(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
 var ln=function(a,b,w,c){return '<path d="M'+a+'L'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>'};
-function figure(id,sel){
-  var o=Object.assign({},P[id]);o.h=[o.h[0],o.h[1]+5];var sk="#bdbdc0",sh=id==="gk"?"#3a3a3e":"#085eab",so=id==="gk"?"#2c2c30":"#f1f1f2",sc=id==="gk"?"#3a3a3e":"#085eab",z="";
+/* A pose is the joints plus g (0 field player, 1 keeper kit) and a ball turn, so any two positions can be blended. */
+var KEYS=["h","s","e","w","p","k","f","t","b"];
+function pose(id){var o={},q=P[id];KEYS.forEach(function(k){o[k]=q[k]});o.h=[q.h[0],q.h[1]+5];o.g=id==="gk"?1:0;o.turn=0;return o}
+var START={h:[85,51],s:[[62,82],[108,82]],e:[[48,110],[122,110]],w:[[46,140],[124,140]],p:[[73,151],[97,151]],k:[[70,202],[100,202]],f:[[68,252],[102,252]],t:[[58,260],[112,260]],b:[176,256],g:0,turn:0};
+var mix=function(a,b,t){return Array.isArray(a)?a.map(function(x,i){return mix(x,b[i],t)}):a+(b-a)*t};
+var hex=function(a,b,t){return "rgb("+[1,3,5].map(function(i){return Math.round(mix(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),t))}).join()+")"};
+function blend(a,b,t){var u=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,o={},hop=Math.sin(Math.PI*u)*12;
+  KEYS.forEach(function(k){o[k]=mix(a[k],b[k],u)});
+  ["s","e","w","p","k","f","t"].forEach(function(k){o[k]=o[k].map(function(q){return [q[0],q[1]-hop]})});o.h=[o.h[0],o.h[1]-hop];
+  o.g=mix(a.g,b.g,u);o.turn=(b.b[0]-a.b[0])*u*4;return o}
+/* num: shirt number. flip: 1 flat, 0 edge-on while the number changes. sel: -1 hides the five spots. */
+function draw(o,num,flip,id,sel,pop){
+  var sk="#bdbdc0",sh=hex("#085eab","#3a3a3e",o.g),so=hex("#f1f1f2","#2c2c30",o.g),z="";
   z+='<ellipse cx="85" cy="268" rx="78" ry="9" fill="#0b0b0c"/>';
   [0,1].forEach(function(i){
-    z+=ln(o.p[i],o.k[i],24,sk)+ln(o.k[i],o.f[i],16,sk)+ln(mid(o.k[i],o.f[i],.25),o.f[i],18,sc)+ln(o.f[i],o.t[i],13,"#f1f1f2");
+    z+=ln(o.p[i],o.k[i],24,sk)+ln(o.k[i],o.f[i],16,sk)+ln(mid(o.k[i],o.f[i],.25),o.f[i],18,sh)+ln(o.f[i],o.t[i],13,"#f1f1f2");
     z+=ln(o.p[i],mid(o.p[i],o.k[i],.55),32,so);
-    z+=ln(o.s[i],o.e[i],15,sk)+ln(o.e[i],o.w[i],13,sk);
-    if(id==="gk")z+=ln(mid(o.s[i],o.e[i],.2),o.e[i],20,sh)+ln(o.e[i],mid(o.e[i],o.w[i],.75),17,sh)+'<circle cx="'+o.w[i][0]+'" cy="'+o.w[i][1]+'" r="14" fill="#f1f1f2"/>';
-    else z+='<circle cx="'+o.w[i][0]+'" cy="'+o.w[i][1]+'" r="8" fill="'+sk+'"/>'+ln(o.s[i],mid(o.s[i],o.e[i],.65),24,sh);
+    z+=ln(o.s[i],o.e[i],15,sk)+ln(o.e[i],o.w[i],13,sk)+'<circle cx="'+o.w[i][0]+'" cy="'+o.w[i][1]+'" r="8" fill="'+sk+'"/>';
+    if(o.g>0)z+='<g opacity="'+o.g+'">'+ln(mid(o.s[i],o.e[i],.2),o.e[i],20,sh)+ln(o.e[i],mid(o.e[i],o.w[i],.75),17,sh)+'<circle cx="'+o.w[i][0]+'" cy="'+o.w[i][1]+'" r="14" fill="#f1f1f2"/></g>';
+    z+=ln(o.s[i],mid(o.s[i],o.e[i],.65),24,sh);
   });
   var nk=mid(o.s[0],o.s[1],.5);
   z+=ln(nk,mid(nk,o.h,.6),17,sk);
   z+='<path d="M'+o.s[0]+'L'+o.s[1]+'L'+o.p[1]+'L'+o.p[0]+'Z" fill="'+sh+'" stroke="'+sh+'" stroke-width="24" stroke-linejoin="round"/>';
   var c=mid(nk,mid(o.p[0],o.p[1],.5),.42);
-  z+='<text x="'+c[0]+'" y="'+c[1]+'" text-anchor="middle" dominant-baseline="central" style="font:800 34px var(--force-display);fill:#fff">'+NUM[id]+'</text>';
+  z+='<text transform="translate('+c+') scale('+flip+' 1)" text-anchor="middle" dominant-baseline="central" style="font:800 34px var(--force-display);fill:#fff">'+num+'</text>';
   z+='<ellipse cx="'+o.h[0]+'" cy="'+o.h[1]+'" rx="17" ry="20" fill="'+sk+'"/><path d="M'+(o.h[0]-17.5)+' '+(o.h[1]-1)+'a17.5 20.5 0 0 1 35 0q-6 -9 -17.5 -9t-17.5 9z" fill="#3a3a3e"/>';
-  z+='<circle cx="'+o.b[0]+'" cy="'+o.b[1]+'" r="19" fill="#f1f1f2" stroke="#0b0b0c" stroke-width="2"/>'+[0,72,144,216,288].map(function(d){return '<path transform="translate('+o.b+') rotate('+d+')" d="M-5.5 -18L5.5 -18L3 -12.5L-3 -12.5Z" fill="#3a3a3e"/>'}).join("");
-  var S={head:[o.h[0]+22,o.h[1]-10],chest:mid(o.s[0],o.e[0],.12),hand:o.w[1],hip:mid(o.p[1],o.k[1],.12),knee:o.k[0],ball:o.b};
-  T[id].forEach(function(a,i){var q=S[a[1]];z+='<g data-t5="'+i+'" class="'+(i===sel?"on":"")+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="22" fill="transparent"/><circle class="dot" cx="'+q[0]+'" cy="'+q[1]+'" r="12"/><text class="dn" x="'+q[0]+'" y="'+q[1]+'">'+(i+1)+'</text></g>'});
+  z+='<circle cx="'+o.b[0]+'" cy="'+o.b[1]+'" r="19" fill="#f1f1f2" stroke="#0b0b0c" stroke-width="2"/>'+[0,72,144,216,288].map(function(d){return '<path transform="translate('+o.b+') rotate('+(d+o.turn)+')" d="M-5.5 -18L5.5 -18L3 -12.5L-3 -12.5Z" fill="#3a3a3e"/>'}).join("");
+  if(sel>=0){
+    var S={head:[o.h[0]+22,o.h[1]-10],chest:mid(o.s[0],o.e[0],.12),hand:o.w[1],hip:mid(o.p[1],o.k[1],.12),knee:o.k[0],ball:o.b};
+    T[id].forEach(function(a,i){var q=S[a[1]],at=' cx="'+q[0]+'" cy="'+q[1]+'"';z+='<g data-t5="'+i+'" class="'+(i===sel?"on":"")+(pop?" pop":"")+'" style="--i:'+i+'"><circle'+at+' r="22" fill="transparent"/>'+(i===sel?'<circle class="ring"'+at+' r="12"/>':'')+'<circle class="dot"'+at+' r="12"/><text class="dn" x="'+q[0]+'" y="'+q[1]+'">'+(i+1)+'</text></g>'});
+  }
   return '<svg viewBox="-8 14 188 268" aria-hidden="true">'+z+'</svg>';
+}
+function figure(id,sel,pop){return draw(pose(id),NUM[id],1,id,sel,pop)}
+var last=null,run=0,DUR=750;
+var still=function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}};
+/* Move from the last position's stance into this one, then pop the five spots in. */
+function play(id,from,fromNum){
+  var me=++run,to=pose(id),t0=null;
+  var box=function(){return document.querySelector('.t5[data-id="'+id+'"] .t5f')};
+  var end=function(){if(me!==run)return;run++;var f=box();if(f)f.innerHTML=figure(id,0,true)};
+  requestAnimationFrame(function step(now){
+    if(me!==run)return;var f=box();if(!f)return;if(t0===null)t0=now;
+    var t=Math.min(1,(now-t0)/DUR);if(t>=1)return end();
+    f.innerHTML=draw(blend(from,to,t),t<.5?fromNum:NUM[id],Math.abs(Math.cos(Math.PI*t)),id,-1);
+    requestAnimationFrame(step)});
+  setTimeout(end,DUR+400);
 }
 function detail(id,i){var a=T[id][i];return '<h3>'+esc(a[0])+'</h3><div class="t5c"><div><b>Look for</b><p>'+esc(a[2])+'</p></div><div><b>Work on</b><p>'+esc(a[3])+'</p></div></div>'+(a[4]?'<a href="#ab-'+a[4]+'">See what good looks like →</a>':'')}
 window.FFC_TOP5={html:function(pid,stage){
   var id=stage==="foundational"?"found":stage==="developmental"&&pid==="ten"?"eight":pid;if(!T[id])return "";
-  var note=id==="found"?"At your stage these matter at every position. Tap one.":id!==pid?"In 9v9 you play as an 8, so start here. Tap one.":"Tap a number to see what to look for and work on.";
-  return '<section class="t5" data-id="'+id+'"><h2>Your top 5</h2><p class="t5n">'+note+'</p><div class="t5g"><div class="t5f">'+figure(id,0)+'</div><div class="t5l" role="group" aria-label="Top 5 abilities">'+T[id].map(function(a,i){return '<button type="button" data-t5="'+i+'" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i>'+esc(a[0])+'</button>'}).join("")+'</div></div><div class="t5d" aria-live="polite">'+detail(id,0)+'</div></section>'}};
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-t5]");if(!b)return;var s=b.closest(".t5"),i=+b.getAttribute("data-t5"),id=s.getAttribute("data-id");
-  s.querySelector(".t5f").innerHTML=figure(id,i);s.querySelector(".t5d").innerHTML=detail(id,i);
+  var note=id==="found"?"At your stage these matter at every position. Tap one.":id!==pid?"In 9v9 you play as an 8, so start here. Tap one.":"Tap an ability. Switch positions with the row.";
+  var from=last?pose(last):START,fn=last?NUM[last]:NUM[id],go=last!==id&&!still();last=id;run++;
+  if(go)play(id,from,fn);
+  var row=id==="found"?"":'<nav class="t5p" aria-label="Switch position">'+["gk","cb","fb","six","eight","ten","wing","nine"].map(function(k){return '<a href="#'+k+'" data-t5p aria-label="'+NAME[k]+'"'+(k===pid?' aria-current="page"':'')+'>'+NUM[k]+'</a>'}).join("")+'</nav>';
+  return '<section class="t5'+(go?" in":"")+'" data-id="'+id+'"><h2>Your top 5</h2><p class="t5n">'+note+'</p>'+row+'<div class="t5g"><div class="t5f">'+(go?draw(from,fn,1,id,-1):figure(id,0))+'</div><div class="t5l" role="group" aria-label="Top 5 abilities">'+T[id].map(function(a,i){return '<button type="button" data-t5="'+i+'" style="--i:'+i+'" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i>'+esc(a[0])+'</button>'}).join("")+'</div></div><div class="t5d" aria-live="polite">'+detail(id,0)+'</div></section>'}};
+/* Switching from the row keeps the graphic in place instead of jumping to the top. */
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-t5p]"))window.FFC_KEEP=true;var b=e.target.closest&&e.target.closest("[data-t5]");if(!b)return;var s=b.closest(".t5"),i=+b.getAttribute("data-t5"),id=s.getAttribute("data-id");
+  run++;s.classList.remove("in");s.querySelector(".t5f").innerHTML=figure(id,i);s.querySelector(".t5d").innerHTML=detail(id,i);
   s.querySelectorAll(".t5l button").forEach(function(x,k){x.setAttribute("aria-pressed",k===i)})});
 })();
