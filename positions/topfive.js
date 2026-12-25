@@ -18,7 +18,7 @@ fb:[
  ["Read their winger","head","Does their winger track you? The 10 is free inside. If not, carry forward.","Before every ball, look once at the winger and once at the 10.","scan"],
  ["Lock your side","chest","Side-on, goal-side and inside. Show them down the line and stop the cross.","1v1 on the sideline: they score by cutting inside, you win by keeping them wide.","pressure-the-ball"],
  ["Up and back","hip","Sprint to join the attack, then sprint back into the line. Same speed late in the game.","Sprint 30 yards, recover, sprint back. Hold your speed on every rep.","engine"],
- ["Overlap and deliver","knee","Go outside or underneath the winger. Look up, then cross or cut it back.","Run onto a pass and hit 5 cutbacks and 5 crosses to a target.","make-it-2v1"],
+ ["Overlap and deliver","knee","Go outside or underneath the winger. Look up, then cross or cut it back.","Run onto a pass and hit 5 cutbacks and 5 crosses to a target.","pass-with-both-feet"],
  ["Drive to fix","ball","Carry into space until a defender commits, then release the winger or the 10. Just won it? Open, go. Closed, keep it.","Drive at a teammate. When they step, pass outside. When they hold, keep going.","carry-to-fix"]],
 six:[
  ["Scan twice","head","One look as the ball travels to a teammate, one more just before it reaches you.","Wall passes: check a shoulder before every ball and call out what you see.","scan"],
@@ -191,11 +191,15 @@ function moment(id,m){var y=yp(id);var p=pos(id),k=p.kpis[m],f=(((window.FFC_ABI
   '<b class="t5h">Your abilities for this moment</b><div class="t5a">'+lit(id,m).map(function(i){return '<button type="button" data-t5="'+i+'"><i>'+(i+1)+'</i>'+esc(T[id][i][0])+'</button>'}).join("")+'</div>'+
   (y?'<div class="t5q"><b class="t5h">Ask yourself</b><p>'+esc(y.ask[m])+'</p></div>':'<div class="t5q"><b class="t5h">Your KPI: '+esc(k.name)+'</b>'+(q?'<p>'+esc(q)+'</p>':'')+'<details><summary>What counts</summary><p><b>Count when:</b> '+esc(k.count)+'</p><p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</details><a class="t5more" href="#'+id+'/grow">Track it in My growth →</a></div>');}
 function panel(id,i){return mo>=0&&M[id]?moment(id,mo):detail(id,i)}
-function detail(id,i){var a=T[id][i],n=names(id,i);return '<h3>'+esc(a[0])+'</h3>'+tags(id,i)+'<div class="t5c"><div><b>Look for</b><p>'+esc(a[2])+'</p></div><div><b>Work on</b><p>'+esc(a[3])+'</p></div>'+(n.length?'<div><b>Who does it well</b><p>'+n.map(esc).join(", ")+'</p></div>':'')+(id==="found"||yp(id)?"":clips(id,i))+'</div>'+(a[4]&&id.indexOf("f:")!==0?'<a class="t5more" href="#ab-'+a[4]+'">See what good looks like →</a>':'')}
+/* Where the team trains it, from this-week/weeks.js, for this player's age group. */
+function trained(id,ab){var W=window.FFC_WEEKS,g=id.split(":")[0],s="competitive";if(!W||!ab)return "";
+  if(g==="f")s="foundational";else if(g==="d")s="developmental";else try{var v=localStorage.getItem("ffc-stage");if(v==="performance")s=v}catch(e){}
+  var l=W.where(ab,s);return l.length?'<div><b>Where we train it</b><p>'+l.map(esc).join("<br>")+'</p><p><a href="../this-week/" style="color:var(--force-link);display:inline-flex;align-items:center;min-height:44px">This week in training →</a></p></div>':""}
+function detail(id,i){var a=T[id][i],n=names(id,i);return '<h3>'+esc(a[0])+'</h3>'+tags(id,i)+'<div class="t5c"><div><b>Look for</b><p>'+esc(a[2])+'</p></div><div><b>Work on</b><p>'+esc(a[3])+'</p></div>'+(n.length?'<div><b>Who does it well</b><p>'+n.map(esc).join(", ")+'</p></div>':'')+(id==="found"||yp(id)?"":clips(id,i))+trained(id,a[4])+'</div>'+(a[4]&&id.indexOf("f:")!==0?'<a class="t5more" href="#ab-'+a[4]+'">See what good looks like →</a>':'')}
 function watch(id){var y=yp(id),w=W[base(id)];if(!w)return "";
   var row=function(t,a){return '<h3>'+t+'</h3><div class="t5wr">'+a.map(function(x){return '<div><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small><p>'+esc(x[3])+'</p>'+(y?'':'<span><i>'+x[2]+'</i>'+esc(T[id][x[2]-1][0])+'</span>')+'</div>'}).join("")+'</div>'};
   return '<div class="t5w"><h2>Players to watch</h2>'+row("Legends",w.slice(0,2))+row("Right now",w.slice(2))+'</div>'}
-window.FFC_TOP5={html:function(pid,stage){
+window.FFC_TOP5={items:function(id){return T[id]||[]},html:function(pid,stage){
   var z=stage==="foundational"?"f":stage==="developmental"?"d":"",Y=YG[z],k=Y?Y.alias[pid]||pid:pid,id=Y?z+":"+k:pid;if(!T[id])return "";
   var note=k==="all"?"The five we want from every U8–U10 player, at every position. Tap one, or pick a moment.":Y?(k!==pid?"At your age this is the "+Y.pos[k].name.toLowerCase()+". ":"")+Y.note:"Tap an ability, or pick a moment to see your key behaviors.";
   if(!M[id]||!pos(id))mo=-1;
