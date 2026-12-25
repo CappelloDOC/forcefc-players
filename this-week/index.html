@@ -83,7 +83,7 @@ function list(){var y=Y[W.G[g].young];return y?y.order.map(function(k){return [k
 function work(p,themes){var y=W.G[g].young,ids=[],out=[],seen={};themes.forEach(function(t){t.ab.forEach(function(a){if(ids.indexOf(a)<0)ids.push(a)})});
   function add(set,mine){(set||[]).forEach(function(q){if(q[4]&&ids.indexOf(q[4])>-1&&!seen[q[4]]&&out.length<3){seen[q[4]]=1;out.push([q,mine])}})}
   add(T5(y?y+":"+p:p),true);if(out.length<2)add(T5(y==="f"?"f:all":"found"),false);if(out.length<2)themes.forEach(function(t){t.pos.forEach(function(k){if(k!=="gk"&&out.length<2)add(T5(y?y+":"+(Y[y].alias[k]||k):k),false)})});return out}
-/* A team can follow a different club plan than its age group, and its coach can save sessions and feedback. */
+/* A team can follow a different club plan than its age group, and its coach can pick the session and approve feedback. */
 function mine(){return TEAMS.filter(function(t){return t[0]===team})[0]}
 function pick(id){team=id;live=null;put("ffc-week-team",id);if(!id)return;fetch(API+"focus?team="+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&team===id){live=j;draw()}}).catch(function(){})}
 function clip(u){return /^https:\/\/([a-z.]+\.)?(veo\.co|youtube\.com|youtu\.be)\//.test(u||"")?u:""}
@@ -98,8 +98,8 @@ function draw(){
   /* Same theme at every location shows once. */
   var cards=[];w[1].forEach(function(id,j){var L=G.locs?G.locs[j]:"",x=cards.filter(function(z){return z[0]===id})[0];if(x)x[1].push(L);else cards.push([id,[L]])});
   th=cards.map(function(x){return W.T[x[0]]});
-  /* What the coach saved replaces the club plan for that week. */
-  var own=(live&&live.weeks[w[0]]||[]),two=own[0]&&own[1],set=own.map(function(s,i){return s&&{t:s,at:two?"Session "+(i+1):t0[1]}}).filter(Boolean);
+  /* The coach picks which of the week's club sessions the team is doing. Only sessions in the club plan show. */
+  var own=(live&&live.weeks[w[0]]||[]).map(function(id){return w[1].indexOf(id)>-1?W.T[id]:null}),two=own[0]&&own[1]&&own[0]!==own[1],set=own.map(function(s,i){return s&&{t:s,at:two?"Session "+(i+1):t0[1]}}).filter(Boolean);if(own[0]&&own[0]===own[1])set.pop();
   if(set.length)th=set.map(function(x){return x.t});else set=cards.map(function(x){var at=x[1].filter(Boolean);return {t:W.T[x[0]],at:at.length===3?"Every training space":at.join(" and ")}});
   var fbk=(live&&live.feedback||[]).filter(function(f){return f.week===w[0]});
   var P=list();if(!P.some(function(x){return x[0]===pos}))pos=(Y[AG.young]&&Y[AG.young].alias[pos])||P[1][0];
