@@ -225,7 +225,7 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 <script src="growth.js?v=2026-12-19b"></script>
 <script src="clips.js?v=2026-12-25a"></script>
 <script src="young.js?v=2026-12-25c"></script>
-<script src="topfive.js?v=2026-12-25f"></script>
+<script src="topfive.js?v=2026-12-25g"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -286,7 +286,7 @@ function pitch9(p){
 function devCard(p,k){var d=devOf(p.id);if(!d)return "";k=k||s9();
   return '<div class="card dv"><div class="k">In 9v9'+(p.id==="ten"?' · you play as an 8':'')+'</div><p>'+esc(d.job)+'</p><div class="roles" style="margin-top:10px"><div><b>We have the ball</b>'+esc(d.ip)+'</div><div><b>They have the ball</b>'+esc(d.oop)+'</div></div>'+(d.sys&&d.sys[k]?'<p class="sv" style="margin-top:8px">'+esc(d.sys[k])+'</p>':'')+(d.check?'<p style="margin-top:8px"><b>Checkpoint:</b> '+esc(d.check)+'</p>':'')+'</div>'}
 function lists(groups){return groups.filter(function(g){return g[1]&&g[1].length}).map(function(g){return '<h3 class="grp">'+g[0]+'</h3><ul class="plist">'+g[1].map(function(t){return '<li>'+esc(Array.isArray(t)?t[0]+": "+t[1]:t)+'</li>'}).join("")+'</ul>'}).join("")}
-function foundCard(){var F=A.found||{};return '<div class="card dv"><div class="k">Foundational · U8–U10</div><p>'+esc(F.note||"")+'</p><div class="pill3">'+(F.pillars||[]).map(function(x){return '<div><b>'+esc(x.k)+'</b><span>'+esc(x.t)+'</span></div>'}).join("")+'</div><a class="trn2" href="#all">Go to the foundation →</a></div>'}
+function foundCard(){var F=A.found||{};return '<div class="card dv"><div class="k">Foundational · U8–U10</div><p>'+esc(F.note||"")+'</p><div class="pill3">'+(F.pillars||[]).map(function(x){return '<div><b>'+esc(x.k)+'</b><span>'+esc(x.t)+'</span></div>'}).join("")+'</div></div>'}
 function stageBar(){var cs=stg();return '<div class="stbar" role="group" aria-label="Your stage"><span>Your age group</span>'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===cs)+'">'+esc(s[1])+'<br>'+esc(s[0])+'</button>'}).join("")+'</div>'}
 function posOfDot(id){for(var i=0;i<D.positions.length;i++)if(D.positions[i].dots.indexOf(id)>-1)return D.positions[i];return null}
 function pitch(p){
@@ -316,9 +316,9 @@ function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),s
 function landing(){
   var E=A.every;
   return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
-  '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
+  (stg()==="foundational"?"":'<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
   '<h3 class="grp">On the ball</h3>'+kv(yz()?E.ball.filter(function(r){return r.id!=="head-the-ball"}):E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
-  '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+
+  '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>')+
   '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+(yz()?yz().order.map(function(k){var q=yz().pos[k];return {id:k,num:q.num,name:q.name}}):D.positions).map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
 }
 function show(hash,scroll){
