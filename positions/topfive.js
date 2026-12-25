@@ -57,6 +57,18 @@ found:[
  ["Tackle strong","knee","Wait for the big touch, then win it and stay on your feet.","1v1 to small goals. Win it, then go score.","tackle-strong"],
  ["Carry to fix","ball","Dribble at a defender. If they come, pass. If not, keep going.","Dribble with your head up, using both feet.","carry-to-fix"]]
 };
+/* Players to watch: [name, country, ability number, what to watch]. Two legends, then two current players.
+   Current picks checked Dec 2026 (Ballon d'Or, Yashin Trophy, FIFPRO World 11). Review once a year. */
+var W={
+gk:[["Edwin van der Sar","Netherlands",5,"Calm with both feet, like an extra defender in the build."],["Briana Scurry","USA",4,"Quick, powerful first push. Set before every shot."],["Unai Simón","Spain",5,"Invites the press, then plays through or over it."],["Hannah Hampton","England",5,"Long, driven passes that start attacks."]],
+cb:[["Paolo Maldini","Italy",2,"Read it so early that he rarely had to dive in."],["Becky Sauerbrunn","USA",2,"Always goal-side, always organizing the line."],["Pau Cubarsí","Spain",5,"Waits for the forward to commit, then plays through the line."],["Mapi León","Spain",5,"Steps out with the ball and picks the long pass."]],
+fb:[["Philipp Lahm","Germany",2,"Side-on, patient and hard to beat 1v1."],["Kelley O'Hara","USA",3,"Up and back all game, at full speed."],["Nuno Mendes","Portugal",5,"Drives into space and makes defenders choose."],["Lucy Bronze","England",4,"Times the overlap, then delivers."]],
+six:[["Sergio Busquets","Spain",1,"Knew his next pass before the ball arrived."],["Julie Ertz","USA",2,"Protected the middle and won the ball back."],["Rodri","Spain",5,"Finds the forward pass, or switches it when it's closed."],["Patri Guijarro","Spain",3,"Opens up early so her first touch goes forward."]],
+eight:[["Andrés Iniesta","Spain",5,"Pass, move, get it back, gone."],["Carli Lloyd","USA",2,"Arrived in the box again and again for big goals."],["Vitinha","Portugal",5,"Always moving to a new angle after the pass."],["Aitana Bonmatí","Spain",4,"Moves before the ball does and arrives facing forward."]],
+ten:[["Zinedine Zidane","France",3,"His first touch took defenders out of the play."],["Homare Sawa","Japan",5,"Arrived late in the box and finished."],["Jude Bellingham","England",5,"Late runs into the Golden Zone."],["Alexia Putellas","Spain",4,"Combines in tight spaces to get behind the line."]],
+wing:[["Arjen Robben","Netherlands",5,"Everyone knew the move. The change of speed still beat them."],["Kristine Lilly","USA",2,"Worked up and down her side for a full match."],["Lamine Yamal","Spain",1,"Reads the full back, then goes at them or finds the pass."],["Trinity Rodman","USA",3,"Bursts in behind and runs just as hard to win it back."]],
+nine:[["Thierry Henry","France",4,"Started runs wide of the defender, then went in behind."],["Abby Wambach","USA",5,"Attacked every cross in front of goal."],["Harry Kane","England",1,"Drops when the line is deep, then arrives to finish."],["Alessia Russo","England",2,"Holds off center backs and brings others in."]]
+};
 /* Poses in a 170 x 300 box: h head, s shoulders, e elbows, w hands, p hips, k knees, f ankles, t toes, b ball */
 var P={
 gk:{h:[85,52],s:[[62,88],[108,88]],e:[[36,104],[134,104]],w:[[24,72],[146,72]],p:[[72,156],[98,156]],k:[[54,200],[116,200]],f:[[50,252],[120,252]],t:[[36,260],[134,260]],b:[85,256]},
@@ -80,8 +92,13 @@ var css='.t5{margin-top:16px;background:var(--force-raised);border-top:3px solid
 '.t5l i{font:800 15px var(--force-display);color:var(--force-link);text-align:center}.t5l button[aria-pressed=true]{background:var(--force-primary);border-color:var(--force-primary)}.t5l button[aria-pressed=true] i{color:#fff}.t5l button:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}'+
 '.t5d{background:#000;padding:14px 16px 16px;border-top:1px solid var(--force-line)}.t5d h3{font-size:20px;line-height:24px;text-transform:uppercase}'+
 '.t5c{display:grid;gap:12px;margin-top:10px}@media(min-width:600px){.t5c{grid-template-columns:1fr 1fr}}.t5c b{display:block;font:700 15px/20px var(--force-display);color:var(--force-link)}.t5c p{margin:2px 0 0}'+
-'.t5d a{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;color:var(--force-link);font-weight:600}';
-css+='.t5p{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:12px 12px 0}.t5p a{display:grid;place-items:center;min-height:44px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;text-decoration:none;font:800 16px var(--force-display);transition:background .3s}.t5p a[aria-current]{background:var(--force-primary);border-color:var(--force-primary)}.t5p a:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}'+
+'.t5d .t5more{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;color:var(--force-link);font-weight:600}';
+css+='.t5v a.t5clip{display:flex;align-items:center;min-height:44px;margin-top:6px;padding:0 12px;border-radius:4px;border:1px solid var(--force-line);background:var(--force-raised);color:#fff;text-decoration:none;font-weight:600}.t5v p{color:var(--force-mute)}'+
+'.t5w{padding:18px 16px 16px;border-top:1px solid var(--force-line)}.t5 .t5w h2{padding:0}.t5w h3{margin:12px 0 0;font-size:16px;line-height:20px;color:var(--force-mute)}'+
+'.t5wr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.t5wr>div{display:flex;flex-direction:column;background:#000;border-radius:4px;padding:12px}'+
+'.t5wr strong{font:800 17px/20px var(--force-display)}.t5wr small{color:var(--force-mute);font-size:14px;line-height:20px}.t5wr p{margin:6px 0 10px;font-size:15px;line-height:21px}'+
+'.t5wr span{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;margin-top:auto;font:600 14px/17px var(--force-body);color:var(--force-link)}.t5wr i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--force-primary);color:#fff;font:800 13px var(--force-display)}'+
+'.t5p{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:12px 12px 0}.t5p a{display:grid;place-items:center;min-height:44px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;text-decoration:none;font:800 16px var(--force-display);transition:background .3s}.t5p a[aria-current]{background:var(--force-primary);border-color:var(--force-primary)}.t5p a:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}'+
 '.t5 .ring{fill:none;stroke:#fff;stroke-width:2;opacity:0}'+
 '@media(prefers-reduced-motion:no-preference){.t5 .ring{transform-box:fill-box;transform-origin:center;animation:t5ring 1.6s ease-out .3s 2}.t5 .pop{transform-box:fill-box;transform-origin:center;animation:t5pop .35s cubic-bezier(.3,1.6,.6,1) calc(var(--i)*70ms) backwards}.t5.in .t5l button{animation:t5in .35s ease-out calc(var(--i)*70ms + .15s) backwards}.t5d>*{animation:t5up .3s ease-out backwards}.t5.in .t5d>*{animation-delay:.55s}}'+
 '@keyframes t5ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2)}}@keyframes t5pop{from{opacity:0;transform:scale(.2)}}@keyframes t5in{from{opacity:0;transform:translateX(18px)}}@keyframes t5up{from{opacity:0;transform:translateY(8px)}}';
@@ -138,14 +155,20 @@ function play(id,from,fromNum){
     requestAnimationFrame(step)});
   setTimeout(end,DUR+400);
 }
-function detail(id,i){var a=T[id][i];return '<h3>'+esc(a[0])+'</h3><div class="t5c"><div><b>Look for</b><p>'+esc(a[2])+'</p></div><div><b>Work on</b><p>'+esc(a[3])+'</p></div></div>'+(a[4]?'<a href="#ab-'+a[4]+'">See what good looks like →</a>':'')}
+function names(id,i){return (W[id]||[]).filter(function(w){return w[2]===i+1}).map(function(w){return w[0]})}
+function clips(id,i){var c=(window.FFC_CLIPS||[]).filter(function(x){return x.pos===id&&+x.ability===i+1&&/^https:\/\//.test(x.url)});
+  return '<div class="t5v"><b>Watch our players</b>'+(c.length?c.map(function(x){return '<a class="t5clip" href="'+esc(x.url).replace(/"/g,"&quot;")+'" target="_blank" rel="noopener">▶ '+esc(x.title)+'</a>'}).join(""):'<p>Force FC clips coming soon.</p>')+'</div>'}
+function detail(id,i){var a=T[id][i],n=names(id,i);return '<h3>'+esc(a[0])+'</h3><div class="t5c"><div><b>Look for</b><p>'+esc(a[2])+'</p></div><div><b>Work on</b><p>'+esc(a[3])+'</p></div>'+(n.length?'<div><b>Who does it well</b><p>'+n.map(esc).join(", ")+'</p></div>':'')+(id==="found"?"":clips(id,i))+'</div>'+(a[4]?'<a class="t5more" href="#ab-'+a[4]+'">See what good looks like →</a>':'')}
+function watch(id){var w=W[id];if(!w)return "";
+  var row=function(t,a){return '<h3>'+t+'</h3><div class="t5wr">'+a.map(function(x){return '<div><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small><p>'+esc(x[3])+'</p><span><i>'+x[2]+'</i>'+esc(T[id][x[2]-1][0])+'</span></div>'}).join("")+'</div>'};
+  return '<div class="t5w"><h2>Players to watch</h2>'+row("Legends",w.slice(0,2))+row("Right now",w.slice(2))+'</div>'}
 window.FFC_TOP5={html:function(pid,stage){
   var id=stage==="foundational"?"found":stage==="developmental"&&pid==="ten"?"eight":pid;if(!T[id])return "";
   var note=id==="found"?"At your stage these matter at every position. Tap one.":id!==pid?"In 9v9 you play as an 8, so start here. Tap one.":"Tap an ability. Switch positions with the row.";
   var from=last?pose(last):START,fn=last?NUM[last]:NUM[id],go=last!==id&&!still();last=id;run++;
   if(go)play(id,from,fn);
   var row=id==="found"?"":'<nav class="t5p" aria-label="Switch position">'+["gk","cb","fb","six","eight","ten","wing","nine"].map(function(k){return '<a href="#'+k+'" data-t5p aria-label="'+NAME[k]+'"'+(k===pid?' aria-current="page"':'')+'>'+NUM[k]+'</a>'}).join("")+'</nav>';
-  return '<section class="t5'+(go?" in":"")+'" data-id="'+id+'"><h2>Your top 5</h2><p class="t5n">'+note+'</p>'+row+'<div class="t5g"><div class="t5f">'+(go?draw(from,fn,1,id,-1):figure(id,0))+'</div><div class="t5l" role="group" aria-label="Top 5 abilities">'+T[id].map(function(a,i){return '<button type="button" data-t5="'+i+'" style="--i:'+i+'" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i>'+esc(a[0])+'</button>'}).join("")+'</div></div><div class="t5d" aria-live="polite">'+detail(id,0)+'</div></section>'}};
+  return '<section class="t5'+(go?" in":"")+'" data-id="'+id+'"><h2>Your top 5</h2><p class="t5n">'+note+'</p>'+row+'<div class="t5g"><div class="t5f">'+(go?draw(from,fn,1,id,-1):figure(id,0))+'</div><div class="t5l" role="group" aria-label="Top 5 abilities">'+T[id].map(function(a,i){return '<button type="button" data-t5="'+i+'" style="--i:'+i+'" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i>'+esc(a[0])+'</button>'}).join("")+'</div></div><div class="t5d" aria-live="polite">'+detail(id,0)+'</div>'+watch(id)+'</section>'}};
 /* Switching from the row keeps the graphic in place instead of jumping to the top. */
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-t5p]"))window.FFC_KEEP=true;var b=e.target.closest&&e.target.closest("[data-t5]");if(!b)return;var s=b.closest(".t5"),i=+b.getAttribute("data-t5"),id=s.getAttribute("data-id");
   run++;s.classList.remove("in");s.querySelector(".t5f").innerHTML=figure(id,i);s.querySelector(".t5d").innerHTML=detail(id,i);
