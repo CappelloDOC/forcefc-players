@@ -1,4 +1,4 @@
-/* Positions for the younger zones. f = Foundational 7v7 (2-3-1), d = Developmental 9v9 (Club Identity, dev9v9).
+/* Positions for the younger zones. f = Foundational 7v7 (2-3-1 or 3-2-1), d = Developmental 9v9 (Club Identity, dev9v9).
    Each position: name, label for the row, num, job, top = five [name, spot on the body, look for, work on, foundation ability id],
    u = the moments each ability belongs to (0 with the ball, 1 we lose it, 2 without the ball, 3 we win it),
    m = key behaviors for the four moments, ask = the question to ask yourself in each moment.
@@ -8,10 +8,10 @@ f:{order:["gk","cb","eight","wing","nine"],alias:{fb:"cb",six:"eight",ten:"eight
 /* The five for every U8-U10 player, at every position. Shown on the first screen. */
 all:{name:"Every player",label:"ALL",num:"",job:"",
  top:[["Protect the ball","hip","Put your body between them and the ball. Keep it on your far foot.","Shield it from a teammate or parent for 5 seconds.","protect-the-ball"],
-  ["Create space on the ball","ball","Use a move, a turn or a quick touch to get away from them.","Dribble at a cone, cut away, and burst 3 steps. Both feet.","win-your-1v1"],
+  ["Create space on the ball","ball","Use a move, a turn or a quick touch to get away from them. Try it with both feet.","Dribble at a cone, cut away, and burst 3 steps. Both feet.","win-your-1v1"],
   ["Tackle","knee","Wait for a big touch. Then be strong, win it, and stay on your feet.","1v1 to small goals. Win it, then go score.","tackle-strong"],
   ["React","head","We lose it? Go get it back. We win it? Look up and go.","Play 1v1. When you lose it, win it back right away.","react-when-we-lose-it"],
-  ["Be brave","chest","Want the ball. Try things. Lost it? Try again.","Pick one move and try it in your next game.",""]],
+  ["Be brave","chest","Want the ball. Try things. Lost it? Try again.","Pick one move. Try it in your next game, with your other foot too.",""]],
  u:[[0,3],[0,3],[1,2],[1,3],[0]],
  m:[["Look up before the ball comes.","Dribble at a defender. They come? Pass. They don’t? Keep going.","Can’t go forward? Protect the ball."],["Closest to the ball? Go get it.","Not the closest? Get between the ball and our goal."],["Get between the ball and our goal.","Send them outside. Then win the tackle."],["Look forward. Space? Go!","No space? Protect it and find a teammate."]],
  ask:["Is a defender coming to me?","Am I nearest?","Is the middle closed?","Is there space in front of me?"]},

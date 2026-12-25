@@ -221,10 +221,10 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js?v=2026-12-25a"></script>
-<script src="abilities.js?v=2026-12-25a"></script>
+<script src="abilities.js?v=2026-12-25b"></script>
 <script src="growth.js?v=2026-12-19b"></script>
 <script src="clips.js?v=2026-12-25a"></script>
-<script src="young.js?v=2026-12-25b"></script>
+<script src="young.js?v=2026-12-25c"></script>
 <script src="topfive.js?v=2026-12-25f"></script>
 <script>
 (function(){
@@ -302,9 +302,12 @@ var kv=function(a){return '<div class="abl">'+a.map(function(r){if(Array.isArray
 /* Positions for the player's stage: young.js at U8-U12, data.js from U13. */
 var yz=function(){var c=stg(),Y=window.FFC_YOUNG||{};return c==="foundational"?Y.f:c==="developmental"?Y.d:null};
 var yid=function(id){var Y=yz();return Y?Y.alias[id]||id:id};
-var S7=[["gk","GK",23,58],["cb","D",13,46],["cb","D",33,46],["wing","W",8,32],["eight","M",23,33],["wing","W",38,32],["nine","S",23,17]];
-function pitch7(p){var Y=yz(),me=p?yid(p.id):"";
-  return '<div class="pitchwrap"><div class="shape">7v7 · 2-3-1</div><p>Two defenders, three across the middle, one striker.</p><svg class="pitch u433" viewBox="0 0 46 66" role="img" aria-label="7v7 positions. Tap a player to open that position."><rect class="gr" width="46" height="66"/><rect class="ln" x="1.5" y="1.5" width="43" height="63"/><line class="ln" x1="1.5" y1="33" x2="44.5" y2="33"/><circle class="ln" cx="23" cy="33" r="6"/><rect class="ln" x="10" y="1.5" width="26" height="9"/><rect class="ln" x="10" y="55.5" width="26" height="9"/>'+S7.map(function(d){var n=Y.pos[d[0]].name;return '<g class="'+(d[0]===me?"on":"")+'" data-go="'+d[0]+'" role="link" tabindex="0" aria-label="'+esc(n)+'" transform="translate('+d[2]+' '+d[3]+')"><title>'+esc(n)+'</title><circle r="3.4"/><text style="font-size:2.7px">'+d[1]+'</text><text class="nm" y="5.6" style="font-size:2px">'+esc(n)+'</text></g>'}).join("")+'</svg><p class="note" style="margin:10px 0 0;text-align:center">'+(p?"Your position is in blue. ":"")+'Tap a player to open that position. We attack toward the top.</p></div>'}
+/* Two 7v7 shapes. The 3-2-1 has no wide player: the two outside defenders get wide when we have the ball. */
+var S7={A:{n:"2-3-1",how:"Two defenders, three across the middle, one striker.",d:[["gk","GK",23,58],["cb","D",13,46],["cb","D",33,46],["wing","W",8,32],["eight","M",23,33],["wing","W",38,32],["nine","S",23,17]]},
+B:{n:"3-2-1",how:"Three defenders, two center mids, one striker. The outside defenders get wide when we have the ball.",d:[["gk","GK",23,58],["cb","D",8,43],["cb","D",23,46],["cb","D",38,43],["eight","M",14,29],["eight","M",32,29],["nine","S",23,15]]}};
+var s7=function(){try{return localStorage.getItem("ffc-7v7")==="B"?"B":"A"}catch(e){return "A"}};
+function pitch7(p){var Y=yz(),me=p?yid(p.id):"",k=s7(),S=S7[k],here=!p||S.d.some(function(d){return d[0]===me}),n=function(id){return Y.pos[id].name};
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="7v7 shape">'+["A","B"].map(function(x){return '<button type="button" data-s7="'+x+'" aria-pressed="'+(x===k)+'">'+S7[x].n+'</button>'}).join("")+'</div><div class="shape">7v7 · '+S.n+'</div><p>'+S.how+'</p><svg class="pitch u433" viewBox="0 0 46 66" role="img" aria-label="7v7 positions in a '+S.n+'. Tap a player to open that position."><rect class="gr" width="46" height="66"/><rect class="ln" x="1.5" y="1.5" width="43" height="63"/><line class="ln" x1="1.5" y1="33" x2="44.5" y2="33"/><circle class="ln" cx="23" cy="33" r="6"/><rect class="ln" x="10" y="1.5" width="26" height="9"/><rect class="ln" x="10" y="55.5" width="26" height="9"/>'+S.d.map(function(d){return '<g class="'+(d[0]===me?"on":"")+'" data-go="'+d[0]+'" role="link" tabindex="0" aria-label="'+esc(n(d[0]))+'" transform="translate('+d[2]+' '+d[3]+')"><title>'+esc(n(d[0]))+'</title><circle r="3.4"/><text style="font-size:2.7px">'+d[1]+'</text><text class="nm" y="5.6" style="font-size:2px">'+esc(n(d[0]))+'</text></g>'}).join("")+'</svg><p class="note" style="margin:10px 0 0;text-align:center">'+(!p?"":here?"Your position is in blue. ":"This shape has no wide player. The outside defenders do that job. ")+'Tap a player to open that position. We attack toward the top.</p></div>'}
 var TABS=[["job","Job"],["abil","Abilities"],["stages","Stages"],["grow","My growth"]];
 var stg=function(){try{return localStorage.getItem("ffc-stage")||"competitive"}catch(e){return "competitive"}};
 function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),st=A.stages.filter(function(s){return s[5]===cs})[0]||A.stages[2],v=ch[st[5]]||[];
@@ -314,7 +317,7 @@ function landing(){
   var E=A.every;
   return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
   '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
-  '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
+  '<h3 class="grp">On the ball</h3>'+kv(yz()?E.ball.filter(function(r){return r.id!=="head-the-ball"}):E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
   '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+
   '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+(yz()?yz().order.map(function(k){var q=yz().pos[k];return {id:k,num:q.num,name:q.name}}):D.positions).map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
 }
@@ -355,7 +358,7 @@ function show(hash,scroll){
   if(tab==="grow"&&window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,a);
   if(scroll){try{window.scrollTo(0,0)}catch(e){}}
 }
-document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s7b=e.target.closest("button[data-s7]");if(s7b){try{localStorage.setItem("ffc-7v7",s7b.dataset.s7)}catch(x){}show(cur,false);return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
 document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener("hashchange",function(){var k=window.FFC_KEEP;window.FFC_KEEP=false;var q=function(){var e=document.querySelector(".t5");return e?e.getBoundingClientRect().top:null},y=k?q():null;show(location.hash.slice(1),!k);if(y!==null&&q()!==null)window.scrollBy(0,q()-y)});
 show(location.hash.slice(1),false);
