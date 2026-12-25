@@ -51,6 +51,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 .w p+b{margin-top:8px}
 .go{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;min-height:48px;padding:10px 14px;border-radius:6px;background:var(--force-primary);color:#fff;text-decoration:none;font-weight:600}
 .ask{margin:0;padding-left:20px}.ask li{margin-top:8px}
+.tm{margin-top:16px}.tm select{width:100%;min-height:52px;border-radius:6px;border:1px solid var(--force-primary);background:#000;color:#fff;padding:0 12px;font:600 16px var(--force-body)}.tm select:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}
+.card audio{width:100%;margin-top:8px}.card p{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -58,12 +60,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 <main>
 <p class="lb">Your age group</p>
 <div class="grp" id="grp" role="group" aria-label="Your age group"></div>
+<div class="tm"><label class="lb" for="team" style="display:block">Your team</label><select id="team"></select></div>
 <div id="view" aria-live="polite"></div>
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="../positions/young.js?v=2026-12-25f"></script>
 <script src="../positions/topfive.js?v=2026-12-25h"></script>
 <script src="weeks.js?v=2026-12-25a"></script>
+<script src="teams.js?v=2026-12-25a"></script>
 <script>
 (function(){
 var W=window.FFC_WEEKS,Y=window.FFC_YOUNG,T5=window.FFC_TOP5.items,$=function(i){return document.getElementById(i)};
@@ -72,15 +76,20 @@ var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}},pu
 var OLD=[["gk","Goalkeeper"],["cb","Center back"],["fb","Full back"],["six","Holding mid (6)"],["eight","Central mid (8)"],["ten","Attacking mid (10)"],["wing","Winger"],["nine","Striker (9)"]];
 var STG={foundational:"f",developmental:"d",competitive:"u",performance:"h"},SET={f:"foundational",d:"developmental",u:"competitive",h:"performance",g:"performance"};
 var hash=location.hash.slice(1),g=W.G[hash]?hash:W.G[get("ffc-week-group")]?get("ffc-week-group"):STG[get("ffc-stage")]||"f",wi=null,pos=get("ffc-week-pos")||"";
-var now=new Date();now.setHours(0,0,0,0);
+var API=window.FFC_API||"https://forcefc-coaches.com/api/",TEAMS=window.FFC_TEAMS,team=get("ffc-week-team")||"",live=null,now=new Date();now.setHours(0,0,0,0);
 function cur(G){var i=-1;G.weeks.forEach(function(w,j){if(W.day(w[0])<=now)i=j});return i}
-function list(){return Y[W.G[g].young]?Y[W.G[g].young].order.map(function(k){return [k,Y[W.G[g].young].pos[k].name]}):OLD}
+function list(){var y=Y[W.G[g].young];return y?y.order.map(function(k){return [k,y.pos[k].name]}):OLD}
 /* The player's own top five, matched to what the team trains this week. */
 function work(p,themes){var y=W.G[g].young,ids=[],out=[],seen={};themes.forEach(function(t){t.ab.forEach(function(a){if(ids.indexOf(a)<0)ids.push(a)})});
   function add(set,mine){(set||[]).forEach(function(q){if(q[4]&&ids.indexOf(q[4])>-1&&!seen[q[4]]&&out.length<3){seen[q[4]]=1;out.push([q,mine])}})}
   add(T5(y?y+":"+p:p),true);if(out.length<2)add(T5(y==="f"?"f:all":"found"),false);if(out.length<2)themes.forEach(function(t){t.pos.forEach(function(k){if(k!=="gk"&&out.length<2)add(T5(y?y+":"+(Y[y].alias[k]||k):k),false)})});return out}
+/* A team can follow a different club plan than its age group, and its coach can save sessions and feedback. */
+function mine(){return TEAMS.filter(function(t){return t[0]===team})[0]}
+function pick(id){team=id;live=null;put("ffc-week-team",id);if(!id)return;fetch(API+"focus?team="+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&team===id){live=j;draw()}}).catch(function(){})}
+function clip(u){return /^https:\/\/([a-z.]+\.)?(veo\.co|youtube\.com|youtu\.be)\//.test(u||"")?u:""}
+function teams(){$("team").innerHTML='<option value="">Club plan for '+esc(W.G[g].name)+'</option>'+TEAMS.filter(function(t){return t[2]===g}).map(function(t){return '<option value="'+t[0]+'"'+(t[0]===team?" selected":"")+'>'+esc(t[1])+'</option>'}).join("")}
 function draw(){
-  var G=W.G[g],c=cur(G),last=G.weeks.length-1,done=c===last&&W.day(G.weeks[last][0],7)<=now;
+  var t0=mine(),plan=(live&&W.G[live.plan]&&live.plan)||(t0&&t0[3])||g,G=W.G[plan],AG=W.G[g],c=cur(G),last=G.weeks.length-1,done=c===last&&W.day(G.weeks[last][0],7)<=now;
   if(wi===null)wi=Math.max(0,c);if(wi>last)wi=last;
   var w=G.weeks[wi],a=W.day(w[0]),b=W.day(w[0],6),th=[];
   $("grp").innerHTML=Object.keys(W.G).map(function(k){return '<button type="button" data-g="'+k+'" aria-pressed="'+(k===g)+'">'+esc(W.G[k].name)+'</button>'}).join("");
@@ -89,21 +98,28 @@ function draw(){
   /* Same theme at every location shows once. */
   var cards=[];w[1].forEach(function(id,j){var L=G.locs?G.locs[j]:"",x=cards.filter(function(z){return z[0]===id})[0];if(x)x[1].push(L);else cards.push([id,[L]])});
   th=cards.map(function(x){return W.T[x[0]]});
-  var P=list();if(!P.some(function(x){return x[0]===pos}))pos=(Y[G.young]&&Y[G.young].alias[pos])||P[1][0];
+  /* What the coach saved replaces the club plan for that week. */
+  var own=(live&&live.weeks[w[0]]||[]),two=own[0]&&own[1],set=own.map(function(s,i){return s&&{t:s,at:two?"Session "+(i+1):t0[1]}}).filter(Boolean);
+  if(set.length)th=set.map(function(x){return x.t});else set=cards.map(function(x){var at=x[1].filter(Boolean);return {t:W.T[x[0]],at:at.length===3?"Every training space":at.join(" and ")}});
+  var fbk=(live&&live.feedback||[]).filter(function(f){return f.week===w[0]});
+  var P=list();if(!P.some(function(x){return x[0]===pos}))pos=(Y[AG.young]&&Y[AG.young].alias[pos])||P[1][0];
   var wk=work(pos,th);
   $("view").innerHTML='<div class="wk"><button type="button" data-w="-1" aria-label="Week before"'+(wi?"":" disabled")+'>‹</button><div><b>'+W.lab(a,b)+'</b><span>'+when+'</span></div><button type="button" data-w="1" aria-label="Week after"'+(wi<last?"":" disabled")+'>›</button></div>'+
-  (done?'<p class="note">This winter plan is finished. The next one is on its way.</p>':'')+(G.note?'<p class="note">'+esc(G.note)+'</p>':'')+
-  '<h2>What we’re working on</h2>'+(cards.length>1?'<p class="note">Each training space has its own focus. Find the one you were on.</p>':'')+
-  cards.map(function(x){var t=W.T[x[0]],at=x[1].filter(Boolean);return '<article class="card">'+(at.length?'<p class="at">'+(at.length===3?"Every training space":esc(at.join(" and ")))+'</p>':'')+'<h3>'+esc(t.t)+'</h3><p class="cue">“'+esc(t.cue)+'”</p><div class="sd"><div><b>See it</b><p>'+esc(t.see)+'</p></div><div><b>Do it</b><p>'+esc(t.act)+'</p></div></div>'+(g==="f"&&t.five?'<p class="five">From your top five: <b>'+t.five.map(esc).join(", ")+'</b></p>':'')+'</article>'}).join("")+
+  (done?'<p class="note">This winter plan is finished. The next one is on its way.</p>':'')+(G.note&&!t0?'<p class="note">'+esc(G.note)+'</p>':'')+
+  '<h2>What we’re working on</h2>'+(!own.some(Boolean)&&cards.length>1?'<p class="note">Each training space has its own focus. Find the one you were on.</p>':'')+
+  set.map(function(x){var t=x.t;return '<article class="card">'+(x.at?'<p class="at">'+esc(x.at)+'</p>':'')+'<h3>'+esc(t.t)+'</h3><p class="cue">“'+esc(t.cue)+'”</p><div class="sd"><div><b>See it</b><p>'+esc(t.see)+'</p></div><div><b>Do it</b><p>'+esc(t.act)+'</p></div></div>'+(g==="f"&&t.five?'<p class="five">From your top five: <b>'+t.five.map(esc).join(", ")+'</b></p>':'')+'</article>'}).join("")+
+  (fbk.length?'<h2>From your coach</h2>'+fbk.map(function(f){return '<div class="card">'+(f.well?'<div class="w"><b>What we did well</b><p>'+esc(f.well)+'</p></div>':'')+(f.next?'<div class="w"><b>What to work on next</b><p>'+esc(f.next)+'</p></div>':'')+(f.voice?'<div class="w"><b>Listen</b><audio controls preload="none" src="'+API+'voice?id='+encodeURIComponent(f.voice)+'"></audio></div>':'')+(clip(f.clip)?'<a class="go" href="'+esc(f.clip)+'" target="_blank" rel="noopener"><span>Watch the clip</span><span aria-hidden="true">→</span></a>':'')+'</div>'}).join(""):'')+
   '<h2>Do more on your own</h2><p class="note">Pick your position. These match what we train this week.</p><div class="pos" role="group" aria-label="Your position">'+P.map(function(x){return '<button type="button" data-p="'+x[0]+'" aria-pressed="'+(x[0]===pos)+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
   '<div class="card">'+wk.map(function(x){var q=x[0];return '<div class="w"><h4>'+esc(q[0])+(x[1]?"":' <small style="font:400 14px var(--force-body);color:var(--force-mute)">for every player</small>')+'</h4><b>Look for</b><p>'+esc(q[2])+'</p><b>Work on</b><p>'+esc(q[3])+'</p></div>'}).join("")+'<a class="go" data-pos href="../positions/#'+pos+'"><span>See your full position</span><span aria-hidden="true">→</span></a></div>'+
-  '<h2>Talk about it</h2><div class="card"><p class="at">On the way home</p><ul class="ask">'+th.map(function(t){return '<li>'+esc(t.q)+'</li>'}).join("")+'</ul></div><div class="card"><p class="at">Ask your coach</p><ul class="ask">'+th.map(function(t){return '<li>'+esc(t.c)+'</li>'}).join("")+'</ul></div>';
+  '<h2>Talk about it</h2><div class="card"><p class="at">On the way home</p><ul class="ask">'+th.filter(function(t){return t.q}).map(function(t){return '<li>'+esc(t.q)+'</li>'}).join("")+'</ul></div><div class="card"><p class="at">Ask your coach</p><ul class="ask">'+th.filter(function(t){return t.c}).map(function(t){return '<li>'+esc(t.c)+'</li>'}).join("")+'</ul></div>';
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-g],[data-w],[data-p],[data-pos]");if(!b)return;
-  if(b.dataset.g){g=b.dataset.g;wi=null;put("ffc-week-group",g)}else if(b.dataset.w)wi+=+b.dataset.w;else if(b.dataset.p){pos=b.dataset.p;put("ffc-week-pos",pos)}
+  if(b.dataset.g){g=b.dataset.g;wi=null;put("ffc-week-group",g);if(!mine()||mine()[2]!==g)pick("");teams()}else if(b.dataset.w)wi+=+b.dataset.w;else if(b.dataset.p){pos=b.dataset.p;put("ffc-week-pos",pos)}
   else{put("ffc-stage",SET[g]);return}
   var k=b.dataset.g?'[data-g="'+g+'"]':b.dataset.w?'[data-w="'+b.dataset.w+'"]':'[data-p="'+pos+'"]';draw();var f=document.querySelector(k);if(f&&!f.disabled)f.focus({preventScroll:true})});
-draw();
+$("team").addEventListener("change",function(e){wi=null;pick(e.target.value);draw()});
+if(!mine()||(W.G[hash]&&mine()[2]!==hash))team="";else{g=mine()[2];pick(team)}
+teams();draw();
 })();
 </script>
 </body>
