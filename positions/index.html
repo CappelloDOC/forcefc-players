@@ -224,8 +224,8 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 <script src="abilities.js?v=2026-12-25a"></script>
 <script src="growth.js?v=2026-12-19b"></script>
 <script src="clips.js?v=2026-12-25a"></script>
-<script src="young.js?v=2026-12-25a"></script>
-<script src="topfive.js?v=2026-12-25e"></script>
+<script src="young.js?v=2026-12-25b"></script>
+<script src="topfive.js?v=2026-12-25f"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -312,7 +312,7 @@ function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),s
   '<div class="sg" style="margin-top:12px"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}
 function landing(){
   var E=A.every;
-  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+stageBar()+(stg()==="foundational"?pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
+  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
   '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
   '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
   '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+

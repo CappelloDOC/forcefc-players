@@ -5,6 +5,16 @@
    alias = positions that don't exist at this age, and the one to show instead. */
 window.FFC_YOUNG={
 f:{order:["gk","cb","eight","wing","nine"],alias:{fb:"cb",six:"eight",ten:"eight"},note:"Everyone plays every position. Learn what each one does, then try them all.",pos:{
+/* The five for every U8-U10 player, at every position. Shown on the first screen. */
+all:{name:"Every player",label:"ALL",num:"",job:"",
+ top:[["Protect the ball","hip","Put your body between them and the ball. Keep it on your far foot.","Shield it from a teammate or parent for 5 seconds.","protect-the-ball"],
+  ["Create space on the ball","ball","Use a move, a turn or a quick touch to get away from them.","Dribble at a cone, cut away, and burst 3 steps. Both feet.","win-your-1v1"],
+  ["Tackle","knee","Wait for a big touch. Then be strong, win it, and stay on your feet.","1v1 to small goals. Win it, then go score.","tackle-strong"],
+  ["React","head","We lose it? Go get it back. We win it? Look up and go.","Play 1v1. When you lose it, win it back right away.","react-when-we-lose-it"],
+  ["Be brave","chest","Want the ball. Try things. Lost it? Try again.","Pick one move and try it in your next game.",""]],
+ u:[[0,3],[0,3],[1,2],[1,3],[0]],
+ m:[["Look up before the ball comes.","Dribble at a defender. They come? Pass. They don’t? Keep going.","Can’t go forward? Protect the ball."],["Closest to the ball? Go get it.","Not the closest? Get between the ball and our goal."],["Get between the ball and our goal.","Send them outside. Then win the tackle."],["Look forward. Space? Go!","No space? Protect it and find a teammate."]],
+ ask:["Is a defender coming to me?","Am I nearest?","Is the middle closed?","Is there space in front of me?"]},
 gk:{name:"Goalkeeper",label:"GK",num:"GK",job:"Stop shots and start our attacks. Everyone gets a turn in goal.",
  top:[["Talk to your team","head","You can see the whole field. Tell your team what you see.","Pick one word, like “Away!” or “Time!” Use it all game.",""],
   ["Catch it","hand","Get your body behind the ball. Hug it in tight.","Throw a ball at a wall and catch it. Can you get 10 in a row?",""],

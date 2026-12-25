@@ -97,7 +97,7 @@ var NAME={gk:"Goalkeeper",cb:"Center back",fb:"Full back",six:"Holding mid",eigh
 var NUM={gk:"1",cb:"4",fb:"2",six:"6",eight:"8",ten:"10",wing:"7",nine:"9",found:""};
 /* Younger zones (young.js) get their own ids, like "f:cb" for a 7v7 defender. They reuse the poses. */
 var YG=window.FFC_YOUNG||{},base=function(id){return id.split(":").pop()};
-Object.keys(YG).forEach(function(z){YG[z].order.forEach(function(k){var q=YG[z].pos[k],id=z+":"+k;T[id]=q.top;M[id]={u:q.u,k:[[],[],[],[],[]]};P[id]=P[k];NUM[id]=NUM[k];NAME[id]=q.name})});
+Object.keys(YG).forEach(function(z){Object.keys(YG[z].pos).forEach(function(k){var q=YG[z].pos[k],id=z+":"+k;T[id]=q.top;M[id]={u:q.u,k:[[],[],[],[],[]]};P[id]=P[k]||P.found;NUM[id]=NUM[k]||"";NAME[id]=q.name})});
 function yp(id){var a=id.split(":");return a.length>1?YG[a[0]].pos[a[1]]:null}
 var css='.t5{margin-top:16px;background:var(--force-raised);border-top:3px solid var(--force-primary);border-radius:4px;overflow:hidden}'+
 '.t5 h2{margin:0;padding:14px 16px 0}.t5 .t5n{margin:2px 0 0;padding:0 16px;color:var(--force-mute);font-size:14px;line-height:20px}'+
@@ -197,14 +197,14 @@ function watch(id){var y=yp(id),w=W[base(id)];if(!w)return "";
   return '<div class="t5w"><h2>Players to watch</h2>'+row("Legends",w.slice(0,2))+row("Right now",w.slice(2))+'</div>'}
 window.FFC_TOP5={html:function(pid,stage){
   var z=stage==="foundational"?"f":stage==="developmental"?"d":"",Y=YG[z],k=Y?Y.alias[pid]||pid:pid,id=Y?z+":"+k:pid;if(!T[id])return "";
-  var note=Y?(k!==pid?"At your age this is the "+Y.pos[k].name.toLowerCase()+". ":"")+Y.note:"Tap an ability, or pick a moment to see your key behaviors.";
+  var note=k==="all"?"The five we want from every U8–U10 player, at every position. Tap one, or pick a moment.":Y?(k!==pid?"At your age this is the "+Y.pos[k].name.toLowerCase()+". ":"")+Y.note:"Tap an ability, or pick a moment to see your key behaviors.";
   if(!M[id]||!pos(id))mo=-1;
   var set=mo>=0?lit(id,mo):null;
   var from=last?pose(last):START,fn=last?NUM[last]:NUM[id],go=last!==id&&!still();last=id;run++;
   if(go)play(id,from,fn);
   var list=Y?Y.order:["gk","cb","fb","six","eight","ten","wing","nine"];
-  var row='<nav class="t5p'+(z==="f"?" wd":"")+'" style="grid-template-columns:repeat('+list.length+',minmax(0,1fr))" aria-label="Switch position">'+list.map(function(q){return '<a href="#'+q+'" data-t5p aria-label="'+(Y?Y.pos[q].name:NAME[q])+'"'+(q===k?' aria-current="page"':'')+'>'+(Y?(z==="f"?Y.pos[q].label:Y.pos[q].label.split(" ")[0]):NUM[q])+'</a>'}).join("")+'</nav>';
-  return '<section class="t5'+(go?" in":"")+'" data-id="'+id+'"><h2>Your top 5</h2><p class="t5n">'+note+'</p>'+row+'<div class="t5g"><div class="t5f">'+(go?draw(from,fn,1,id,-1):figure(id,0))+'</div><div class="t5l" role="group" aria-label="Top 5 abilities">'+T[id].map(function(a,i){return '<button type="button" data-t5="'+i+'" style="--i:'+i+'" class="'+(set?set.indexOf(i)>-1?"lit":"off":"")+'" aria-pressed="'+(!set&&i===0)+'"><i>'+(i+1)+'</i>'+esc(a[0])+'</button>'}).join("")+'</div></div>'+(M[id]&&pos(id)?'<p class="t5n t5mn">Pick a moment</p><div class="t5m" role="group" aria-label="Moments of the game">'+pos(id).kpis.map(function(k,m){return '<button type="button" data-t5m="'+m+'" aria-pressed="'+(m===mo)+'">'+esc(k.moment)+'</button>'}).join("")+'</div>':'')+'<div class="t5d" aria-live="polite">'+panel(id,0)+'</div>'+watch(id)+'</section>'}};
+  var row=k==="all"?"":'<nav class="t5p'+(z==="f"?" wd":"")+'" style="grid-template-columns:repeat('+list.length+',minmax(0,1fr))" aria-label="Switch position">'+list.map(function(q){return '<a href="#'+q+'" data-t5p aria-label="'+(Y?Y.pos[q].name:NAME[q])+'"'+(q===k?' aria-current="page"':'')+'>'+(Y?(z==="f"?Y.pos[q].label:Y.pos[q].label.split(" ")[0]):NUM[q])+'</a>'}).join("")+'</nav>';
+  return '<section class="t5'+(go?" in":"")+'" data-id="'+id+'"><h2>'+(k==="all"?"Every player\'s top 5":"Your top 5")+'</h2><p class="t5n">'+note+'</p>'+row+'<div class="t5g"><div class="t5f">'+(go?draw(from,fn,1,id,-1):figure(id,0))+'</div><div class="t5l" role="group" aria-label="Top 5 abilities">'+T[id].map(function(a,i){return '<button type="button" data-t5="'+i+'" style="--i:'+i+'" class="'+(set?set.indexOf(i)>-1?"lit":"off":"")+'" aria-pressed="'+(!set&&i===0)+'"><i>'+(i+1)+'</i>'+esc(a[0])+'</button>'}).join("")+'</div></div>'+(M[id]&&pos(id)?'<p class="t5n t5mn">Pick a moment</p><div class="t5m" role="group" aria-label="Moments of the game">'+pos(id).kpis.map(function(k,m){return '<button type="button" data-t5m="'+m+'" aria-pressed="'+(m===mo)+'">'+esc(k.moment)+'</button>'}).join("")+'</div>':'')+'<div class="t5d" aria-live="polite">'+panel(id,0)+'</div>'+watch(id)+'</section>'}};
 /* Switching from the row keeps the graphic in place instead of jumping to the top. */
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-t5p]"))window.FFC_KEEP=true;var b=e.target.closest&&e.target.closest("[data-t5],[data-t5m]");if(!b)return;var s=b.closest(".t5"),id=s.getAttribute("data-id"),m=b.getAttribute("data-t5m"),i=0;
   if(m!==null)mo=+m===mo&&b.closest(".t5m")?-1:+m;else{mo=-1;i=+b.getAttribute("data-t5")}
