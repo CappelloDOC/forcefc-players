@@ -1,0 +1,116 @@
+/* Top 5 abilities graphic. One player figure per position with five tappable spots.
+   To change wording edit T below: [name, spot on the body, look for, work on, foundation ability id]. */
+(function(){
+var T={
+gk:[
+ ["Command the box","head","Talk before the ball comes: line up or drop, who's marking, who attacks it. Loud, early and clear.","Pick three calls and use them all session: “Step,” “Drop,” “Away.”","keep-the-block-tight"],
+ ["Own the cross","hand","Decide early: catch or punch. Take it at the highest point, with traffic around you.","Catch at full stretch off one foot. Add a teammate standing in your way.",""],
+ ["Sweep behind the line","hip","When our line moves up, you move up. Get to the ball in behind before their runner.","From your line, sprint out to a rolling ball and clear or pass it with either foot.","speed"],
+ ["Explode to the ball","knee","Feet set before the shot. One strong push, then hands to the ball.","Set, push, dive: 5 each side. Stand up fast and get set again.","strength-and-power"],
+ ["Play out with both feet","ball","Invite the press, then find the free player. If they go man-to-man, drive it over the top.","Two-touch wall passes, left then right. Finish with driven balls to a target.","pass-with-both-feet"]],
+cb:[
+ ["Win the header","head","Attack the ball at its highest point. High and wide to clear, down to score.","Time your run and jump to a tossed ball. Head it only in sessions with your coach.","head-the-ball"],
+ ["Cover, then press","chest","Stay goal-side and inside, tight to their striker. Step in when you have cover behind you.","In every 1v1, start side-on. Show them wide and wait for the heavy touch.","pressure-the-ball"],
+ ["Win the race back","hip","See the ball in behind early. Turn, sprint and get goal-side.","Backpedal, turn and sprint 15 yards. Turn both ways.","speed"],
+ ["Tackle on your feet","knee","Delay first. Tackle on the cue, stay up and make the next pass.","1v1 to a small goal: win it standing up, then pass to a target.","tackle-strong"],
+ ["Carry to fix","ball","Does their forward step to you? Pass past them. Do they hold? Carry at them.","Dribble at a cone or teammate with your head up. Release late, with both feet.","carry-to-fix"]],
+fb:[
+ ["Read their winger","head","Does their winger track you? The 10 is free inside. If not, carry forward.","Before every ball, look once at the winger and once at the 10.","scan"],
+ ["Lock your side","chest","Side-on, goal-side and inside. Show them down the line and stop the cross.","1v1 on the sideline: they score by cutting inside, you win by keeping them wide.","pressure-the-ball"],
+ ["Up and back","hip","Sprint to join the attack, then sprint back into the line. Same speed late in the game.","Sprint 30 yards, recover, sprint back. Hold your speed on every rep.","engine"],
+ ["Overlap and deliver","knee","Go outside or underneath the winger. Look up, then cross or cut it back.","Run onto a pass and hit 5 cutbacks and 5 crosses to a target.","make-it-2v1"],
+ ["Drive to fix","ball","Carry into space until a defender commits, then release the winger or the 10.","Drive at a teammate. When they step, pass outside. When they hold, keep going.","carry-to-fix"]],
+six:[
+ ["Scan twice","head","One look as the ball travels to a teammate, one more just before it reaches you.","Wall passes: check a shoulder before every ball and call out what you see.","scan"],
+ ["Screen the middle","chest","Stand between the ball and their striker. When we lose it, press or block the middle within 5 seconds.","Play rondos in the middle: cut the split pass first, then go win it.","react-when-we-lose-it"],
+ ["Receive on the half-turn","hip","Hips open and eyes upfield, so your first touch can go forward.","Open up, take it across your body on your back foot and play out. Both sides.","receive-on-the-half-turn"],
+ ["Protect and bounce","knee","Marked tight? Body between them and the ball, set it back, then spin away.","Shield against a teammate for 5 seconds, bounce it and move to a new angle.","protect-the-ball"],
+ ["Forward or switch","ball","Find the 10s first. If the middle is closed, move it to the other side fast.","Alternate a firm pass through a gate with a longer switch. Use both feet.","pass-with-both-feet"]],
+eight:[
+ ["Know your marker","head","Are they following you? Drag them away to open space. If not, you're free: show for it.","Check your shoulder before you move and again before you receive.","scan"],
+ ["Box to box","chest","Arrive for the cutback, then recover inside when we lose it. Every action has a next one.","Sprint in, finish, sprint back to halfway. Keep the quality on the last rep.","engine"],
+ ["Jump the press","hip","The ball goes to their full back: go right away and take away the inside pass.","Start on a teammate's pass. Sprint, slow down as you arrive, get side-on.","pressure-the-ball"],
+ ["Third-player run","knee","The 9 is about to set it back. Move before the ball does and arrive facing forward.","In threes: pass in, layoff, run onto it and play forward first time.","combine"],
+ ["Combine quickly","ball","Pass and move again. Wall pass, set, spin: get us through or behind.","One-touch wall passes, then give-and-go around a cone. Both feet.","combine"]],
+ten:[
+ ["Check your shoulder","head","Know before it comes: can you turn, or is their 6 tight to you?","Have a teammate show a number behind you. Call it before your first touch.","scan"],
+ ["Shut down their 6","chest","When we lose it, block the pass into their 6. Press them on the trigger.","Press from the front: curve your run so the pass behind you is closed.","pressure-the-ball"],
+ ["Turn in the pocket","hip","Get between their lines early. Receive half-turned with your first touch forward.","Check away, show, turn. Do it over both shoulders, then drive 5 yards.","receive-on-the-half-turn"],
+ ["Combine to get behind","knee","Facing their back line, use the winger and the 9: wall pass, set or slip.","Give-and-go at the top of the box. Move to a new angle after every pass.","combine"],
+ ["Final pass or finish","ball","Slip the runner in on their stride, or arrive late in the Golden Zone.","5 slipped passes through a gate, then 5 first-time finishes from a cutback.","finish"]],
+wing:[
+ ["Read their full back","head","Tight to you? Spin in behind. Sitting off? Get it to feet and go at them.","Look at the full back before every ball and decide: feet or space.","scan"],
+ ["Sprint back","chest","The moment our press is beaten, turn and go. Get into your spot without the ball.","Attack, finish, then sprint back to halfway. Every rep.","react-when-we-lose-it"],
+ ["Run in behind","hip","When the 10 turns, go inside the full back into the space. Stay onside.","Curved runs onto a through ball: hold the line, then burst.","speed"],
+ ["Finish at the back post","knee","Cross from the other side? You're at the back post every time.","Arrive on the move and finish first time, with both feet.","finish"],
+ ["Win your 1v1","ball","Go at them with speed, get past, attack the endline. Cutback first, then the cross.","Two moves you trust, one each way. Change speed as you go past.","win-your-1v1"]],
+nine:[
+ ["Read their back line","head","High line? Run in behind. Deep line? Drop, set the layoff, then spin.","Look over both shoulders before every ball and find both center backs.","scan"],
+ ["Hold it up","chest","Strong base, arm out for space, ball on your far foot. Then lay it off.","Back to a teammate: shield, set it to a target and spin.","protect-the-ball"],
+ ["Curve your press","hip","Go on a back pass or heavy touch. Bend your run to cut off the switch.","Sprint in an arc at a cone, then slow down side-on. Both ways.","pressure-the-ball"],
+ ["Run in behind","knee","The 10 receives: go on the defender's blind side, in stride and onside.","Check short, then burst long onto a through ball. Finish it.","speed"],
+ ["Finish first time","ball","Near post, rebounds, crosses. Get across your defender and hit it early.","10 one-touch finishes from different angles. Follow every shot.","finish"]],
+found:[
+ ["Scan","head","Check your shoulder before every ball.","Wall passes: look behind you before each one comes back.","scan"],
+ ["React when we lose it","chest","Closest to the ball? Go. Everyone else gets goal-side.","Play 1v1. When you lose it, win it back right away.","react-when-we-lose-it"],
+ ["Protect the ball","hip","Body between them and the ball, on your far foot.","Shield it from a teammate or parent for 5 seconds.","protect-the-ball"],
+ ["Tackle strong","knee","Wait for the big touch, then win it and stay on your feet.","1v1 to small goals. Win it, then go score.","tackle-strong"],
+ ["Carry to fix","ball","Dribble at a defender. If they come, pass. If not, keep going.","Dribble with your head up, using both feet.","carry-to-fix"]]
+};
+/* Poses in a 170 x 300 box: h head, s shoulders, e elbows, w hands, p hips, k knees, f ankles, t toes, b ball */
+var P={
+gk:{h:[85,52],s:[[62,88],[108,88]],e:[[36,104],[134,104]],w:[[24,72],[146,72]],p:[[72,156],[98,156]],k:[[54,200],[116,200]],f:[[50,252],[120,252]],t:[[36,260],[134,260]],b:[85,256]},
+cb:{h:[84,44],s:[[62,80],[108,80]],e:[[38,104],[132,102]],w:[[28,136],[146,130]],p:[[73,150],[98,150]],k:[[62,200],[116,190]],f:[[56,252],[118,240]],t:[[42,260],[134,248]],b:[146,254]},
+fb:{h:[96,44],s:[[72,78],[112,84]],e:[[44,98],[132,112]],w:[[34,128],[152,92]],p:[[72,150],[96,152]],k:[[52,194],[122,186]],f:[[22,226],[116,236]],t:[[14,240],[132,246]],b:[150,254]},
+six:{h:[80,44],s:[[60,82],[104,78]],e:[[34,100],[130,96]],w:[[20,126],[150,112]],p:[[72,150],[96,150]],k:[[58,198],[114,192]],f:[[62,252],[126,240]],t:[[48,260],[142,246]],b:[150,256]},
+eight:{h:[92,44],s:[[68,80],[110,82]],e:[[42,98],[128,112]],w:[[46,130],[148,100]],p:[[72,150],[97,151]],k:[[66,200],[120,188]],f:[[34,236],[122,240]],t:[[24,250],[138,248]],b:[152,256]},
+ten:{h:[82,46],s:[[62,84],[106,78]],e:[[34,92],[130,100]],w:[[14,112],[142,130]],p:[[72,150],[96,150]],k:[[50,192],[110,198]],f:[[44,240],[118,252]],t:[[28,246],[134,260]],b:[20,256]},
+wing:{h:[102,48],s:[[76,80],[116,88]],e:[[48,94],[138,110]],w:[[28,120],[154,84]],p:[[70,152],[94,155]],k:[[56,200],[124,184]],f:[[18,222],[126,236]],t:[[8,234],[142,244]],b:[154,256]},
+nine:{h:[80,46],s:[[60,82],[104,82]],e:[[30,86],[128,106]],w:[[8,104],[148,124]],p:[[72,150],[96,150]],k:[[62,202],[122,184]],f:[[54,252],[140,222]],t:[[40,260],[154,214]],b:[150,254]}
+};
+P.found=P.ten;
+var NUM={gk:"1",cb:"4",fb:"2",six:"6",eight:"8",ten:"10",wing:"7",nine:"9",found:""};
+var css='.t5{margin-top:16px;background:var(--force-raised);border-top:3px solid var(--force-primary);border-radius:4px;overflow:hidden}'+
+'.t5 h2{margin:0;padding:14px 16px 0}.t5 .t5n{margin:2px 0 0;padding:0 16px;color:var(--force-mute);font-size:14px;line-height:20px}'+
+'.t5g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;align-items:center;padding:8px 12px 12px 8px;max-width:560px;margin:0 auto}'+
+'.t5 svg{display:block;width:100%;height:auto}.t5 svg g[data-t5]{cursor:pointer}'+
+'.t5 .dot{fill:#fff;stroke:#0b0b0c;stroke-width:2.5}.t5 .on .dot{fill:var(--force-primary);stroke:#fff}.t5 .dn{font:800 14px var(--force-display);fill:#0b0b0c;text-anchor:middle;dominant-baseline:central}.t5 .on .dn{fill:#fff}'+
+'.t5l{display:grid;gap:6px}.t5l button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;text-align:left;min-height:48px;padding:6px 10px;border-radius:4px;border:1px solid var(--force-line);background:#000;color:#fff;font:700 15px/18px var(--force-display);cursor:pointer}'+
+'.t5l i{font:800 15px var(--force-display);color:var(--force-link);text-align:center}.t5l button[aria-pressed=true]{background:var(--force-primary);border-color:var(--force-primary)}.t5l button[aria-pressed=true] i{color:#fff}.t5l button:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}'+
+'.t5d{background:#000;padding:14px 16px 16px;border-top:1px solid var(--force-line)}.t5d h3{font-size:20px;line-height:24px;text-transform:uppercase}'+
+'.t5c{display:grid;gap:12px;margin-top:10px}@media(min-width:600px){.t5c{grid-template-columns:1fr 1fr}}.t5c b{display:block;font:700 15px/20px var(--force-display);color:var(--force-link)}.t5c p{margin:2px 0 0}'+
+'.t5d a{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;color:var(--force-link);font-weight:600}';
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+var mid=function(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
+var ln=function(a,b,w,c){return '<path d="M'+a+'L'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>'};
+function figure(id,sel){
+  var o=Object.assign({},P[id]);o.h=[o.h[0],o.h[1]+5];var sk="#bdbdc0",sh=id==="gk"?"#3a3a3e":"#085eab",so=id==="gk"?"#2c2c30":"#f1f1f2",sc=id==="gk"?"#3a3a3e":"#085eab",z="";
+  z+='<ellipse cx="85" cy="268" rx="78" ry="9" fill="#0b0b0c"/>';
+  [0,1].forEach(function(i){
+    z+=ln(o.p[i],o.k[i],24,sk)+ln(o.k[i],o.f[i],16,sk)+ln(mid(o.k[i],o.f[i],.25),o.f[i],18,sc)+ln(o.f[i],o.t[i],13,"#f1f1f2");
+    z+=ln(o.p[i],mid(o.p[i],o.k[i],.55),32,so);
+    z+=ln(o.s[i],o.e[i],15,sk)+ln(o.e[i],o.w[i],13,sk);
+    if(id==="gk")z+=ln(mid(o.s[i],o.e[i],.2),o.e[i],20,sh)+ln(o.e[i],mid(o.e[i],o.w[i],.75),17,sh)+'<circle cx="'+o.w[i][0]+'" cy="'+o.w[i][1]+'" r="14" fill="#f1f1f2"/>';
+    else z+='<circle cx="'+o.w[i][0]+'" cy="'+o.w[i][1]+'" r="8" fill="'+sk+'"/>'+ln(o.s[i],mid(o.s[i],o.e[i],.65),24,sh);
+  });
+  var nk=mid(o.s[0],o.s[1],.5);
+  z+=ln(nk,mid(nk,o.h,.6),17,sk);
+  z+='<path d="M'+o.s[0]+'L'+o.s[1]+'L'+o.p[1]+'L'+o.p[0]+'Z" fill="'+sh+'" stroke="'+sh+'" stroke-width="24" stroke-linejoin="round"/>';
+  var c=mid(nk,mid(o.p[0],o.p[1],.5),.42);
+  z+='<text x="'+c[0]+'" y="'+c[1]+'" text-anchor="middle" dominant-baseline="central" style="font:800 34px var(--force-display);fill:#fff">'+NUM[id]+'</text>';
+  z+='<ellipse cx="'+o.h[0]+'" cy="'+o.h[1]+'" rx="17" ry="20" fill="'+sk+'"/><path d="M'+(o.h[0]-17.5)+' '+(o.h[1]-1)+'a17.5 20.5 0 0 1 35 0q-6 -9 -17.5 -9t-17.5 9z" fill="#3a3a3e"/>';
+  z+='<circle cx="'+o.b[0]+'" cy="'+o.b[1]+'" r="19" fill="#f1f1f2" stroke="#0b0b0c" stroke-width="2"/>'+[0,72,144,216,288].map(function(d){return '<path transform="translate('+o.b+') rotate('+d+')" d="M-5.5 -18L5.5 -18L3 -12.5L-3 -12.5Z" fill="#3a3a3e"/>'}).join("");
+  var S={head:[o.h[0]+22,o.h[1]-10],chest:mid(o.s[0],o.e[0],.12),hand:o.w[1],hip:mid(o.p[1],o.k[1],.12),knee:o.k[0],ball:o.b};
+  T[id].forEach(function(a,i){var q=S[a[1]];z+='<g data-t5="'+i+'" class="'+(i===sel?"on":"")+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="22" fill="transparent"/><circle class="dot" cx="'+q[0]+'" cy="'+q[1]+'" r="12"/><text class="dn" x="'+q[0]+'" y="'+q[1]+'">'+(i+1)+'</text></g>'});
+  return '<svg viewBox="-8 14 188 268" aria-hidden="true">'+z+'</svg>';
+}
+function detail(id,i){var a=T[id][i];return '<h3>'+esc(a[0])+'</h3><div class="t5c"><div><b>Look for</b><p>'+esc(a[2])+'</p></div><div><b>Work on</b><p>'+esc(a[3])+'</p></div></div>'+(a[4]?'<a href="#ab-'+a[4]+'">See what good looks like →</a>':'')}
+window.FFC_TOP5={html:function(pid,stage){
+  var id=stage==="foundational"?"found":stage==="developmental"&&pid==="ten"?"eight":pid;if(!T[id])return "";
+  var note=id==="found"?"At your stage these matter at every position. Tap one.":id!==pid?"In 9v9 you play as an 8, so start here. Tap one.":"Tap a number to see what to look for and work on.";
+  return '<section class="t5" data-id="'+id+'"><h2>Your top 5</h2><p class="t5n">'+note+'</p><div class="t5g"><div class="t5f">'+figure(id,0)+'</div><div class="t5l" role="group" aria-label="Top 5 abilities">'+T[id].map(function(a,i){return '<button type="button" data-t5="'+i+'" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i>'+esc(a[0])+'</button>'}).join("")+'</div></div><div class="t5d" aria-live="polite">'+detail(id,0)+'</div></section>'}};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-t5]");if(!b)return;var s=b.closest(".t5"),i=+b.getAttribute("data-t5"),id=s.getAttribute("data-id");
+  s.querySelector(".t5f").innerHTML=figure(id,i);s.querySelector(".t5d").innerHTML=detail(id,i);
+  s.querySelectorAll(".t5l button").forEach(function(x,k){x.setAttribute("aria-pressed",k===i)})});
+})();
