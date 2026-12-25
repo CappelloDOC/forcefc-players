@@ -212,7 +212,7 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 <header>
   <div class="in">
     <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest" width="48" height="45"></a>
-    <div style="flex:1"><h1>Positional Profiles</h1><p class="eyebrow">Force FC · Zone 3</p></div>
+    <div style="flex:1"><h1>Positional Profiles</h1><p class="eyebrow">Force FC · All ages</p></div>
     <a class="hwp" href="../how-we-play/">How we play</a>
   </div>
 </header>
@@ -221,10 +221,11 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js?v=2026-12-25a"></script>
-<script src="abilities.js?v=2026-12-22b"></script>
+<script src="abilities.js?v=2026-12-25d"></script>
 <script src="growth.js?v=2026-12-19b"></script>
 <script src="clips.js?v=2026-12-25a"></script>
-<script src="topfive.js?v=2026-12-25d"></script>
+<script src="young.js?v=2026-12-25e"></script>
+<script src="topfive.js?v=2026-12-25g"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -268,25 +269,24 @@ function pitch433(p){
   return '<div class="pitchwrap"><svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="4-3-3 numbered 1 to 11. Tap a player to open that position."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
   '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?'Your position is in blue. Tap any player to switch.':'Tap your position. We attack toward the top.')+'</p></div>';
 }
-var s9=function(){try{var v=localStorage.getItem("ffc-9v9");return v==="B"?"B":"A"}catch(e){return "A"}};
+var s9=function(){return "A"},join9=false;
 var SH9={gk:"Keeper",cb:"CB",fb:"Wide back",six:"Holding",eight:"Mid",wing:"Winger",nine:"Striker"};
 var devOf=function(id){var P=(A.dev||{}).pos||{};return P[id]||(id==="ten"?P.eight:null)};
 function pitch9(p){
-  var V=A.dev||{},k=s9(),S=V.systems[k],dp=devOf(p.id),mine=dp&&dp.dots?dp.dots[k]||[]:[];
+  var V=A.dev||{},k=s9(),S=V.systems[k],dp=p&&devOf(p.id),mine=dp&&dp.dots?dp.dots[k]||[]:[];
   var owner=function(dot){var P=V.pos;for(var id in P)if((P[id].dots[k]||[]).indexOf(dot)>-1)return P[id];return null};
-  var dots=Object.keys(S.pos).map(function(dot){var c=S.pos[dot][out?0:1],o=owner(dot),on=mine.indexOf(dot)>-1,go=o?o.id:"";
+  var dots=Object.keys(S.pos).map(function(dot){var c=S.pos[dot][out?0:join9?2:1],o=owner(dot),on=mine.indexOf(dot)>-1,go=o?o.id:"";
     return '<g class="'+(on?"on":"")+'" data-go="'+go+'" role="link" tabindex="0" aria-label="'+esc(o?o.name:"")+'" transform="translate('+c[1]+' '+(86-c[0])+')"><title>'+esc(o?o.name:"")+'</title><circle r="4"/><text>'+esc(S.num[dot]||"")+'</text><text class="nm" y="'+(go==="gk"?-5.6:6.6)+'">'+esc(SH9[go]||"")+'</text></g>'}).join("");
-  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="9v9 system">'+["A","B"].map(function(x){return '<button type="button" data-s9="'+x+'" aria-pressed="'+(x===k)+'">'+esc(V.systems[x].oop)+'</button>'}).join("")+'</div>'+
-  '<div class="seg" role="group" aria-label="Phase" style="margin-top:6px"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
-  '<div class="shape">9v9 · '+esc(out?S.oop:S.ip)+'</div><p>'+esc(S.how)+'</p>'+
-  '<svg class="pitch u433" viewBox="0 0 64 86" role="img" aria-label="9v9 '+esc(S.name)+'. Your position is in blue."><rect class="gr" width="64" height="86"/><rect class="ln" x="1.5" y="1.5" width="61" height="83"/><line class="ln" x1="1.5" y1="43" x2="62.5" y2="43"/><circle class="ln" cx="32" cy="43" r="8"/><rect class="ln" x="16" y="1.5" width="32" height="12"/><rect class="ln" x="16" y="72.5" width="32" height="12"/>'+dots+'</svg>'+
-  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p.id==="ten"?'In 9v9 our 10s play as an 8. ':'')+'Your position is in blue. We attack toward the top.</p></div>';
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="out" aria-pressed="'+out+'">They have it</button><button type="button" data-ph="in" aria-pressed="'+(!out&&!join9)+'">We have it</button><button type="button" data-ph="join" aria-pressed="'+(!out&&join9)+'">One joins</button></div>'+
+  '<div class="shape">9v9 · '+esc(out?S.oop:join9?S.join:S.ip)+'</div><p>'+esc(out?S.howOut:join9?S.howJoin:S.how)+'</p>'+
+  '<svg class="pitch u433" viewBox="0 0 64 86" role="img" aria-label="9v9 '+esc(S.name)+'. Your position is in blue."><rect class="gr" width="64" height="86"/><rect class="ln" x="1.5" y="1.5" width="61" height="83"/><line class="ln" x1="1.5" y1="43" x2="62.5" y2="43"/><circle class="ln" cx="32" cy="43" r="8"/><rect class="ln" x="16" y="1.5" width="32" height="12"/><rect class="ln" x="16" y="72.5" width="32" height="12"/>'+dots+(out?'<circle cx="58" cy="26" r="1.7" fill="#fff" stroke="#0b0b0c" stroke-width=".6"/>':'')+'</svg>'+
+  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?(p.id==="ten"?'In 9v9 our 10s play as an 8. ':'')+'Your position is in blue. ':'Tap a player to open that position. ')+(out?'Here the ball is on our right, so the 7 is up and the 11 is in. On the left, they swap. ':'')+'We attack toward the top.</p></div>';
 }
 function devCard(p,k){var d=devOf(p.id);if(!d)return "";k=k||s9();
   return '<div class="card dv"><div class="k">In 9v9'+(p.id==="ten"?' · you play as an 8':'')+'</div><p>'+esc(d.job)+'</p><div class="roles" style="margin-top:10px"><div><b>We have the ball</b>'+esc(d.ip)+'</div><div><b>They have the ball</b>'+esc(d.oop)+'</div></div>'+(d.sys&&d.sys[k]?'<p class="sv" style="margin-top:8px">'+esc(d.sys[k])+'</p>':'')+(d.check?'<p style="margin-top:8px"><b>Checkpoint:</b> '+esc(d.check)+'</p>':'')+'</div>'}
 function lists(groups){return groups.filter(function(g){return g[1]&&g[1].length}).map(function(g){return '<h3 class="grp">'+g[0]+'</h3><ul class="plist">'+g[1].map(function(t){return '<li>'+esc(Array.isArray(t)?t[0]+": "+t[1]:t)+'</li>'}).join("")+'</ul>'}).join("")}
-function foundCard(){var F=A.found||{};return '<div class="card dv"><div class="k">Foundational · U8–U10</div><p>'+esc(F.note||"")+'</p><div class="pill3">'+(F.pillars||[]).map(function(x){return '<div><b>'+esc(x.k)+'</b><span>'+esc(x.t)+'</span></div>'}).join("")+'</div><a class="trn2" href="#all">Go to the foundation →</a></div>'}
-function stageBar(){var cs=stg();return '<div class="stbar" role="group" aria-label="Your stage"><span>Your stage</span>'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===cs)+'">'+esc(s[0])+'</button>'}).join("")+'</div>'}
+function foundCard(){var F=A.found||{};return '<div class="card dv"><div class="k">Foundational · U8–U10</div><p>'+esc(F.note||"")+'</p><div class="pill3">'+(F.pillars||[]).map(function(x){return '<div><b>'+esc(x.k)+'</b><span>'+esc(x.t)+'</span></div>'}).join("")+'</div></div>'}
+function stageBar(){var cs=stg();return '<div class="stbar" role="group" aria-label="Your stage"><span>Your age group</span>'+A.stages.map(function(s){return '<button type="button" data-stage="'+s[5]+'" aria-pressed="'+(s[5]===cs)+'">'+esc(s[1])+'<br>'+esc(s[0])+'</button>'}).join("")+'</div>'}
 function posOfDot(id){for(var i=0;i<D.positions.length;i++)if(D.positions[i].dots.indexOf(id)>-1)return D.positions[i];return null}
 function pitch(p){
   var sh=D.shape;
@@ -298,6 +298,15 @@ function pitch(p){
   '<p class="note" style="margin:10px 0 0">'+(p.dots.length?'Your position is in blue. Tap any player to open that position. ':'Tap your position to open it. ')+'We attack toward the top. '+esc(sh.rotationNote)+'</p></div>';
 }
 var kv=function(a){return '<div class="abl">'+a.map(function(r){if(Array.isArray(r))r={name:r[0],short:r[1]};var v=r.videos||[];return '<details class="ab" id="ab-'+esc(r.id||"")+'"><summary><b>'+esc(r.name)+'</b><span>'+esc(r.short)+'</span></summary><div class="abd">'+(r.look?'<div class="lab">What we look for</div><p>'+esc(r.look)+'</p>':'')+(r.not?'<div class="lab">Not this</div><p>'+esc(r.not)+'</p>':'')+(r.serves?'<p class="sv">Part of <a href="https://forcefc-coaches.com/club-identity/#model">'+esc(r.serves)+'</a> in our game model</p>':'')+(r.build?'<div class="lab">How we build it</div><p><a href="../built-in-winter/">Built in Winter</a> and our team fitness sessions. We test it in February.</p>'+(r.where?'<div class="lab">Where we train it</div><p class="sv">'+r.where.map(esc).join('<br>')+'</p>':''):'<div class="lab">Watch it in a game</div>'+(v.length?'<ul class="vid">'+v.map(function(x){return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ '+esc(x.t)+'</a></li>'}).join("")+'</ul>':'<p class="sv">Game clips coming soon.</p>')+(r.where?'<div class="lab">Where we train it</div><p class="sv">'+r.where.map(esc).join('<br>')+'</p>':'')+'<div class="xtra"><span>Extra, if you want more</span>'+(r.train||A.trainHome?'<a href="'+esc(r.train||A.trainHome)+'">Train '+esc(r.name.toLowerCase())+' at home →</a>':'<p>Coming soon: home training videos and individual sessions for '+esc(r.name.toLowerCase())+', from the Force FC home training library.</p>')+'</div>')+'</div></details>'}).join("")+'</div>'};
+/* Positions for the player's stage: young.js at U8-U12, data.js from U13. */
+var yz=function(){var c=stg(),Y=window.FFC_YOUNG||{};return c==="foundational"?Y.f:c==="developmental"?Y.d:null};
+var yid=function(id){var Y=yz();return Y?Y.alias[id]||id:id};
+/* Two 7v7 shapes. The 3-2-1 has no wide player: the two outside defenders get wide when we have the ball. */
+var S7={A:{n:"2-3-1",how:"Two defenders, three across the middle, one striker.",d:[["gk","GK",23,58],["cb","D",13,46],["cb","D",33,46],["wing","W",8,32],["eight","M",23,33],["wing","W",38,32],["nine","S",23,17]]},
+B:{n:"3-2-1",how:"Three defenders, two center mids, one striker. The outside defenders get wide when we have the ball.",d:[["gk","GK",23,58],["cb","D",8,43],["cb","D",23,46],["cb","D",38,43],["eight","M",14,29],["eight","M",32,29],["nine","S",23,15]]}};
+var s7=function(){try{return localStorage.getItem("ffc-7v7")==="B"?"B":"A"}catch(e){return "A"}};
+function pitch7(p){var Y=yz(),me=p?yid(p.id):"",k=s7(),S=S7[k],here=!p||S.d.some(function(d){return d[0]===me}),n=function(id){return Y.pos[id].name};
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="7v7 shape">'+["A","B"].map(function(x){return '<button type="button" data-s7="'+x+'" aria-pressed="'+(x===k)+'">'+S7[x].n+'</button>'}).join("")+'</div><div class="shape">7v7 · '+S.n+'</div><p>'+S.how+'</p><svg class="pitch u433" viewBox="0 0 46 66" role="img" aria-label="7v7 positions in a '+S.n+'. Tap a player to open that position."><rect class="gr" width="46" height="66"/><rect class="ln" x="1.5" y="1.5" width="43" height="63"/><line class="ln" x1="1.5" y1="33" x2="44.5" y2="33"/><circle class="ln" cx="23" cy="33" r="6"/><rect class="ln" x="10" y="1.5" width="26" height="9"/><rect class="ln" x="10" y="55.5" width="26" height="9"/>'+S.d.map(function(d){return '<g class="'+(d[0]===me?"on":"")+'" data-go="'+d[0]+'" role="link" tabindex="0" aria-label="'+esc(n(d[0]))+'" transform="translate('+d[2]+' '+d[3]+')"><title>'+esc(n(d[0]))+'</title><circle r="3.4"/><text style="font-size:2.7px">'+d[1]+'</text><text class="nm" y="5.6" style="font-size:2px">'+esc(n(d[0]))+'</text></g>'}).join("")+'</svg><p class="note" style="margin:10px 0 0;text-align:center">'+(!p?"":here?"Your position is in blue. ":"This shape has no wide player. The outside defenders do that job. ")+'Tap a player to open that position. We attack toward the top.</p></div>'}
 var TABS=[["job","Job"],["abil","Abilities"],["stages","Stages"],["grow","My growth"]];
 var stg=function(){try{return localStorage.getItem("ffc-stage")||"competitive"}catch(e){return "competitive"}};
 function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),st=A.stages.filter(function(s){return s[5]===cs})[0]||A.stages[2],v=ch[st[5]]||[];
@@ -305,30 +314,29 @@ function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),s
   '<div class="sg" style="margin-top:12px"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}
 function landing(){
   var E=A.every;
-  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+pitch433(null)+
-  '<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
-  '<h3 class="grp">On the ball</h3>'+kv(E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
-  '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>'+
-  '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+D.positions.map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
+  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
+  (stg()==="foundational"?"":'<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
+  '<h3 class="grp">On the ball</h3>'+kv(yz()?E.ball.filter(function(r){return r.id!=="head-the-ball"}):E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
+  '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>')+
+  '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+(yz()?yz().order.map(function(k){var q=yz().pos[k];return {id:k,num:q.num,name:q.name}}):D.positions).map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
 }
 function show(hash,scroll){
   var parts=String(hash||"").split("/"),id=parts[0],tab=parts[1]||"job";
   var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
   var V=document.getElementById("view");
   if(!p){cur="all";V.innerHTML=landing();if(/^ab-/.test(id)){var d=document.getElementById(id);if(d){d.open=true;setTimeout(function(){try{d.scrollIntoView({block:"start"})}catch(e){}},50)}}else if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
-  if(TABS.every(function(t){return t[0]!==tab}))tab="job";
+  var tabs=stg()==="foundational"?TABS.filter(function(t){return t[0]!=="stages"}):TABS;
+  if(tabs.every(function(t){return t[0]!==tab}))tab="job";
   cur=p.id+"/"+tab;
-  var a=A.pos[p.id]||{};
+  var a=A.pos[p.id]||{},Y=yz(),y=Y?Y.pos[yid(p.id)]:null,hd=y||p;
   var h='<div class="back"><a href="#all">‹ All positions</a></div>'+
-   '<section class="phero"><span class="badge">'+esc(p.num)+'</span><div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p></div></section>'+
-   '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
+   '<section class="phero"><span class="badge">'+esc(hd.num)+'</span><div><h2>'+esc(hd.name)+'</h2><p>'+esc(hd.job)+'</p></div></section>'+
+   '<nav class="tabs" aria-label="'+esc(p.name)+' sections"'+(tabs.length<4?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':'')+'>'+tabs.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
   if(tab==="job"){
-    var sg=stg();h+=(window.FFC_TOP5?window.FFC_TOP5.html(p.id,sg):"")+stageBar()+(sg==="foundational"?foundCard():sg==="developmental"?pitch9(p)+devCard(p):pitch433(p))+
-    /* The Top 5 graphic shows the moments and KPIs from U11 up. */
-    (sg!=="foundational"&&window.FFC_TOP5?"":'<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
-    '<h2>Your 4 KPIs</h2><p class="note" style="margin:6px 0 0">One for each moment. Count them on film in <a href="#'+p.id+'/grow">My growth</a>.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>')+
-    '<details class="ab" style="margin-top:16px"><summary><b>Team shapes</b><span>Where you play when we have the ball and when they do</span></summary><div class="abd"><div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+'</div></details>'+'<details class="ab" style="margin-top:8px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
-    '<details class="ab" style="margin-top:8px"><summary><b>Words to know</b><span>The cues your coach will use</span></summary><div class="abd"><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div></div></details>';
+    var sg=stg();h+=(window.FFC_TOP5?window.FFC_TOP5.html(p.id,sg):"")+stageBar()+(sg==="foundational"?pitch7(p)+foundCard():sg==="developmental"?pitch9(p)+devCard(p):pitch433(p))+
+    /* The Top 5 graphic shows the moments and KPIs. The 11v11 details below are for U13 and up. */
+    (Y?"":'<details class="ab" style="margin-top:16px"><summary><b>Team shapes</b><span>Where you play when we have the ball and when they do</span></summary><div class="abd"><div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+'</div></details>'+'<details class="ab" style="margin-top:8px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
+    '<details class="ab" style="margin-top:8px"><summary><b>Words to know</b><span>The cues your coach will use</span></summary><div class="abd"><div class="words">'+p.words.map(function(w){return '<div><b>'+esc(w.term)+'</b><span>“'+esc(w.cue)+'”</span></div>'}).join("")+'</div></div></details>');
   }else if(tab==="abil"){
     var sg2=stg(),dvp=devOf(p.id);
     if(sg2==="foundational"){h+=stageBar()+foundCard();}
@@ -340,6 +348,8 @@ function show(hash,scroll){
     '<p class="note" style="margin:14px 0 0">Plus <a href="#all">the foundation</a>: what every Force player does.</p>';}
   }else if(tab==="stages"){
     h+='<h2>Pick your stage</h2>'+(a.checks?stageOne(a.checks):'');
+  }else if(stg()==="foundational"){
+    h+='<h2>After the game, ask yourself</h2><p class="note" style="margin:6px 0 0">Talk about it with your family or your coach. Pick one to work on next time.</p><div class="kpi4">'+["With the ball","We lose it","Without the ball","We win it"].map(function(m,i){return '<div class="card"><div class="k">'+m+'</div><h3>'+esc(y.ask[i])+'</h3><ul style="margin:8px 0 0;padding-left:18px">'+y.m[i].map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div>'}).join("")+'</div>';
   }else{
     h+='<div id="growth"></div>'+(a.film?'<a class="dl" download="Force FC film tally - '+esc(p.name)+'.csv" href="'+csv(p,a)+'">Prefer paper? Download a tally sheet</a>':'')+RATE;
   }
@@ -348,7 +358,7 @@ function show(hash,scroll){
   if(tab==="grow"&&window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,a);
   if(scroll){try{window.scrollTo(0,0)}catch(e){}}
 }
-document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s7b=e.target.closest("button[data-s7]");if(s7b){try{localStorage.setItem("ffc-7v7",s7b.dataset.s7)}catch(x){}show(cur,false);return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";join9=b.dataset.ph==="join";show(cur,false)});
 document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener("hashchange",function(){var k=window.FFC_KEEP;window.FFC_KEEP=false;var q=function(){var e=document.querySelector(".t5");return e?e.getBoundingClientRect().top:null},y=k?q():null;show(location.hash.slice(1),!k);if(y!==null&&q()!==null)window.scrollBy(0,q()-y)});
 show(location.hash.slice(1),false);

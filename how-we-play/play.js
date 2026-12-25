@@ -311,7 +311,7 @@ function mount(root,idea){
       pt.setAttribute('x',34);pt.setAttribute('y',(P.m1[1]+P.m2[1]+P.d2[1]+P.d3[1])/4)}
     fc.style.opacity=f.face?Math.min(1,raw*2):a.face?1-raw:0;
     if(f.face||a.face)fc.setAttribute('transform',`translate(${P[f.face?f.ball:a.ball]}) rotate(${f.face?180*(1-Math.min(1,raw*1.6)):0})`);
-    if(f.s!==shown){shown=step=f.s;$('.cap').textContent=sc.steps[step][1];$('.more').textContent='Learn more: '+sc.steps[step][0];
+    if(f.s!==shown){shown=step=f.s;$('.cap').textContent=sc.steps[step][1];$('.more').textContent=(window.FFC_LITE?'Tips: ':'Learn more: ')+sc.steps[step][0];
       root.querySelectorAll('.steps button').forEach((b,j)=>j===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
   }
   function tick(now){if(!playing)return;t+=Math.min(100,now-prev);prev=now;if(t>=idea.scenes[cur].len)t=0;draw();requestAnimationFrame(tick)}
@@ -325,7 +325,7 @@ function mount(root,idea){
   function open(title,html){const was=playing;play(false);sheet(title,html,()=>{if(was)play(true)})}
   tabs.forEach((b,j)=>b.addEventListener('click',()=>{scene(j);go(0)}));
   $('.pp').addEventListener('click',()=>{user=playing;play(!playing)});
-  $('.more').addEventListener('click',()=>{const d=idea.deep[cur][step],w=d.why;
+  $('.more').addEventListener('click',()=>{const d=idea.deep[cur][step],w=window.FFC_LITE?null:d.why;
     open(idea.scenes[cur].steps[step][0],`<h3>What to look for</h3><ul>${d.see.map(x=>`<li>${x}</li>`).join('')}</ul><h3>What we say</h3><dl>${d.say.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`
       +(w?`<h3>What the research says</h3><p class="fig">${w.fig}</p><p>${w.t}</p><p><b>Keep in mind:</b> ${w.n}</p><p class="src">Source: <a href="${w.u}" target="_blank" rel="noopener">${w.s}</a></p>`:''))});
   const tap=e=>{const g=e.target.closest('g[role=button]');if(!g||e.key&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
