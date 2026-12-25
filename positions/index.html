@@ -221,10 +221,10 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js?v=2026-12-25a"></script>
-<script src="abilities.js?v=2026-12-25b"></script>
+<script src="abilities.js?v=2026-12-25c"></script>
 <script src="growth.js?v=2026-12-19b"></script>
 <script src="clips.js?v=2026-12-25a"></script>
-<script src="young.js?v=2026-12-25c"></script>
+<script src="young.js?v=2026-12-25d"></script>
 <script src="topfive.js?v=2026-12-25g"></script>
 <script>
 (function(){
@@ -269,17 +269,16 @@ function pitch433(p){
   return '<div class="pitchwrap"><svg class="pitch u433" viewBox="0 0 68 105" role="img" aria-label="4-3-3 numbered 1 to 11. Tap a player to open that position."><rect class="gr" width="68" height="105"/><rect class="ln" x="1.5" y="1.5" width="65" height="102"/><line class="ln" x1="1.5" y1="52.5" x2="66.5" y2="52.5"/><circle class="ln" cx="34" cy="52.5" r="9"/><rect class="ln" x="13.8" y="1.5" width="40.4" height="16.5"/><rect class="ln" x="13.8" y="87" width="40.4" height="16.5"/>'+dots+'</svg>'+
   '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?'Your position is in blue. Tap any player to switch.':'Tap your position. We attack toward the top.')+'</p></div>';
 }
-var s9=function(){try{var v=localStorage.getItem("ffc-9v9");return v==="B"?"B":"A"}catch(e){return "A"}};
+var s9=function(){return "A"},join9=false;
 var SH9={gk:"Keeper",cb:"CB",fb:"Wide back",six:"Holding",eight:"Mid",wing:"Winger",nine:"Striker"};
 var devOf=function(id){var P=(A.dev||{}).pos||{};return P[id]||(id==="ten"?P.eight:null)};
 function pitch9(p){
   var V=A.dev||{},k=s9(),S=V.systems[k],dp=p&&devOf(p.id),mine=dp&&dp.dots?dp.dots[k]||[]:[];
   var owner=function(dot){var P=V.pos;for(var id in P)if((P[id].dots[k]||[]).indexOf(dot)>-1)return P[id];return null};
-  var dots=Object.keys(S.pos).map(function(dot){var c=S.pos[dot][out?0:1],o=owner(dot),on=mine.indexOf(dot)>-1,go=o?o.id:"";
+  var dots=Object.keys(S.pos).map(function(dot){var c=S.pos[dot][out?0:join9?2:1],o=owner(dot),on=mine.indexOf(dot)>-1,go=o?o.id:"";
     return '<g class="'+(on?"on":"")+'" data-go="'+go+'" role="link" tabindex="0" aria-label="'+esc(o?o.name:"")+'" transform="translate('+c[1]+' '+(86-c[0])+')"><title>'+esc(o?o.name:"")+'</title><circle r="4"/><text>'+esc(S.num[dot]||"")+'</text><text class="nm" y="'+(go==="gk"?-5.6:6.6)+'">'+esc(SH9[go]||"")+'</text></g>'}).join("");
-  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="9v9 system">'+["A","B"].map(function(x){return '<button type="button" data-s9="'+x+'" aria-pressed="'+(x===k)+'">'+esc(V.systems[x].oop)+'</button>'}).join("")+'</div>'+
-  '<div class="seg" role="group" aria-label="Phase" style="margin-top:6px"><button type="button" data-ph="in" aria-pressed="'+!out+'">We have the ball</button><button type="button" data-ph="out" aria-pressed="'+out+'">They have the ball</button></div>'+
-  '<div class="shape">9v9 · '+esc(out?S.oop:S.ip)+'</div><p>'+esc(S.how)+'</p>'+
+  return '<div class="pitchwrap"><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="out" aria-pressed="'+out+'">They have it</button><button type="button" data-ph="in" aria-pressed="'+(!out&&!join9)+'">We have it</button><button type="button" data-ph="join" aria-pressed="'+(!out&&join9)+'">One joins</button></div>'+
+  '<div class="shape">9v9 · '+esc(out?S.oop:join9?S.join:S.ip)+'</div><p>'+esc(out?S.howOut:join9?S.howJoin:S.how)+'</p>'+
   '<svg class="pitch u433" viewBox="0 0 64 86" role="img" aria-label="9v9 '+esc(S.name)+'. Your position is in blue."><rect class="gr" width="64" height="86"/><rect class="ln" x="1.5" y="1.5" width="61" height="83"/><line class="ln" x1="1.5" y1="43" x2="62.5" y2="43"/><circle class="ln" cx="32" cy="43" r="8"/><rect class="ln" x="16" y="1.5" width="32" height="12"/><rect class="ln" x="16" y="72.5" width="32" height="12"/>'+dots+'</svg>'+
   '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?(p.id==="ten"?'In 9v9 our 10s play as an 8. ':'')+'Your position is in blue. ':'Tap a player to open that position. ')+'We attack toward the top.</p></div>';
 }
@@ -358,7 +357,7 @@ function show(hash,scroll){
   if(tab==="grow"&&window.FFC_GROWTH)window.FFC_GROWTH.mount(document.getElementById("growth"),p,a);
   if(scroll){try{window.scrollTo(0,0)}catch(e){}}
 }
-document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s7b=e.target.closest("button[data-s7]");if(s7b){try{localStorage.setItem("ffc-7v7",s7b.dataset.s7)}catch(x){}show(cur,false);return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
+document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s7b=e.target.closest("button[data-s7]");if(s7b){try{localStorage.setItem("ffc-7v7",s7b.dataset.s7)}catch(x){}show(cur,false);return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";join9=b.dataset.ph==="join";show(cur,false)});
 document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener("hashchange",function(){var k=window.FFC_KEEP;window.FFC_KEEP=false;var q=function(){var e=document.querySelector(".t5");return e?e.getBoundingClientRect().top:null},y=k?q():null;show(location.hash.slice(1),!k);if(y!==null&&q()!==null)window.scrollBy(0,q()-y)});
 show(location.hash.slice(1),false);
