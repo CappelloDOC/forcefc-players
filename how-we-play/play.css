@@ -1,0 +1,35 @@
+/* Animated pitches on How We Play. Colors and fonts come from the page (--blue, --d, --b). */
+.idea.play{flex-wrap:wrap}.idea.play>div:nth-child(2){flex:1 1 0}
+.hwp{flex:1 1 100%;max-width:460px;margin:8px auto 0;font:16px/24px var(--b)}
+.hwpd{font:16px/24px var(--b)}
+.hwp button,.hwpd button{font:700 15px/18px var(--d);min-height:48px;padding:6px 8px;border:1px solid var(--silver);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+.hwp button:focus-visible,.hwpd button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hwp .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hwp .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hwp .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.hwp .steps button{border:0;border-top:4px solid var(--silver);border-radius:0;padding:4px 2px;font-size:14px;color:var(--steel);text-align:left}
+.hwp .steps button[aria-current=step]{border-color:var(--blue);color:var(--blue)}
+.hwp .cap{margin:6px 0 10px;min-height:72px}
+.hwp svg{display:block;width:100%;height:auto;border-radius:4px}
+.hwp text{font-family:var(--d);font-weight:800;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.hwp .bar{display:flex;gap:8px;margin:0 0 10px}
+.hwp .bar .pp{flex:none;min-width:84px}
+.hwp .bar .more{flex:1;background:var(--blue);border-color:var(--blue);color:#fff}
+.hwp svg g[role=button]{cursor:pointer}.hwp svg g:focus{outline:none}.hwp svg g:focus-visible .b{stroke:#1E1F22;stroke-width:1}
+.hwp .tip{margin:10px 0 2px;font-size:15px}
+.hwpd{width:100%;max-width:560px;max-height:82dvh;margin:auto auto 0;border:0;border-radius:8px 8px 0 0;padding:0 18px 24px;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+.hwpd::backdrop{background:rgb(0 0 0/.45)}
+.hwpd .dh{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 8px}
+.hwpd h2{margin:0;font:800 24px/28px var(--d);color:var(--blue);text-transform:uppercase}
+.hwpd h3{margin:18px 0 4px;font:800 18px/22px var(--d)}
+.hwpd p,.hwpd ul,.hwpd dl{margin:0 0 8px}.hwpd ul{padding-left:20px}
+.hwpd dt{font:700 17px/22px var(--d);color:var(--blue)}.hwpd dd{margin:0 0 8px}
+.hwpd .fig{font:800 34px/1.1 var(--d);color:var(--blue)}
+.hwpd .src{font-size:14px;line-height:20px;color:var(--steel)}.hwpd a{color:var(--blue)}
+@media(min-width:640px){.hwpd{margin:auto;border-radius:8px}}
+.hwp .key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:20px;color:var(--steel)}
+.hwp .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.hwp .key .l{height:0;width:18px;border-radius:0;border-top:3px dashed var(--ink);vertical-align:4px}
+.idea .hwp p,.idea .hwp .cap{font-size:16px;line-height:24px}
+.idea .hwp .cap{margin:6px 0 10px}.idea .hwp .tip{margin:10px 0 2px;font-size:15px}
+@media(min-width:760px){.two{grid-template-columns:1fr}.idea.play{flex-wrap:nowrap}.idea.play>.hwp{flex:0 0 420px;margin:0}}
