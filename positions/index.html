@@ -223,6 +223,8 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 <script src="data.js?v=2026-12-22a"></script>
 <script src="abilities.js?v=2026-12-22b"></script>
 <script src="growth.js?v=2026-12-19b"></script>
+<script src="clips.js?v=2026-12-25a"></script>
+<script src="topfive.js?v=2026-12-25c"></script>
 <script>
 (function(){
 var D=window.FFC_POSITIONS,A=window.FFC_ABILITIES||{pos:{},stages:[],every:null};
@@ -321,7 +323,7 @@ function show(hash,scroll){
    '<section class="phero"><span class="badge">'+esc(p.num)+'</span><div><h2>'+esc(p.name)+'</h2><p>'+esc(p.job)+'</p></div></section>'+
    '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
   if(tab==="job"){
-    var sg=stg();h+=stageBar()+(sg==="foundational"?foundCard():sg==="developmental"?pitch9(p)+devCard(p):pitch433(p))+
+    var sg=stg();h+=(window.FFC_TOP5?window.FFC_TOP5.html(p.id,sg):"")+stageBar()+(sg==="foundational"?foundCard():sg==="developmental"?pitch9(p)+devCard(p):pitch433(p))+
     '<h2>Your job in the four moments</h2><div class="moms">'+MOM.map(function(m,i){return '<div class="mom" style="--c:'+m[2]+'"><h3>'+m[1]+'</h3><div class="codes">'+m[3].map(code).join(" · ")+'</div><ul>'+p.moments[i].map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div>'+
     '<h2>Your 4 KPIs</h2><p class="note" style="margin:6px 0 0">One for each moment. Count them on film in <a href="#'+p.id+'/grow">My growth</a>.</p><div class="kpi4">'+p.kpis.map(function(k){return '<div class="card"><div class="k">'+esc(k.moment||"")+' · '+esc(k.code)+'</div><h3>'+esc(k.name)+'</h3>'+(k.count?'<p><b>Count when:</b> '+esc(k.count)+'</p>':'')+'<p><b>Success:</b> '+esc(k.def_)+'</p>'+(k.not?'<p class="no"><b>Not success:</b> '+esc(k.not)+'</p>':'')+'</div>'}).join("")+'</div>'+
     '<details class="ab" style="margin-top:16px"><summary><b>Team shapes</b><span>Where you play when we have the ball and when they do</span></summary><div class="abd"><div class="roles"><div><b>We have the ball</b>'+esc(p.ipRole)+'</div><div><b>They have the ball</b>'+esc(p.oopRole)+'</div></div>'+pitch(p)+'</div></details>'+'<details class="ab" style="margin-top:8px"><summary><b>Your role in every principle</b><span>All nine, for this position</span></summary><div class="abd"><div class="prin">'+D.principles.map(function(x){return '<div><span class="code">'+esc(x.code)+'</span><span class="nm">'+esc(x.name)+'<small>'+esc(x.moment)+'</small></span><p>'+esc(p.principles[x.id])+'</p></div>'}).join("")+'</div></div></details>'+
@@ -347,7 +349,7 @@ function show(hash,scroll){
 }
 document.getElementById("view").addEventListener("click",function(e){var g=e.target.closest("g[data-go]");if(g&&g.dataset.go){location.hash=g.dataset.go;return}var s9b=e.target.closest("button[data-s9]");if(s9b){try{localStorage.setItem("ffc-9v9",s9b.dataset.s9)}catch(x){}show(cur,false);return}var sb=e.target.closest("button[data-stage]");if(sb){try{localStorage.setItem("ffc-stage",sb.dataset.stage)}catch(x){}var d=sb.closest("details");show(cur,false);if(d&&!d.open){var dd=document.querySelectorAll("details.ab");dd.forEach(function(z){if(z.textContent.indexOf("by stage")>-1)z.open=true})}return}var b=e.target.closest("button[data-ph]");if(!b)return;out=b.dataset.ph==="out";show(cur,false)});
 document.getElementById("view").addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest("g[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash=g.dataset.go}});
-window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
+window.addEventListener("hashchange",function(){var k=window.FFC_KEEP;window.FFC_KEEP=false;var q=function(){var e=document.querySelector(".t5");return e?e.getBoundingClientRect().top:null},y=k?q():null;show(location.hash.slice(1),!k);if(y!==null&&q()!==null)window.scrollBy(0,q()-y)});
 show(location.hash.slice(1),false);
 })();
 </script>
