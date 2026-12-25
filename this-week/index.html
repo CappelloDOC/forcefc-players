@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>This Week in Training · Force FC</title>
-<meta name="description" content="What your age group is working on at training this week, what to do on your own, and questions to ask your coach.">
+<meta name="description" content="What your team is working on this week, when it happens in a game, and your job in it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Force FC Player Resources">
 <meta property="og:title" content="This Week in Training · Force FC">
-<meta property="og:description" content="Pick your age group. See this week's focus, extra work for your position and questions to talk about.">
+<meta property="og:description" content="This week's focus, when it happens in a game, and your job in it.">
 <meta property="og:url" content="https://forcefc-players.com/this-week/">
 <meta property="og:image" content="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png">
 <meta name="twitter:card" content="summary">
@@ -58,15 +58,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 .hero .pic{background:#fff;border-radius:4px;padding:6px}.hero .pic svg{display:block;width:100%;height:auto;border-radius:4px}
 .hero .k{margin:14px 0 0;font:700 13px/17px var(--force-display);text-transform:uppercase;letter-spacing:.06em;opacity:.9}
 .hero h3{font-size:clamp(28px,8vw,40px);line-height:1.08;margin:6px 0 10px}
-.hero .cue{color:#fff;font:800 22px/1.2 var(--force-display);border-left:4px solid #fff;padding-left:10px;margin:10px 0}
+.hero .cue{color:#fff;font:800 22px/1.2 var(--force-display);margin:10px 0}
 .loop{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin-top:12px;font-size:15px;line-height:21px}.loop>span{align-self:center}
 .loop div{background:rgba(255,255,255,.12);border-radius:4px;padding:8px 10px}.loop b{display:block;font:700 13px/17px var(--force-display);text-transform:uppercase;letter-spacing:.06em;opacity:.9;margin-bottom:2px}
 .hero .five{color:#fff}
 @media(min-width:640px){.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.hero .k{margin-top:0}}
+.ing{margin-top:12px;border-left:4px solid #fff;padding:2px 0 2px 10px;font-size:16px;line-height:22px}.ing b{display:block;font:700 13px/17px var(--force-display);text-transform:uppercase;letter-spacing:.06em;opacity:.9}
+.job{margin:4px 0 0;padding-left:20px}.job li{margin-top:4px}
+.ka{margin-top:12px}.ka b{display:block;font:700 13px/17px var(--force-display);text-transform:uppercase;letter-spacing:.06em;opacity:.9;margin-bottom:6px}.ka span{display:inline-block;background:#fff;color:#064a87;border-radius:3px;padding:4px 9px;margin:0 6px 6px 0;font:700 14px/19px var(--force-body)}
+.more{margin-top:24px;border:1px solid var(--force-line);border-radius:6px;background:var(--force-raised)}.more>summary{min-height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:800 19px var(--force-display);color:#fff}.more>summary::after{content:"+";color:var(--force-link)}.more[open]>summary::after{content:"–"}.more>summary:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}.more .card{margin:0;border:0;border-top:1px solid var(--force-line);border-radius:0;background:transparent}
+.hero .pic+div>h3:first-child{margin-top:14px}
 </style>
 </head>
 <body>
-<header><div class="in"><a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a><div><h1>This week in training</h1><p class="eyebrow">Know it. Work on it. Talk about it.</p></div></div></header>
+<header><div class="in"><a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a><div><h1>This week in training</h1><p class="eyebrow">Our focus. Your job in the game.</p></div></div></header>
 <main>
 <p class="lb">Your age group</p>
 <div class="grp" id="grp" role="group" aria-label="Your age group"></div>
@@ -76,6 +81,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="../positions/young.js?v=2026-12-25f"></script>
 <script src="../positions/topfive.js?v=2026-12-25h"></script>
+<script src="../positions/data.js?v=2026-12-25b"></script>
 <script src="weeks.js?v=2026-12-25a"></script>
 <script src="teams.js?v=2026-12-25a"></script>
 <script src="pics.js?v=2026-12-25a"></script>
@@ -87,17 +93,22 @@ var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}},pu
 var OLD=[["gk","Goalkeeper"],["cb","Center back"],["fb","Full back"],["six","Holding mid (6)"],["eight","Central mid (8)"],["ten","Attacking mid (10)"],["wing","Winger"],["nine","Striker (9)"]];
 var STG={foundational:"f",developmental:"d",competitive:"u",performance:"h"},SET={f:"foundational",d:"developmental",u:"competitive",h:"performance",g:"performance"};
 var hash=location.hash.slice(1),g=W.G[hash]?hash:W.G[get("ffc-week-group")]?get("ffc-week-group"):STG[get("ffc-stage")]||"f",wi=null,pos=get("ffc-week-pos")||"";
-var API=window.FFC_API||"https://forcefc-coaches.com/api/",TEAMS=window.FFC_TEAMS,team=get("ffc-week-team")||"",live=null,now=new Date();now.setHours(0,0,0,0);
+var API=window.FFC_API||"https://forcefc-coaches.com/api/",TEAMS=window.FFC_TEAMS,team=get("ffc-week-team")||"",live=null,more=false,now=new Date();now.setHours(0,0,0,0);
 function cur(G){var i=-1;G.weeks.forEach(function(w,j){if(W.day(w[0])<=now)i=j});return i}
 function list(){var y=Y[W.G[g].young];return y?y.order.map(function(k){return [k,y.pos[k].name]}):OLD}
 /* The player's own top five, matched to what the team trains this week. */
 function work(p,themes){var y=W.G[g].young,ids=[],out=[],seen={};themes.forEach(function(t){t.ab.forEach(function(a){if(ids.indexOf(a)<0)ids.push(a)})});
   function add(set,mine){(set||[]).forEach(function(q){if(q[4]&&ids.indexOf(q[4])>-1&&!seen[q[4]]&&out.length<3){seen[q[4]]=1;out.push([q,mine])}})}
-  add(T5(y?y+":"+p:p),true);if(out.length<2)add(T5(y==="f"?"f:all":"found"),false);if(out.length<2)themes.forEach(function(t){t.pos.forEach(function(k){if(k!=="gk"&&out.length<2)add(T5(y?y+":"+(Y[y].alias[k]||k):k),false)})});return out}
+  add(T5(y?y+":"+p:p),true);if(out.length<2)add(T5(y==="f"?"f:all":"found"),false);return out}
 /* A team can follow a different club plan than its age group, and its coach can pick the session and approve feedback. */
 function mine(){return TEAMS.filter(function(t){return t[0]===team})[0]}
 function pick(id){team=id;live=null;put("ffc-week-team",id);if(!id)return;fetch(API+"focus?team="+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&team===id){live=j;draw()}}).catch(function(){})}
 function clip(u){return /^https:\/\/([a-z.]+\.)?(veo\.co|youtube\.com|youtu\.be)\//.test(u||"")?u:""}
+/* The player's job in a match for each session: their role in the club principle (U13+) or in that moment (U8-U12). */
+var MO={IPPI:0,C2D:0,FTA:0,TECH:0,R2R:1,C2P:2,OGWG:2,"S&P":3},MN=["With the ball","When we lose it","Without the ball","When we win it"];
+function jobs(p,themes){var y=W.G[g].young,out=[],seen={};themes.forEach(function(t){var m=MO[t.code],L;
+  if(y)L=Y[y].pos[p].m[m];else{var q=window.FFC_POSITIONS.positions.filter(function(x){return x.id===p})[0],v=q&&t.code!=="TECH"&&q.principles[t.code.toLowerCase().replace("&","")];L=v?[v]:null}
+  var k=String(L);if(L&&!seen[k]){seen[k]=1;out.push([MN[m],L])}});return out}
 function teams(){$("team").innerHTML='<option value="">Club plan for '+esc(W.G[g].name)+'</option>'+TEAMS.filter(function(t){return t[2]===g}).map(function(t){return '<option value="'+t[0]+'"'+(t[0]===team?" selected":"")+'>'+esc(t[1])+'</option>'}).join("")}
 function draw(){
   var t0=mine(),plan=(live&&W.G[live.plan]&&live.plan)||(t0&&t0[3])||g,G=W.G[plan],AG=W.G[g],c=cur(G),last=G.weeks.length-1,done=c===last&&W.day(G.weeks[last][0],7)<=now;
@@ -118,12 +129,14 @@ function draw(){
   $("view").innerHTML='<div class="wk"><button type="button" data-w="-1" aria-label="Week before"'+(wi?"":" disabled")+'>‹</button><div><b>'+W.lab(a,b)+'</b><span>'+when+'</span></div><button type="button" data-w="1" aria-label="Week after"'+(wi<last?"":" disabled")+'>›</button></div>'+
   (done?'<p class="note">This winter plan is finished. The next one is on its way.</p>':'')+(G.note&&!t0?'<p class="note">'+esc(G.note)+'</p>':'')+
   '<h2>What we’re working on</h2>'+(!own.some(Boolean)&&cards.length>1?'<p class="note">Each training space has its own focus. Find the one you were on.</p>':'')+
-  set.map(function(x){var t=x.t,id=Object.keys(W.T).filter(function(k){return W.T[k]===t})[0],pic=(window.FFC_PICS||{})[id];return '<article class="hero">'+(pic?'<div class="pic">'+pic+'</div>':'')+'<div>'+(x.at?'<p class="k">'+esc(x.at)+'</p>':'')+'<h3>'+esc(t.t)+'</h3><p class="cue">“'+esc(t.cue)+'”</p><div class="loop"><div><b>See it</b>'+esc(t.see)+'</div><span aria-hidden="true">→</span><div><b>Do it</b>'+esc(t.act)+'</div></div>'+(g==="f"&&t.five?'<p class="five">From your top five: <b>'+t.five.map(esc).join(", ")+'</b></p>':'')+'</div></article>'}).join("")+
+  set.map(function(x){var t=x.t,id=Object.keys(W.T).filter(function(k){return W.T[k]===t})[0],pic=(window.FFC_PICS||{})[id];return '<article class="hero">'+(pic?'<div class="pic">'+pic+'</div>':'')+'<div>'+(x.at?'<p class="k">'+esc(x.at)+'</p>':'')+'<h3>'+esc(t.t)+'</h3><p class="cue">“'+esc(t.cue)+'”</p><div class="loop"><div><b>See it</b>'+esc(t.see)+'</div><span aria-hidden="true">→</span><div><b>Do it</b>'+esc(t.act)+'</div></div>'+(t.ka?'<div class="ka"><b>Key actions we’re training</b>'+t.ka.map(function(k){return '<span>'+esc(k)+'</span>'}).join("")+'</div>':'')+(t.game?'<div class="ing"><b>In the game</b>'+esc(t.game)+'</div>':'')+(g==="f"&&t.five?'<p class="five">From your top five: <b>'+t.five.map(esc).join(", ")+'</b></p>':'')+'</div></article>'}).join("")+
   (fbk.length?'<h2>From your coach</h2>'+fbk.map(function(f){return '<div class="card">'+(f.well?'<div class="w"><b>What we did well</b><p>'+esc(f.well)+'</p></div>':'')+(f.next?'<div class="w"><b>What to work on next</b><p>'+esc(f.next)+'</p></div>':'')+(f.voice?'<div class="w"><b>Listen</b><audio controls preload="none" src="'+API+'voice?id='+encodeURIComponent(f.voice)+'"></audio></div>':'')+(clip(f.clip)?'<a class="go" href="'+esc(f.clip)+'" target="_blank" rel="noopener"><span>Watch the clip</span><span aria-hidden="true">→</span></a>':'')+'</div>'}).join(""):'')+
-  '<h2>Do more on your own</h2><p class="note">Pick your position. These match what we train this week.</p><div class="pos" role="group" aria-label="Your position">'+P.map(function(x){return '<button type="button" data-p="'+x[0]+'" aria-pressed="'+(x[0]===pos)+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
-  '<div class="card">'+wk.map(function(x){var q=x[0];return '<div class="w"><h4>'+esc(q[0])+(x[1]?"":' <small style="font:400 14px var(--force-body);color:var(--force-mute)">for every player</small>')+'</h4><b>Look for</b><p>'+esc(q[2])+'</p><b>Work on</b><p>'+esc(q[3])+'</p></div>'}).join("")+'<a class="go" data-pos href="../positions/#'+pos+'"><span>See your full position</span><span aria-hidden="true">→</span></a></div>'+
-  '<h2>Talk about it</h2><div class="card"><p class="at">On the way home</p><ul class="ask">'+th.filter(function(t){return t.q}).map(function(t){return '<li>'+esc(t.q)+'</li>'}).join("")+'</ul></div><div class="card"><p class="at">Ask your coach</p><ul class="ask">'+th.filter(function(t){return t.c}).map(function(t){return '<li>'+esc(t.c)+'</li>'}).join("")+'</ul></div>';
+  '<h2>What it means for you</h2><p class="note">Pick your position to see your job in the game.</p><div class="pos" role="group" aria-label="Your position">'+P.map(function(x){return '<button type="button" data-p="'+x[0]+'" aria-pressed="'+(x[0]===pos)+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
+  '<div class="card"><p class="at">Your job in the game</p>'+jobs(pos,th).map(function(x){return '<div class="w"><b>'+x[0]+'</b><ul class="job">'+x[1].map(function(l){return '<li>'+esc(l)+'</li>'}).join("")+'</ul></div>'}).join("")+'<a class="go" data-pos href="../positions/#'+pos+'"><span>See your full position</span><span aria-hidden="true">→</span></a></div>'+
+  '<details class="more"'+(more?" open":"")+'><summary>Want more?</summary>'+(wk.length?'<div class="card"><p class="at">Work on it yourself</p>':'')+wk.map(function(x){var q=x[0];return '<div class="w"><h4>'+esc(q[0])+(x[1]?"":' <small style="font:400 14px var(--force-body);color:var(--force-mute)">for every player</small>')+'</h4><b>Look for</b><p>'+esc(q[2])+'</p><b>Work on</b><p>'+esc(q[3])+'</p></div>'}).join("")+(wk.length?'</div>':'')+
+  '<div class="card"><p class="at">On the way home</p><ul class="ask">'+th.filter(function(t){return t.q}).map(function(t){return '<li>'+esc(t.q)+'</li>'}).join("")+'</ul></div><div class="card"><p class="at">Ask your coach</p><ul class="ask">'+th.filter(function(t){return t.c}).map(function(t){return '<li>'+esc(t.c)+'</li>'}).join("")+'</ul></div></details>';
 }
+document.addEventListener("toggle",function(e){if(e.target.classList.contains("more"))more=e.target.open},true);
 document.addEventListener("click",function(e){var b=e.target.closest("[data-g],[data-w],[data-p],[data-pos]");if(!b)return;
   if(b.dataset.g){g=b.dataset.g;wi=null;put("ffc-week-group",g);if(!mine()||mine()[2]!==g)pick("");teams()}else if(b.dataset.w)wi+=+b.dataset.w;else if(b.dataset.p){pos=b.dataset.p;put("ffc-week-pos",pos)}
   else{put("ffc-stage",SET[g]);return}
