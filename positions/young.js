@@ -74,7 +74,7 @@ gk:{name:"Goalkeeper",label:"1",num:"1",job:"Start our attacks and protect our g
 cb:{name:"Center back",label:"4 · 5",num:"4 · 5",job:"Start the build and protect the middle. Stay as one of the back 2 when we attack.",
  top:[["Lead the line","head","Tell the back line to step up or drop.","Choose two calls, “Step” and “Drop,” and use them all session.","keep-the-block-tight"],
   ["Stay goal-side","chest","Stay between their 9 and our goal.","1v1 with their back to goal. Don’t let them turn.","pressure-the-ball"],
-  ["Win the first ball","hip","Attack the header or the long ball. Then react to the second ball.","Judge a tossed ball: move, jump, win it. Head it only in sessions with your coach.","win-the-second-ball"],
+  ["Win the first ball","hip","Get to the long ball first. Then react to the second ball.","Judge a tossed ball: move early and control it with your foot, thigh or chest.","win-the-second-ball"],
   ["Be our cover","knee","When we attack, stay between the ball and our goal.","Every time we go forward, check: who is covering?","react-when-we-lose-it"],
   ["Carry to fix","ball","Carry it forward until someone steps to you. Then pass.","Carry at a teammate. They step? Release it, with both feet.","carry-to-fix"]],
  u:[[2],[1,2],[2],[1],[0,3]],
