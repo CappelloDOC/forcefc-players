@@ -53,6 +53,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 .ask{margin:0;padding-left:20px}.ask li{margin-top:8px}
 .tm{margin-top:16px}.tm select{width:100%;min-height:52px;border-radius:6px;border:1px solid var(--force-primary);background:#000;color:#fff;padding:0 12px;font:600 16px var(--force-body)}.tm select:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}
 .card audio{width:100%;margin-top:8px}.card p{overflow-wrap:anywhere}
+/* Same session card as the Coach Hub. */
+.hero{margin-top:12px;background:#085eab;color:#fff;border-radius:4px;padding:18px}
+.hero .pic{background:#fff;border-radius:4px;padding:6px}.hero .pic svg{display:block;width:100%;height:auto;border-radius:4px}
+.hero .k{margin:14px 0 0;font:700 13px/17px var(--force-display);text-transform:uppercase;letter-spacing:.06em;opacity:.9}
+.hero h3{font-size:clamp(28px,8vw,40px);line-height:1.08;margin:6px 0 10px}
+.hero .cue{color:#fff;font:800 22px/1.2 var(--force-display);border-left:4px solid #fff;padding-left:10px;margin:10px 0}
+.loop{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin-top:12px;font-size:15px;line-height:21px}.loop>span{align-self:center}
+.loop div{background:rgba(255,255,255,.12);border-radius:4px;padding:8px 10px}.loop b{display:block;font:700 13px/17px var(--force-display);text-transform:uppercase;letter-spacing:.06em;opacity:.9;margin-bottom:2px}
+.hero .five{color:#fff}
+@media(min-width:640px){.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.hero .k{margin-top:0}}
 </style>
 </head>
 <body>
@@ -68,6 +78,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 <script src="../positions/topfive.js?v=2026-12-25h"></script>
 <script src="weeks.js?v=2026-12-25a"></script>
 <script src="teams.js?v=2026-12-25a"></script>
+<script src="pics.js?v=2026-12-25a"></script>
 <script>
 (function(){
 var W=window.FFC_WEEKS,Y=window.FFC_YOUNG,T5=window.FFC_TOP5.items,$=function(i){return document.getElementById(i)};
@@ -107,7 +118,7 @@ function draw(){
   $("view").innerHTML='<div class="wk"><button type="button" data-w="-1" aria-label="Week before"'+(wi?"":" disabled")+'>‹</button><div><b>'+W.lab(a,b)+'</b><span>'+when+'</span></div><button type="button" data-w="1" aria-label="Week after"'+(wi<last?"":" disabled")+'>›</button></div>'+
   (done?'<p class="note">This winter plan is finished. The next one is on its way.</p>':'')+(G.note&&!t0?'<p class="note">'+esc(G.note)+'</p>':'')+
   '<h2>What we’re working on</h2>'+(!own.some(Boolean)&&cards.length>1?'<p class="note">Each training space has its own focus. Find the one you were on.</p>':'')+
-  set.map(function(x){var t=x.t;return '<article class="card">'+(x.at?'<p class="at">'+esc(x.at)+'</p>':'')+'<h3>'+esc(t.t)+'</h3><p class="cue">“'+esc(t.cue)+'”</p><div class="sd"><div><b>See it</b><p>'+esc(t.see)+'</p></div><div><b>Do it</b><p>'+esc(t.act)+'</p></div></div>'+(g==="f"&&t.five?'<p class="five">From your top five: <b>'+t.five.map(esc).join(", ")+'</b></p>':'')+'</article>'}).join("")+
+  set.map(function(x){var t=x.t,id=Object.keys(W.T).filter(function(k){return W.T[k]===t})[0],pic=(window.FFC_PICS||{})[id];return '<article class="hero">'+(pic?'<div class="pic">'+pic+'</div>':'')+'<div>'+(x.at?'<p class="k">'+esc(x.at)+'</p>':'')+'<h3>'+esc(t.t)+'</h3><p class="cue">“'+esc(t.cue)+'”</p><div class="loop"><div><b>See it</b>'+esc(t.see)+'</div><span aria-hidden="true">→</span><div><b>Do it</b>'+esc(t.act)+'</div></div>'+(g==="f"&&t.five?'<p class="five">From your top five: <b>'+t.five.map(esc).join(", ")+'</b></p>':'')+'</div></article>'}).join("")+
   (fbk.length?'<h2>From your coach</h2>'+fbk.map(function(f){return '<div class="card">'+(f.well?'<div class="w"><b>What we did well</b><p>'+esc(f.well)+'</p></div>':'')+(f.next?'<div class="w"><b>What to work on next</b><p>'+esc(f.next)+'</p></div>':'')+(f.voice?'<div class="w"><b>Listen</b><audio controls preload="none" src="'+API+'voice?id='+encodeURIComponent(f.voice)+'"></audio></div>':'')+(clip(f.clip)?'<a class="go" href="'+esc(f.clip)+'" target="_blank" rel="noopener"><span>Watch the clip</span><span aria-hidden="true">→</span></a>':'')+'</div>'}).join(""):'')+
   '<h2>Do more on your own</h2><p class="note">Pick your position. These match what we train this week.</p><div class="pos" role="group" aria-label="Your position">'+P.map(function(x){return '<button type="button" data-p="'+x[0]+'" aria-pressed="'+(x[0]===pos)+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
   '<div class="card">'+wk.map(function(x){var q=x[0];return '<div class="w"><h4>'+esc(q[0])+(x[1]?"":' <small style="font:400 14px var(--force-body);color:var(--force-mute)">for every player</small>')+'</h4><b>Look for</b><p>'+esc(q[2])+'</p><b>Work on</b><p>'+esc(q[3])+'</p></div>'}).join("")+'<a class="go" data-pos href="../positions/#'+pos+'"><span>See your full position</span><span aria-hidden="true">→</span></a></div>'+
