@@ -221,10 +221,10 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js?v=2026-12-25a"></script>
-<script src="abilities.js?v=2026-12-25c"></script>
+<script src="abilities.js?v=2026-12-25d"></script>
 <script src="growth.js?v=2026-12-19b"></script>
 <script src="clips.js?v=2026-12-25a"></script>
-<script src="young.js?v=2026-12-25d"></script>
+<script src="young.js?v=2026-12-25e"></script>
 <script src="topfive.js?v=2026-12-25g"></script>
 <script>
 (function(){
@@ -279,8 +279,8 @@ function pitch9(p){
     return '<g class="'+(on?"on":"")+'" data-go="'+go+'" role="link" tabindex="0" aria-label="'+esc(o?o.name:"")+'" transform="translate('+c[1]+' '+(86-c[0])+')"><title>'+esc(o?o.name:"")+'</title><circle r="4"/><text>'+esc(S.num[dot]||"")+'</text><text class="nm" y="'+(go==="gk"?-5.6:6.6)+'">'+esc(SH9[go]||"")+'</text></g>'}).join("");
   return '<div class="pitchwrap"><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="out" aria-pressed="'+out+'">They have it</button><button type="button" data-ph="in" aria-pressed="'+(!out&&!join9)+'">We have it</button><button type="button" data-ph="join" aria-pressed="'+(!out&&join9)+'">One joins</button></div>'+
   '<div class="shape">9v9 · '+esc(out?S.oop:join9?S.join:S.ip)+'</div><p>'+esc(out?S.howOut:join9?S.howJoin:S.how)+'</p>'+
-  '<svg class="pitch u433" viewBox="0 0 64 86" role="img" aria-label="9v9 '+esc(S.name)+'. Your position is in blue."><rect class="gr" width="64" height="86"/><rect class="ln" x="1.5" y="1.5" width="61" height="83"/><line class="ln" x1="1.5" y1="43" x2="62.5" y2="43"/><circle class="ln" cx="32" cy="43" r="8"/><rect class="ln" x="16" y="1.5" width="32" height="12"/><rect class="ln" x="16" y="72.5" width="32" height="12"/>'+dots+'</svg>'+
-  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?(p.id==="ten"?'In 9v9 our 10s play as an 8. ':'')+'Your position is in blue. ':'Tap a player to open that position. ')+'We attack toward the top.</p></div>';
+  '<svg class="pitch u433" viewBox="0 0 64 86" role="img" aria-label="9v9 '+esc(S.name)+'. Your position is in blue."><rect class="gr" width="64" height="86"/><rect class="ln" x="1.5" y="1.5" width="61" height="83"/><line class="ln" x1="1.5" y1="43" x2="62.5" y2="43"/><circle class="ln" cx="32" cy="43" r="8"/><rect class="ln" x="16" y="1.5" width="32" height="12"/><rect class="ln" x="16" y="72.5" width="32" height="12"/>'+dots+(out?'<circle cx="58" cy="26" r="1.7" fill="#fff" stroke="#0b0b0c" stroke-width=".6"/>':'')+'</svg>'+
+  '<p class="note" style="margin:10px 0 0;text-align:center">'+(p?(p.id==="ten"?'In 9v9 our 10s play as an 8. ':'')+'Your position is in blue. ':'Tap a player to open that position. ')+(out?'Here the ball is on our right, so the 7 is up and the 11 is in. On the left, they swap. ':'')+'We attack toward the top.</p></div>';
 }
 function devCard(p,k){var d=devOf(p.id);if(!d)return "";k=k||s9();
   return '<div class="card dv"><div class="k">In 9v9'+(p.id==="ten"?' · you play as an 8':'')+'</div><p>'+esc(d.job)+'</p><div class="roles" style="margin-top:10px"><div><b>We have the ball</b>'+esc(d.ip)+'</div><div><b>They have the ball</b>'+esc(d.oop)+'</div></div>'+(d.sys&&d.sys[k]?'<p class="sv" style="margin-top:8px">'+esc(d.sys[k])+'</p>':'')+(d.check?'<p style="margin-top:8px"><b>Checkpoint:</b> '+esc(d.check)+'</p>':'')+'</div>'}
@@ -325,12 +325,13 @@ function show(hash,scroll){
   var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
   var V=document.getElementById("view");
   if(!p){cur="all";V.innerHTML=landing();if(/^ab-/.test(id)){var d=document.getElementById(id);if(d){d.open=true;setTimeout(function(){try{d.scrollIntoView({block:"start"})}catch(e){}},50)}}else if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
-  if(TABS.every(function(t){return t[0]!==tab}))tab="job";
+  var tabs=stg()==="foundational"?TABS.filter(function(t){return t[0]!=="stages"}):TABS;
+  if(tabs.every(function(t){return t[0]!==tab}))tab="job";
   cur=p.id+"/"+tab;
   var a=A.pos[p.id]||{},Y=yz(),y=Y?Y.pos[yid(p.id)]:null,hd=y||p;
   var h='<div class="back"><a href="#all">‹ All positions</a></div>'+
    '<section class="phero"><span class="badge">'+esc(hd.num)+'</span><div><h2>'+esc(hd.name)+'</h2><p>'+esc(hd.job)+'</p></div></section>'+
-   '<nav class="tabs" aria-label="'+esc(p.name)+' sections">'+TABS.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
+   '<nav class="tabs" aria-label="'+esc(p.name)+' sections"'+(tabs.length<4?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':'')+'>'+tabs.map(function(t){return '<a href="#'+p.id+'/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join("")+'</nav><div class="panel">';
   if(tab==="job"){
     var sg=stg();h+=(window.FFC_TOP5?window.FFC_TOP5.html(p.id,sg):"")+stageBar()+(sg==="foundational"?pitch7(p)+foundCard():sg==="developmental"?pitch9(p)+devCard(p):pitch433(p))+
     /* The Top 5 graphic shows the moments and KPIs. The 11v11 details below are for U13 and up. */
