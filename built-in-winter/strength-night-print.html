@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strength Night (printable) · Built in Winter · Force FC U13 &amp; U14</title>
+<meta name="description" content="Printable Strength Night workout for Force FC U13 and U14 players. One page, tick boxes for every round.">
+<link rel="icon" type="image/png" href="/biw-badge_1.png">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+/* Printable sheet: white paper, Force blue ink. Content comes from biw-data.js, so it always matches the app. */
+:root{--blue:var(--force-primary,#085eab);--ink:#111;--mute:#555;--line:#c9ccd1;--disp:var(--force-display,"Saira","Arial Narrow",sans-serif);--body:var(--force-body,"Barlow",system-ui,sans-serif)}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebee;color:var(--ink);font:13px/17px var(--body)}
+.bar{max-width:8.5in;margin:0 auto;padding:16px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar a{color:var(--blue);font-weight:600;margin-right:auto}
+.bar button{font:700 14px/18px var(--disp);text-transform:uppercase;letter-spacing:.06em;min-height:44px;padding:0 14px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:2px;cursor:pointer}
+.bar button[aria-pressed=true],.bar button.print{background:var(--blue);color:#fff}
+.sheet{width:8.5in;min-height:11in;margin:16px auto;background:#fff;padding:.35in .45in;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.sheet+.sheet{margin-top:24px}
+.hd{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--blue);padding-bottom:10px}
+.hd img{width:58px;height:auto}
+.hd .t{flex:1}
+.hd .eb{font:600 11px/14px var(--disp);text-transform:uppercase;letter-spacing:.14em;color:var(--blue)}
+.hd h1{font:800 28px/30px var(--disp);text-transform:uppercase;margin:2px 0 0;letter-spacing:.01em}
+.hd .wk{font:700 13px/16px var(--disp);text-transform:uppercase;letter-spacing:.06em;text-align:right}
+.hd .wk small{display:block;font:400 12px/16px var(--body);text-transform:none;letter-spacing:0;color:var(--mute)}
+.me{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:10px;font-size:12px}
+.me span{border-bottom:1px solid var(--ink);padding-top:8px}
+.intro{margin:10px 0 0;font-size:12.5px;line-height:17px}
+.stds{display:inline-block;background:var(--blue);color:#fff;font:700 12px/16px var(--disp);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:2px;margin-right:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:9px;align-items:start}
+.blk{border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:2px;padding:6px 8px 4px;break-inside:avoid}
+.blk+.blk{margin-top:9px}
+.blk h2{display:flex;justify-content:space-between;gap:8px;font:700 15px/19px var(--disp);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.blk h2 em{font-style:normal;color:var(--blue)}
+.blk .ds{font-size:11.5px;line-height:15px;color:var(--mute);margin:1px 0 4px}
+table{width:100%;border-collapse:collapse}
+td{border-top:1px solid var(--line);padding:2px 0;vertical-align:top}
+td.n b{font-weight:600}
+td.n .d{color:var(--ink)}
+td.n i{display:block;color:var(--mute);font-size:11px;line-height:14px}
+td.r{width:1%;white-space:nowrap;text-align:right;padding-left:6px}
+.bx{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:2px;margin-left:4px;vertical-align:-2px}
+.rh{font:600 10px/12px var(--disp);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);text-align:right}
+.ft{margin-top:9px;border-top:1px solid var(--line);padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:12px}
+.ft .eff span{display:inline-block;border:1px solid var(--ink);border-radius:2px;padding:0 6px;margin:2px 2px 0 0;font-size:11px}
+.ft .ln{border-bottom:1px solid var(--ink);height:18px}
+.foot{margin-top:10px;font-size:10.5px;color:var(--mute);display:flex;justify-content:space-between}
+@media screen and (max-width:8.6in){.sheet{width:auto;min-height:0;margin:12px;padding:16px}.cols{grid-template-columns:1fr}.me{grid-template-columns:1fr}.ft{grid-template-columns:1fr}}
+@page{size:letter;margin:0}
+@media print{body{background:#fff}.bar{display:none}.sheet,.sheet+.sheet{margin:0;box-shadow:none;width:8.5in;height:11in;overflow:hidden;page-break-after:always}.sheet:last-child{page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="u13-u14.html">← Back to Built in Winter</a>
+  <span id="wkbtns"></span>
+  <button type="button" class="print" onclick="window.print()">Print</button>
+</div>
+<div id="sheets"></div>
+<script src="biw-data.js?v=2026-12-23a"></script>
+<script>
+// Weeks of Winter 2 (doses step "wk1|wk2|wk3"). ?wk=1, 2, 3 or all.
+{
+const X=window.BIW_EXTRA.w2str,W=CAL.filter(c=>c.custom),$=id=>document.getElementById(id);
+const pick=(x,i)=>Array.isArray(x)?x[i]:String(x).includes("|")?String(x).split("|")[i]:x;
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const rounds=d=>{const m=String(d).match(/(\d)\s*rounds?/);return m?+m[1]:1};
+function block(s,ph){
+  const ds=pick(s.dose,ph),n=rounds(ds),many=s.id!=="act"&&s.id!=="rec";
+  const head=many?`<tr><td></td><td class="rh">${n>1?"Rounds":"Done"}</td></tr>`:"";
+  return `<section class="blk"><h2><span>${esc(s.title)}</span><em>${s.min} min</em></h2><p class="ds">${esc(ds)}</p><table>${head}${s.items.map(([nm,d,,cue])=>`<tr><td class="n"><b>${esc(nm)}</b> · <span class="d">${esc(pick(d,ph))}</span>${cue?`<i>${esc(cue)}</i>`:""}</td><td class="r">${'<span class="bx"></span>'.repeat(many?n:1)}</td></tr>`).join("")}</table></section>`;
+}
+function sheet(ph){
+  const c=W[ph],S=Object.fromEntries(X.sess.map(s=>[s.id,s])),end=new Date(c.m+"T00:00:00");end.setDate(end.getDate()+6);
+  return `<article class="sheet">
+  <div class="hd"><img src="/biw-badge_1.png" alt="Built in Winter badge"><div class="t"><div class="eb">Force FC · Built in Winter · U13 &amp; U14</div><h1>Strength Night</h1></div>
+   <div class="wk">Week ${c.wk} · ${esc(fmt(c.m))}–${esc(end.toLocaleDateString("en-US",{month:"short",day:"numeric"}))}<small>${esc(c.f)}</small></div></div>
+  <div class="me"><span>Name</span><span>Date</span><span>Start time</span></div>
+  <p class="intro"><span class="stds">Attention · Intensity · Intent</span>60 minutes, five blocks, on a timer. Reps are targets, not quotas: stop a set before your form breaks down. Played a lot of minutes at the weekend? Do 1 round less. Aim for 5–6 out of 10 effort. Tick a box for every round you finish.</p>
+  <div class="cols"><div>${block(S.act,ph)}${block(S.u,ph)}${block(S.rec,ph)}</div><div>${block(S.a,ph)}${block(S.c,ph)}</div></div>
+  <div class="ft"><div class="eff"><b>How hard was it?</b><br>${["Easy","Solid","Hard","Very hard","All out"].map(e=>`<span>${e}</span>`).join("")}</div>
+   <div class="eff"><b>How does your body feel?</b><br>${["Felt good","A bit sore","Very sore","Pain: tell your coach"].map(e=>`<span>${e}</span>`).join("")}</div>
+   <div><b>What went well</b><div class="ln"></div></div><div><b>Next time</b><div class="ln"></div></div></div>
+  <div class="foot"><span>Demo videos for every exercise: forcefc-players.com/built-in-winter/u13-u14 → Library</span><span>One Club. One Family.</span></div>
+  </article>`;
+}
+const q=new URLSearchParams(location.search).get("wk");
+const today=new Date(),cur=Math.max(0,W.findIndex((c,k)=>{const a=new Date(c.m+"T00:00:00"),b=new Date(a);b.setDate(a.getDate()+7);return today>=a&&today<b}));
+let sel=q==="all"?"all":q&&+q>=1&&+q<=W.length?+q-1:cur;
+function draw(){
+  $("sheets").innerHTML=sel==="all"?W.map((_,k)=>sheet(k)).join(""):sheet(sel);
+  $("wkbtns").innerHTML=[...W.map((c,k)=>[k,"Week "+c.wk]),["all","All 3 weeks"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(sel)===String(v)}">${l}</button>`).join(" ");
+}
+$("wkbtns").onclick=e=>{const b=e.target.closest("button");if(b){sel=b.dataset.v==="all"?"all":+b.dataset.v;draw()}};
+draw();
+}
+</script>
+</body>
+</html>
