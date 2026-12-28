@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How We Play · Force FC</title>
-<meta name="description" content="How Force FC plays: three ideas, the four moments of the game, what every Force player shows, and your position's film review.">
+<meta name="description" content="How Force FC plays: pick your age group and watch our three ideas, then find your position.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Force FC Player Resources">
 <meta property="og:title" content="How We Play · Force FC">
-<meta property="og:description" content="Three ideas, every Force player, how it connects, and the four moments.">
+<meta property="og:description" content="Pick your age group and watch our three ideas.">
 <meta property="og:url" content="https://forcefc-players.com/how-we-play/">
 <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png">
 <link rel="stylesheet" href="../css/site.css">
@@ -49,12 +49,12 @@ h2{margin:0 0 4px;font:700 24px/28px var(--d);text-transform:uppercase;color:var
 .stds span{font-size:12.5px;line-height:16px}
 .every li{margin-top:4px}
 .vals{background:var(--soft);border-radius:4px;padding:10px 12px;margin-top:12px;font-size:13.5px}
-.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px}
-.chain div{flex:1 1 120px;border:1px solid var(--silver);border-radius:4px;background:var(--silver-soft);padding:8px 10px}
-.chain div:last-child{background:var(--blue);border-color:var(--blue);color:#fff}
-.chain b{display:block;font:700 13.5px/16px var(--d);text-transform:uppercase;color:var(--blue)}
-.chain div:last-child b{color:#fff}
-.chain span{font-size:12.5px;line-height:16px}
+.pyr{list-style:none;margin:12px auto 0;padding:0;max-width:720px;display:grid;gap:4px}
+.pyr li{display:grid;align-content:center;min-height:66px;padding:8px calc(var(--c) + 10px);text-align:center;background:var(--blue);color:#fff;clip-path:polygon(var(--a) 0,calc(100% - var(--a)) 0,calc(100% - var(--c)) 100%,var(--c) 100%)}
+.pyr li:last-child{background:var(--deep)}
+.pyr b{font:700 16px/19px var(--d);text-transform:uppercase}
+.pyr em{font:700 13.5px/18px var(--d);color:var(--soft)}
+.pyr span{font-size:13.5px;line-height:18px;text-wrap:balance}
 .stages{display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .stages div{border-top:4px solid var(--c);padding-top:6px;font-size:12.5px;line-height:16px;color:var(--steel)}
 .stages b{display:block;font:700 13.5px/17px var(--d);text-transform:uppercase;color:var(--ink)}
@@ -105,39 +105,39 @@ button:focus-visible,nav.jump a:focus-visible{outline:2px solid var(--blue);outl
 .next{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--blue);color:#fff;border-radius:4px;padding:16px 18px;text-decoration:none}
 .next:hover{background:var(--deep)}.next b{display:block;font:800 22px/26px var(--d);text-transform:uppercase;margin:2px 0}
 .next span span:last-child{font-size:14px;line-height:20px}.next .arr{font:800 32px var(--d);flex:none}
+.full{margin:14px 0 0;text-align:center}.full a{color:var(--blue);display:inline-block;padding:10px}.idea.play .q{font-size:17px;line-height:22px}.idea.play p{font-size:16px;line-height:23px}
 </style>
+<link rel="stylesheet" href="play.css?v=2026-12-25b">
 </head>
 <body>
-<header class="top"><div class="in"><a class="crest" href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a><div><div class="eyebrow">Force FC · Our identity</div><h1>How we play</h1><p>We play proactive, connected football with <b>attention, intensity and intent</b>: informed decisions, moving together, defending as one, reacting first in transitions.</p></div></div></header>
-<nav class="jump" aria-label="On this page"><div class="in"><a href="#ideas">How we play</a><a href="#player">Every player</a><a href="#connect">How it connects</a><a href="#moments">Four moments</a><a href="../positions/">Your position →</a></div></nav>
+<header class="top"><div class="in"><a class="crest" href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest"></a><div><div class="eyebrow">Force FC · Our identity</div><h1>How we play</h1><p>See how Force FC plays, in words for your age.</p></div></div></header>
+<div class="zpick"><div class="in"><p>Pick your age group</p><div class="zb" role="group" aria-label="Age group"><button type="button" data-zone="f" aria-pressed="false"><b>U8–U10</b>Foundational</button><button type="button" data-zone="d" aria-pressed="false"><b>U11–U12</b>Developmental</button><button type="button" data-zone="c" aria-pressed="true"><b>U13+</b>Competitive</button></div></div></div>
 <main>
-<div class="two">
-<section id="ideas"><h2>1 · How we play the game</h2><p class="sub">Three ideas run through every principle, at every age.</p>
-<div class="idea"><span class="n">1</span><div><h3>Play through the lines</h3><p class="q">“Invite it. Break it. Get in the pocket.”</p><p>We get into the pocket, facing their back line, before we go behind: through the lines, not over them.</p><ul><li><b>They press?</b> Invite it, then break it with a pass or on the dribble.</li><li><b>They sit in a block?</b> Circulate and rotate to move them and draw the pressure.</li><li><b>Always:</b> supporting players rotate to keep giving the ball an angle.</li></ul></div></div>
-<div class="idea"><span class="n">2</span><div><h3>See it first, react first</h3><p class="q">“See the cue. React before they do.”</p><p>The attention we play with lets us read the cues when the ball changes hands, so we react quicker than our opponent: win it back, or go forward while they're open.</p></div></div>
-<div class="idea"><span class="n">3</span><div><h3>Defend as a unit</h3><p class="q">“One goes, we all go.”</p><p>Whether we press high or defend in a block, we defend together: protect the danger, press on our cue and move as one.</p></div></div>
+<section id="ideas"><h2>Three ideas</h2><p class="sub">Press play, then tap a step to see it again.</p>
+<div data-z="c"><div class="idea play"><span class="n">1</span><div><h3>Play through the lines</h3><p class="q">“Invite it. Break it. Get in the pocket.”</p><p>We draw them in, play through them, and get into the space behind their midfield.</p></div><div class="hwp" data-idea="lines"></div></div><div class="idea play"><span class="n">2</span><div><h3>See it first, react first</h3><p class="q">“See the cue. React before they do.”</p><p>The ball changes hands, and we move before they do.</p></div><div class="hwp" data-idea="react"></div></div><div class="idea play"><span class="n">3</span><div><h3>Defend as a unit</h3><p class="q">“One goes, we all go.”</p><p>We protect the middle, press on our cue, and go together.</p></div><div class="hwp" data-idea="unit"></div></div></div>
+<div data-z="f" hidden><div class="idea play"><span class="n">1</span><div><h3>Go at them</h3><p class="q">“Dribble at them. When they come, pass.”</p><p>Look up. Dribble at a defender. They come? Pass. They don’t? Keep going!</p></div><div class="hwp" data-idea="f-lines"></div></div><div class="idea play"><span class="n">2</span><div><h3>Go get it back</h3><p class="q">“Lose it, win it.”</p><p>Closest to the ball? Go get it. Everyone else, protect our goal.</p></div><div class="hwp" data-idea="f-react"></div></div><div class="idea play"><span class="n">3</span><div><h3>Protect our goal</h3><p class="q">“Cover first, then press.”</p><p>Get between the ball and our goal. Then win the tackle.</p></div><div class="hwp" data-idea="f-unit"></div></div></div>
+<div data-z="d" hidden><div class="idea play"><span class="n">1</span><div><h3>Find the pocket or combine</h3><p class="q">“When they step, you pass.”</p><p>Make a defender step to you. Then find the free player.</p></div><div class="hwp" data-idea="d-lines"></div></div><div class="idea play"><span class="n">2</span><div><h3>Win it or buy time</h3><p class="q">“Win it or buy time.”</p><p>Nearest player presses. Everyone else closes the middle.</p></div><div class="hwp" data-idea="d-react"></div></div><div class="idea play"><span class="n">3</span><div><h3>One goes, we all go</h3><p class="q">“One goes, we all go.”</p><p>Close the middle, send them wide, then go together.</p></div><div class="hwp" data-idea="d-unit"></div></div></div>
 </section>
-<section id="player"><h2>2 · Every Force player</h2>
-<div class="stds"><div><b>Attention</b><span>Sees it first: scans, reads the cue, talks.</span></div><div><b>Intensity</b><span>Reacts and supports at full speed, every action.</span></div><div><b>Intent</b><span>Does it with purpose: every action changes the game.</span></div></div>
-<div class="lab" style="margin-top:12px">What you'll see in every Force player</div>
-<ul class="every"><li><b>Checks the shoulder</b> before the ball arrives.</li><li><b>Reads the picture and adapts:</b> rotates and moves to give the ball an angle.</li><li><b>Passes and moves again:</b> no action ends at the first touch.</li><li><b>Reacts first</b> when we lose it, and wins it back.</li><li><b>Is brave on the ball</b> and takes responsibility after mistakes.</li><li><b>Works for the team:</b> covers, supports, communicates.</li></ul>
-<div class="vals"><div class="lab dk">Our values</div><b>Family · Ownership · Respect · Courage · Environment</b><div class="small" style="margin-top:2px">Aware, active, assertive and adaptable: on the field and off it.</div></div>
-</section>
-</div>
-
-<section id="connect"><h2>3 · How it all connects</h2>
-<div class="chain"><div><b>Club philosophy</b><span>One club, one family. Our five values.</span></div><div><b>Playing philosophy</b><span>Proactive, connected football.</span></div><div><b>Game model</b><span>Nine principles across the four moments.</span></div><div><b>Player pathway</b><span>One model, U7 to U19, five stages.</span></div><div><b>Every session</b><span>Activation, duels, small-sided, game.</span></div><div><b>Every player</b><span>Attention, intensity and intent.</span></div></div>
-<div class="stages"><div style="--c:#BDBCC1"><b>Discovery · U7</b>Play first: fun and ball mastery.</div><div style="--c:#59595B"><b>Foundational · U8–U10</b>Recognize and react: 1v1, 2v1.</div><div style="--c:#5ea3e8"><b>Developmental · U11–U12</b>Connect and disorganize in 9v9.</div><div style="--c:#085EAB"><b>Competitive · U13–U16</b>Manipulate and execute in 11v11.</div><div style="--c:#064A87"><b>Performance · U17+</b>Win with the whole game model.</div></div>
-<div class="how"><div><b>Pictures lead</b>Coaches teach what to see, then what to do: if you see it, then do it.</div><div><b>Always a second action</b>No rep ends on the first touch, pass or tackle: go again.</div><div><b>Evidence guides us</b>We count the behaviors, review each cycle and set the next step.</div></div>
-</section>
-
-<section id="moments"><h2>The four moments</h2><p class="sub">Every game moves through four moments. Know which one you're in, and you know your job.</p>
-<div class="moms"><article class="mom" style="--c:#085EAB"><div class="lab">1 · With the ball</div><h3>Play through the lines</h3><p class="q">“Invite it. Break it. Get in the pocket.”</p><p>We keep the ball with purpose and work into the pocket, facing their back line, before we go behind. If they press, we break it. If they sit back, we move the ball to pull them out.</p><div class="lab blue">Your job</div><ul><li>Check your shoulder before the ball arrives.</li><li>Open up and play forward when it&#x27;s on.</li><li>Pass, then move to give a new angle.</li></ul><p class="film"><b>On film:</b> Each time I got the ball, was I already facing forward?</p></article><article class="mom" style="--c:#064A87"><div class="lab">2 · We lose it</div><h3>React first</h3><p class="q">“See the cue. React before they do.”</p><p>Our attention lets us spot the moment the ball changes hands and react quicker than our opponent: win it back fast, or stop them going forward.</p><div class="lab blue">Your job</div><ul><li>Nearest players: press the ball straight away.</li><li>Everyone else: close the middle.</li><li>Beaten? Sprint back inside and goal-side.</li></ul><p class="film"><b>On film:</b> Each time we lost it near me, was I first to react?</p></article><article class="mom" style="--c:#59595B"><div class="lab">3 · Without the ball</div><h3>Defend as a unit</h3><p class="q">“One goes, we all go.”</p><p>Whether we press high or sit in a compact block, we defend together: protect the danger first, then press on our cue and move as one.</p><div class="lab blue">Your job</div><ul><li>Cover the space behind before you press.</li><li>Press on the cue, never alone.</li><li>Step up together when the ball goes back.</li></ul><p class="film"><b>On film:</b> When a teammate pressed, did I move with them?</p></article><article class="mom" style="--c:#1E1F22"><div class="lab">4 · We win it</div><h3>Go or keep it</h3><p class="q">“If it&#x27;s open, go. If it&#x27;s closed, keep it.”</p><p>The best chances come before the other team is set. If they&#x27;re open, we attack at once. If they&#x27;re organized, we keep the ball and build again.</p><div class="lab blue">Your job</div><ul><li>Win it, then look forward first.</li><li>Support the player who won it, fast.</li><li>Closed? Keep it and switch.</li></ul><p class="film"><b>On film:</b> After we won it, did I look forward or support right away?</p></article></div>
-<div class="band"><b class="t">Restarts</b>Free kicks, corners and throw-ins are moments too. <b>Be ready:</b> in your spot before the ball is live. <b>Attack the moment:</b> take the early advantage when they're not set.</div>
-</section>
-
-<section id="position"><a class="next" href="../positions/"><span><span class="lab" style="color:#cfe2f5">Next: your position</span><b>Positional Profiles &amp; My growth</b><span>Your job in every moment, the things to count on film, and your review to send to your coach.</span></span><span class="arr" aria-hidden="true">→</span></a></section>
+<section><a class="next" href="../positions/"><span><b>Now find your position</b><span>Your top 5 abilities and what to do in every moment.</span></span><span class="arr" aria-hidden="true">→</span></a><p class="full"><a href="https://forcefc-coaches.com/how-we-play/">Want more? See the full version we share with coaches</a></p></section>
 </main>
 <footer class="foot"><span>For our players and families</span><span><b>Force FC</b> · <a href="https://www.forcefc.org">forcefc.org</a></span></footer>
+<script>window.FFC_LITE=true</script>
+<script src="zones.js?v=2026-12-25b"></script>
+<script src="play.js?v=2026-12-25b"></script>
+<script>
+/* Age group picker. Shares the saved stage with the positions page. */
+(function(){
+var S={f:"foundational",d:"developmental",c:"competitive"},H={"#u8":"f","#u11":"d","#u13":"c"};
+function set(z){
+  document.querySelectorAll("[data-z]").forEach(function(e){e.hidden=e.getAttribute("data-z")!==z});
+  document.querySelectorAll("[data-zone]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-zone")===z)});
+  document.querySelectorAll("[data-now]").forEach(function(e){e.classList.toggle("now",e.getAttribute("data-now")===z)});
+}
+var z="c";try{var s=localStorage.getItem("ffc-stage");for(var k in S)if(S[k]===s)z=k}catch(e){}
+set(H[location.hash]||z);
+addEventListener("hashchange",function(){if(H[location.hash])set(H[location.hash])});
+document.querySelector(".zb").addEventListener("click",function(e){var b=e.target.closest("[data-zone]");if(!b)return;var k=b.getAttribute("data-zone");set(k);try{localStorage.setItem("ffc-stage",S[k])}catch(x){}});
+})();
+</script>
 </body>
 </html>
