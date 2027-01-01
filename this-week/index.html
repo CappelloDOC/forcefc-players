@@ -68,6 +68,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 .ka{margin-top:12px}.ka b{display:block;font:700 13px/17px var(--force-display);text-transform:uppercase;letter-spacing:.06em;opacity:.9;margin-bottom:6px}.ka span{display:inline-block;background:#fff;color:#064a87;border-radius:3px;padding:4px 9px;margin:0 6px 6px 0;font:700 14px/19px var(--force-body)}
 .more{margin-top:24px;border:1px solid var(--force-line);border-radius:6px;background:var(--force-raised)}.more>summary{min-height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:800 19px var(--force-display);color:#fff}.more>summary::after{content:"+";color:var(--force-link)}.more[open]>summary::after{content:"–"}.more>summary:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}.more .card{margin:0;border:0;border-top:1px solid var(--force-line);border-radius:0;background:transparent}
 .hero .pic+div>h3:first-child{margin-top:14px}
+.checkin{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-top:20px;padding:12px 16px;border-radius:6px;background:var(--force-primary);color:#fff;text-decoration:none}
+.checkin b{display:block;font:700 18px/22px var(--force-display);text-transform:uppercase;letter-spacing:.02em}
+.checkin small{font-size:14px;line-height:19px}
+.checkin:focus-visible{outline:2px solid var(--force-link);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -77,6 +81,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--force-link);outline
 <div class="grp" id="grp" role="group" aria-label="Your age group"></div>
 <div class="tm"><label class="lb" for="team" style="display:block">Your team</label><select id="team"></select></div>
 <div id="view" aria-live="polite"></div>
+<a class="checkin" href="../check-in/"><span><b>January Check-in</b><small>Set two goals with your coach</small></span><span aria-hidden="true">→</span></a>
 </main>
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="../positions/young.js?v=2026-12-25f"></script>
