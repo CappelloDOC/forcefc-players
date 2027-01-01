@@ -21,7 +21,7 @@
     el.innerHTML =
       '<section class="grow" aria-labelledby="growh">' +
       '<div class="gtop"><div class="num">MY GROWTH</div><h2 id="growh">Review and reflect</h2>' +
-      '<p>Watch one half of a game and follow only yourself. Tap each time the moment comes up. Then rate yourself, pick your next step and send it to your coach. Do it after our first games and every two weeks this winter.</p>' +
+      '<p>Watch one half of a game and follow only yourself. Tap each time the moment comes up. Then rate yourself, pick your next step and send it to your coach. Do it before you meet with your coach in January, then every two weeks this winter.</p>' +
       '<ol class="gsteps"><li>Watch</li><li>Tally</li><li>Rate yourself</li><li>Next step</li><li>Send</li></ol></div>' +
       '<h3 class="gh">1 · Tally your film</h3><p class="note">One KPI for each moment. Your target: <b>75%</b> at U13–U16, <b>90%+</b> at U17+. Hit 90% on all four across three reviews and your coach will look at a bigger challenge for you.</p><div class="tal">' + a.film.map(function (f, i) {
         return '<div class="tk" data-i="' + i + '"><div class="tq"><small>' + esc(MOM[i] || "") + ' · ' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b><span>' + esc(f[2]) + '</span></div>' +
