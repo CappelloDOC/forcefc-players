@@ -97,8 +97,16 @@ svg.pitch{width:100%;max-width:340px;display:block;margin:0 auto}
 .gsteps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;counter-reset:g}
 .gsteps li{counter-increment:g;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 12px 3px 4px;font:600 14px/22px var(--force-body)}
 .gsteps li::before{content:counter(g);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:#fff;color:var(--force-primary);font:800 13px var(--force-display)}
-.grow>.gh,.grow>.note,.grow>.tal,.grow>.rates,.grow>.g2,.grow>label,.grow>.gsend,.grow>#gstat,.grow>#ghw{margin-left:16px;margin-right:16px}
+.grow>.gh,.grow>.note,.grow>.pick,.grow>.gst,.grow>.gfilm,.grow>.tal,.grow>.rates,.grow>.g2,.grow>label,.grow>.gsend,.grow>#gstat,.grow>#ghw{margin-left:16px;margin-right:16px}
 .gh{font:700 18px/24px var(--force-display);text-transform:uppercase;letter-spacing:.02em;margin-top:22px;color:var(--force-link)}
+.pick{display:grid;gap:8px;margin-top:12px}
+.pick button{display:block;text-align:left;padding:12px 14px;border:1px solid var(--force-line);border-radius:4px;background:var(--force-raised);color:var(--force-text);font:15px/21px var(--force-body);cursor:pointer}
+.pick button b{display:block;font:700 17px/22px var(--force-display);color:#fff}
+.pick button[aria-pressed=true]{border-color:var(--force-link);background:#062a4b}
+.pick button[aria-pressed=true] b::after{content:" ✓";color:var(--force-link)}
+.grow>.note.gl{margin-top:20px}
+.gst{margin-top:10px;font-weight:600}.gst:empty{display:none}
+.gfilm{margin-top:20px;padding:12px 14px;border-radius:4px;background:var(--force-raised);font-size:15px;line-height:22px}
 .gh.small{font-size:14px;margin:0}
 .grow>.note{margin-top:4px}
 .tal,.rates{display:grid;gap:10px;margin-top:10px}
@@ -213,7 +221,7 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
   <div class="in">
     <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest" width="48" height="45"></a>
     <div style="flex:1"><h1>Positional Profiles</h1><p class="eyebrow">Force FC · All ages</p></div>
-    <a class="hwp" href="../how-we-play/">How we play</a>
+    <a class="hwp" id="mgbtn" href="#grow">My growth</a>
   </div>
 </header>
 <main>
@@ -222,7 +230,7 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
 <footer class="site-foot"><b>Force FC</b> · One Club. One Family. · <a href="https://www.forcefc.org">forcefc.org</a></footer>
 <script src="data.js?v=2026-12-25b"></script>
 <script src="abilities.js?v=2026-12-25e"></script>
-<script src="growth.js?v=2027-01-01a"></script>
+<script src="growth.js?v=2027-01-02a"></script>
 <script src="clips.js?v=2026-12-25a"></script>
 <script src="../this-week/weeks.js?v=2026-12-25a"></script>
 <script src="young.js?v=2026-12-25f"></script>
@@ -246,7 +254,7 @@ function every(){
   '<h2>Off the ball</h2>'+kv(E.off)+
   '<h2>Physical</h2><p class="note" style="margin:6px 0 0">Today’s game is short bursts of all-out effort, then a short recovery. Your <a href="../built-in-winter/">Built in Winter</a> program builds these.</p>'+kv(E.phys)+
   '<h2>Checkpoints by stage</h2><p class="note" style="margin:6px 0 0">Find your team’s stage. You should be able to do everything at your stage and the stages before it.</p>'+'<p class="note" style="margin:6px 0 0"><b>Discovery · U7 and younger:</b> '+esc(A.discovery)+'</p>'+stageCards(E.checks)+
-  '<h2>My growth: review your film</h2><p class="note" style="margin:6px 0 0">Pick your position above and scroll to <b>My growth</b>: tally your film, rate yourself and send it to your coach.</p><ol class="steps"><li>Pick one of your games. Watch one half and follow only yourself.</li><li>Open your position and find your 4 KPIs, one for each moment.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
+  '<h2>My growth: goals, then film</h2><p class="note" style="margin:6px 0 0">Pick your position above and open <b>My growth</b>. Set your two goals and send them to your coach first, by Sunday, January 17. If you have a game to watch, review your film too.</p><ol class="steps"><li>Pick one of your games. Watch one half and follow only yourself.</li><li>Open your position and find your 4 KPIs, one for each moment.</li><li>Every time a KPI moment happens, tally it: ✓ if you did it, ✗ if you didn’t.</li><li>Score = ✓ ÷ total moments. Example: 6 ✓ out of 10 = 60%.</li><li>Save two clips: one you’re proud of and one to fix. Bring them to the first January session.</li></ol>'+RATE;
 }
 function csv(p,a){
   var rows=[["Position",p.name],["Game",""],["Half",""],[],["Principle","KPI","Count this","Tally ✓","Tally ✗","Score %"]];
@@ -315,18 +323,22 @@ function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),s
   '<div class="sg" style="margin-top:12px"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}
 function landing(){
   var E=A.every;
-  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
+  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model. <a href="../how-we-play/" style="color:var(--force-link)">See how we play →</a></p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
   (stg()==="foundational"?"":'<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
   '<h3 class="grp">On the ball</h3>'+kv(yz()?E.ball.filter(function(r){return r.id!=="head-the-ball"}):E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
   '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>')+
-  '<details class="ab mg"><summary><b>My growth</b><span>Review your film and send it to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+(yz()?yz().order.map(function(k){var q=yz().pos[k];return {id:k,num:q.num,name:q.name}}):D.positions).map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
+  '<details class="ab mg"><summary><b>My growth</b><span>Set your goals, review your film and send both to your coach. Pick your position:</span></summary><div class="abd"><div class="chips">'+(yz()?yz().order.map(function(k){var q=yz().pos[k];return {id:k,num:q.num,name:q.name}}):D.positions).map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div></div></details>';
 }
 /* Where each ability is trained comes from this-week/weeks.js, for the player's own age group. */
 function whereAt(r){var W=window.FFC_WEEKS,l=(W&&r.id?W.where(r.id,stg()):[]).concat(stg()==="foundational"||stg()==="developmental"||stg()==="competitive"?r.where||[]:[]);return l.length?'<div class="lab">Where we train it</div><p class="sv">'+l.map(esc).join('<br>')+'</p><p class="sv"><a href="../this-week/">See this week in training →</a></p>':''}
+/* My growth button: straight to it from a position, or pick a position first. U8-U12 set goals on the January Check-in page. */
+function growPick(){return '<div class="back"><a href="#all">‹ All positions</a></div><section class="land"><h2>My growth</h2><p>Set your two goals, then review your film. <b>Pick your position to start.</b></p></section><div class="chips" style="margin-top:14px">'+D.positions.map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div>'}
 function show(hash,scroll){
   var parts=String(hash||"").split("/"),id=parts[0],tab=parts[1]||"job";
   var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
   var V=document.getElementById("view");
+  document.getElementById("mgbtn").href=yz()?"../check-in/":p?"#"+p.id+"/grow":"#grow";
+  if(id==="grow"){cur="grow";V.innerHTML=growPick();if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
   if(!p){cur="all";V.innerHTML=landing();if(/^ab-/.test(id)){var d=document.getElementById(id);if(d){d.open=true;setTimeout(function(){try{d.scrollIntoView({block:"start"})}catch(e){}},50)}}else if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
   var tabs=stg()==="foundational"?TABS.filter(function(t){return t[0]!=="stages"}):TABS;
   if(tabs.every(function(t){return t[0]!==tab}))tab="job";

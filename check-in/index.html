@@ -78,6 +78,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   <label>I’ll look for<textarea id="look" rows="2"></textarea></label>
 
   <p class="note" id="local">Saved on this phone as you go. Show this page to your coach.</p>
+  <p id="u13" hidden><b>U13 and up:</b> send your goals to your coach by Sunday, January 17. <a href="../positions/" id="sendg">Open My growth to send them</a>. What you typed here will be there.</p>
   <p id="stat" role="status"></p>
 
   <h2>Then what?</h2>
@@ -91,7 +92,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 <script src="../positions/topfive.js?v=2026-12-25h"></script>
 <script>
 // January check-in: two goals and one thing to look for. Suggestions come from the positional profiles, so both stay in step.
-// Nothing is sent anywhere: it stays on the phone and the player shows it to their coach.
+// Nothing is sent from this page: it stays on the phone. U13+ players send the same goals from step 1 of My growth (positions/growth.js).
 (function(){
 var $=function(i){return document.getElementById(i)},K="ffc-checkin-2027-01",d={};
 try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -113,7 +114,7 @@ function draw(){
   $("gp").innerHTML=five.map(function(q){var v=q[0]+": "+q[3];return '<button type="button" data-v="'+esc(v)+'" aria-pressed="'+(d.g1===v||d.g2===v)+'"><b>'+esc(q[0])+'</b>'+esc(q[3])+'</button>'}).join("")||'<p class="note">Pick your team and position to see ideas.</p>';
   $("lp").innerHTML=look.map(function(q){var v=q[0]+": "+q[1];return '<button type="button" data-v="'+esc(v)+'" aria-pressed="'+(d.look===v)+'"><b>'+esc(q[0])+'</b>'+esc(q[1])+'</button>'}).join("")||'<p class="note">Pick your team and position to see ideas.</p>';
   ["g1","g2","look"].forEach(function(k){if($(k)!==document.activeElement)$(k).value=d[k]||""});
-  $("grow").href="../positions/"+(d.pos?"#"+d.pos+"/grow":"");
+  $("grow").href=$("sendg").href="../positions/"+(d.pos?"#"+d.pos+"/grow":"");$("u13").hidden=!tm()||!!y;
 }
 $("team").onchange=function(){d.team=this.value;save();draw()};
 $("pos").onchange=function(){d.pos=this.value;save();draw()};
