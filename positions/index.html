@@ -221,7 +221,7 @@ header .eyebrow{margin:4px 0 0;font-size:11px;letter-spacing:.12em}
   <div class="in">
     <a href="../"><img src="https://static.wixstatic.com/media/53c6d7_54cbb130141f46cd8c715b792026ea93~mv2.png" alt="Force FC crest" width="48" height="45"></a>
     <div style="flex:1"><h1>Positional Profiles</h1><p class="eyebrow">Force FC · All ages</p></div>
-    <a class="hwp" href="../how-we-play/">How we play</a>
+    <a class="hwp" id="mgbtn" href="#grow">My growth</a>
   </div>
 </header>
 <main>
@@ -323,7 +323,7 @@ function stageOne(ch){var C=["#085eab","#2f86d6","#bdbdc0","#2f86d6"],cs=stg(),s
   '<div class="sg" style="margin-top:12px"><div class="sgh"><b>'+esc(st[0])+'</b><span>'+esc(st[1])+' · '+esc(st[2])+'</span><span class="tgt">Target '+st[4]+'%'+(st[4]>=90?'+':'')+'</span></div><p class="sq">'+esc(st[3])+'</p><div class="sm">'+A.moments.map(function(m,k){return '<div style="--c:'+C[k]+'"><span>'+esc(m)+'</span><p>'+esc(v[k]||"")+'</p></div>'}).join("")+'</div></div>'}
 function landing(){
   var E=A.every;
-  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model.</p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
+  return '<section class="land"><h2>Tap your position</h2><p>The behaviors we look for at every age, built stage by stage to compete at the top of our game model. <a href="../how-we-play/" style="color:var(--force-link)">See how we play →</a></p></section>'+stageBar()+(stg()==="foundational"?window.FFC_TOP5.html("all","foundational")+'<h2>Now tap a position</h2>'+pitch7(null):stg()==="developmental"?pitch9(null):pitch433(null))+
   (stg()==="foundational"?"":'<section class="found"><h2>The foundation</h2><p class="note" style="margin:4px 0 0">What every Force player does, at every position. Tap one to see what we look for.</p>'+
   '<h3 class="grp">On the ball</h3>'+kv(yz()?E.ball.filter(function(r){return r.id!=="head-the-ball"}):E.ball)+'<h3 class="grp">Off the ball</h3>'+kv(E.off)+'<h3 class="grp">Physical</h3>'+kv(E.phys)+(A.physNote?'<p class="note" style="margin:8px 0 0">'+esc(A.physNote)+'</p>':'')+(E.ment?'<h3 class="grp">Mindset</h3><div class="mind">'+E.ment.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>':'')+
   '<details class="ab" style="margin-top:14px"><summary><b>The foundation by stage</b><span>What it looks like at your stage, and your target</span></summary><div class="abd">'+stageOne(E.checks)+'</div></details></section>')+
@@ -331,10 +331,14 @@ function landing(){
 }
 /* Where each ability is trained comes from this-week/weeks.js, for the player's own age group. */
 function whereAt(r){var W=window.FFC_WEEKS,l=(W&&r.id?W.where(r.id,stg()):[]).concat(stg()==="foundational"||stg()==="developmental"||stg()==="competitive"?r.where||[]:[]);return l.length?'<div class="lab">Where we train it</div><p class="sv">'+l.map(esc).join('<br>')+'</p><p class="sv"><a href="../this-week/">See this week in training →</a></p>':''}
+/* My growth button: straight to it from a position, or pick a position first. U8-U12 set goals on the January Check-in page. */
+function growPick(){return '<div class="back"><a href="#all">‹ All positions</a></div><section class="land"><h2>My growth</h2><p>Set your two goals, then review your film. <b>Pick your position to start.</b></p></section><div class="chips" style="margin-top:14px">'+D.positions.map(function(p){return '<a href="#'+p.id+'/grow"><b>'+esc(p.num)+'</b> '+esc(p.name)+'</a>'}).join("")+'</div>'}
 function show(hash,scroll){
   var parts=String(hash||"").split("/"),id=parts[0],tab=parts[1]||"job";
   var p=null;for(var i=0;i<D.positions.length;i++)if(D.positions[i].id===id)p=D.positions[i];
   var V=document.getElementById("view");
+  document.getElementById("mgbtn").href=yz()?"../check-in/":p?"#"+p.id+"/grow":"#grow";
+  if(id==="grow"){cur="grow";V.innerHTML=growPick();if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
   if(!p){cur="all";V.innerHTML=landing();if(/^ab-/.test(id)){var d=document.getElementById(id);if(d){d.open=true;setTimeout(function(){try{d.scrollIntoView({block:"start"})}catch(e){}},50)}}else if(scroll){try{window.scrollTo(0,0)}catch(e){}}return}
   var tabs=stg()==="foundational"?TABS.filter(function(t){return t[0]!=="stages"}):TABS;
   if(tabs.every(function(t){return t[0]!==tab}))tab="job";
