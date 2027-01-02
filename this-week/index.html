@@ -126,7 +126,7 @@ function todo(wk){if(GOALS.indexOf(wk)<0)return "";var y=W.G[g].young;
 function week(plan){var hb=g==="h",biw=hb?["hsb","High School Boys"]:g==="u"?["u13-u14","U13 & U14"]:null,li=function(a,b){return '<li><b>'+a+'</b> '+b+'</li>'};
   return '<h2>Your week</h2><div class="card"><ul class="ask">'+
   li("Know where to be.",'Your days, times and locations are in <a href="https://forcefc.byga.net">BYGA</a>. Check before you leave.')+
-  (hb?li("Be at every session.","Two team training sessions and one speed, agility and injury prevention session."):"")+
+  (hb?li("Be at every session.",!mine()?"RL and N1 teams have two team training sessions and one speed, agility and injury prevention session. Elite and Premier teams have two team training sessions.":/-(rl|n1)$/.test(team)?"Two team training sessions and one speed, agility and injury prevention session.":"Two team training sessions."):"")+
   li("Come ready.","Arrive early. Bring your attention, intensity and intent to every session.")+
   (biw?li("Do the work on your own.",'Get your Built in Winter work done this week: <a href="../built-in-winter/'+biw[0]+'.html">'+esc(biw[1])+'</a>'):"")+
   li("Take care of your body.","Sleep, eat well and drink water. If something hurts, tell your coach right away.")+
